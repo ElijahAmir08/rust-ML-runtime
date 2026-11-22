@@ -195,13 +195,14 @@ def command_output(command):
         return None
 
 
-def environment(args, extension, release_library):
+def environment(args, extension, release_library, extra_sources=()):
     source_paths = [
         "rust_scheduler/src/lib.rs", "rust_scheduler/Cargo.toml",
         "ffi_probe/src/lib.rs", "ffi_probe/Cargo.toml", "ffi_probe/Cargo.lock",
         "ffi_probe/pyproject.toml", "ffi_probe/tests/test_queue.py",
         "benchmarks/benchmark_local_queue.py", "benchmarks/tests/test_local_queue.py",
     ]
+    source_paths.extend(extra_sources)
     clock = get_clock_info("perf_counter")
     try:
         maturin_version = importlib.metadata.version("maturin")
