@@ -1,0 +1,6 @@
+🐍 Found CPython 3.14 at C:\Users\mitch\Desktop\RuntimeSys\rust-ML-runtime\ffi_probe\.venv\Scripts\python.exe
+🔗 Found pyo3 bindings
+    Finished `release` profile [optimized] target(s) in 0.11s
+📦 Built wheel for CPython 3.14 to C:\Users\mitch\AppData\Local\Temp\.tmpXOXFXF\ffi_probe-0.1.0-cp314-cp314-win_amd64.whl
+✏️ Setting installed package as editable
+🛠 Installed ffi_probe-0.1.0

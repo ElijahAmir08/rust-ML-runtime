@@ -1,0 +1,28 @@
+test_batch_order_and_partial_drains (test_queue.RequestQueueTests.test_batch_order_and_partial_drains) ... ok
+test_batch_sizes_and_tail_batches (test_queue.RequestQueueTests.test_batch_sizes_and_tail_batches) ... ok
+test_empty_batch_zero_count_and_large_count (test_queue.RequestQueueTests.test_empty_batch_zero_count_and_large_count) ... ok
+test_empty_queue (test_queue.RequestQueueTests.test_empty_queue) ... ok
+test_existing_functions_remain_available (test_queue.RequestQueueTests.test_existing_functions_remain_available) ... ok
+test_fifo_preserves_fields_and_insertion_order (test_queue.RequestQueueTests.test_fifo_preserves_fields_and_insertion_order) ... ok
+test_instances_have_independent_state (test_queue.RequestQueueTests.test_instances_have_independent_state) ... ok
+test_invalid_arguments_leave_queue_unchanged (test_queue.RequestQueueTests.test_invalid_arguments_leave_queue_unchanged) ... ok
+test_invalid_batch_count_leaves_queue_unchanged (test_queue.RequestQueueTests.test_invalid_batch_count_leaves_queue_unchanged) ... ok
+test_invalid_batch_is_rejected_before_mutation (test_queue.RequestQueueTests.test_invalid_batch_is_rejected_before_mutation) ... ok
+test_mixed_single_and_batch_operations_against_deque (test_queue.RequestQueueTests.test_mixed_single_and_batch_operations_against_deque) ... ok
+test_repeated_operations_against_deque (test_queue.RequestQueueTests.test_repeated_operations_against_deque) ... ok
+test_u64_boundaries (test_queue.RequestQueueTests.test_u64_boundaries) ... ok
+test_wrong_argument_count_leaves_queue_empty (test_queue.RequestQueueTests.test_wrong_argument_count_leaves_queue_empty) ... ok
+test_empty_input (test_simulation.SimulationTests.test_empty_input) ... ok
+test_input_is_unchanged_and_calls_have_independent_clocks (test_simulation.SimulationTests.test_input_is_unchanged_and_calls_have_independent_clocks) ... ok
+test_insertion_order_and_duplicate_ids (test_simulation.SimulationTests.test_insertion_order_and_duplicate_ids) ... ok
+test_invalid_numeric_values (test_simulation.SimulationTests.test_invalid_numeric_values) ... ok
+test_invalid_tuple_shape (test_simulation.SimulationTests.test_invalid_tuple_shape) ... ok
+test_largest_valid_u64_values (test_simulation.SimulationTests.test_largest_valid_u64_values) ... ok
+test_overflow_is_a_python_exception (test_simulation.SimulationTests.test_overflow_is_a_python_exception) ... ok
+test_seeded_inputs_against_python_reference (test_simulation.SimulationTests.test_seeded_inputs_against_python_reference) ... ok
+test_waiting_idle_time_and_zero_duration (test_simulation.SimulationTests.test_waiting_idle_time_and_zero_duration) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.019s
+
+OK
