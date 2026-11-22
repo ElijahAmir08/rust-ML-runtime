@@ -1,49 +1,65 @@
 # Rust/PyO3 queue experiments
 
-The goal is to compare Python's `collections.deque` with a Rust FIFO queue called
-through PyO3. The experiments measure individual operations and batches to see
-how the cost of passing data between Python and Rust affects performance.
-They run without installing vLLM or loading a model.
+These experiments compare Python's `collections.deque` with a Rust FIFO queue
+called through PyO3. They also compare where the scheduling loop runs: Python,
+Python using a Rust queue, or Rust through one complete simulation call.
+
+The workloads use `(id, arrival_ms, duration_ms)` records. They run without vLLM
+or a model. The [local study report](local-study-report.md) explains the measured
+results and their limits.
 
 ## Build the extension
 
-The commands below use Windows PowerShell and run from the repository root.
-The experiments were run with Python 3.14.3, Rust 1.99.1, Maturin 1.16.0, and
-PyO3 0.29.3. Python and Rust/Cargo must be installed first.
+Use PowerShell from the project root containing `ffi_probe`, `rust_scheduler`,
+and `benchmarks`. Python and Rust/Cargo must be installed.
+
+For a new checkout without a Python environment, create one and install Maturin:
 
 ```powershell
 python -m venv ffi_probe/.venv
 .\ffi_probe\.venv\Scripts\python.exe -m pip install maturin==1.16.0
+```
+
+Use the project's Python environment for the build:
+
+```powershell
 $env:VIRTUAL_ENV = (Resolve-Path ffi_probe/.venv).Path
+$env:PYO3_PYTHON = (Resolve-Path ffi_probe/.venv/Scripts/python.exe).Path
 $env:CARGO_TARGET_DIR = Join-Path (Get-Location).Path 'target\ffi-probe'
 .\ffi_probe\.venv\Scripts\python.exe -m maturin develop --manifest-path ffi_probe/Cargo.toml --release --locked
 ```
 
-Maturin builds the Rust extension and installs it into the Python environment.
-`--release` uses an optimized build, while `--locked` keeps the dependency
-versions recorded in `Cargo.lock`.
+Maturin builds the extension and installs it into this environment. `--release`
+enables optimization; `--locked` uses the dependency versions in `Cargo.lock`.
+The first build allows dependency downloads. The complete runner below uses
+cached Rust dependencies in offline mode.
+
+Every Python command below selects the environment explicitly, so activation
+is unnecessary. Rebuild after changing the Rust extension source.
 
 ## Run correctness tests
 
-Run the tests before measuring performance:
+Run each command from the same project root:
 
 ```powershell
-cargo test --manifest-path rust_scheduler/Cargo.toml --release --locked --target-dir target/scheduler
-.\ffi_probe\.venv\Scripts\python.exe -m unittest discover -s ffi_probe/tests -v
-.\ffi_probe\.venv\Scripts\python.exe -m unittest discover -s benchmarks/tests -v
+cargo test --manifest-path rust_scheduler/Cargo.toml --all-targets --release --locked --target-dir target/native-simple
+.\ffi_probe\.venv\Scripts\python.exe -B -m unittest discover -s ffi_probe/tests -v
+.\ffi_probe\.venv\Scripts\python.exe -B -m unittest discover -s benchmarks/tests -v
 ```
 
-The tests check FIFO order, request fields, empty queues, repeated operations,
-batch handling, and invalid inputs. They also check the timing calculations in
-`simulate_fifo()` and compare mixed queue operations against `collections.deque`.
+Rust should report `test result: ok`; Python should finish with `OK`. The
+November 21 full-study logs record 6 Rust library tests, 2 native example tests,
+23 Python extension tests, and 13 benchmark tests: 44 total.
 
-## Queue interface
+The tests cover FIFO order, preserved fields, empty queues, repeated operations,
+batch sizes, invalid inputs, simulation timing and overflow, equivalent results,
+and benchmark normalization/statistics. `--all-targets` includes the native
+example tests. `-B` prevents Python from writing bytecode cache files.
 
-Each request contains `(id, arrival_ms, duration_ms)`. FIFO follows insertion
-order, regardless of the arrival timestamp.
+## Queue and simulation interface
 
 ```python
-from ffi_probe import PyRequestQueue
+from ffi_probe import PyRequestQueue, simulate_fifo
 
 queue = PyRequestQueue()
 queue.enqueue(id=1, arrival_ms=0, duration_ms=50)
@@ -52,76 +68,122 @@ assert len(queue) == 3
 assert queue.dequeue() == (1, 0, 50)
 assert queue.dequeue_batch(10) == [(2, 3, 60), (3, 5, 66)]
 assert queue.dequeue() is None
+
+records = simulate_fifo([(1, 5, 10), (2, 8, 3)])
+assert records == [(1, 5, 15, 0), (2, 15, 18, 7)]
 ```
 
-An empty single dequeue returns `None`; an empty batch dequeue returns `[]`.
-A batch removes up to the requested count. Request fields must fit in `u64`,
-and invalid input conversion rejects an enqueue batch before changing the queue.
+The queue follows insertion order. An empty single dequeue returns `None`; an
+empty batch dequeue returns `[]`. A batch removes at most the requested count.
+Request fields must fit in `u64`. PyO3 validates an enqueue batch before the
+wrapper starts changing the queue.
 
-## Run the benchmarks
+Simulation output is `(id, start_ms, finish_ms, wait_ms)`. Each call uses a fresh
+queue and clock. The wrapper checks finish-time overflow before calling the
+existing Rust simulator. It raises Python's `OverflowError` if the sum is too
+large. The simulator calculates hypothetical times; it does not sleep or run
+the requests.
 
-Run the experiment twice in separate Python processes, changing the case-order
-seed for the second run. Choose unused output directories; results are not
-overwritten.
+## Run the complete study
+
+First check the complete workflow with smaller Python workloads:
 
 ```powershell
-.\ffi_probe\.venv\Scripts\python.exe benchmarks/benchmark_local_queue.py --output benchmarks/results/reproduction-a
-.\ffi_probe\.venv\Scripts\python.exe benchmarks/benchmark_local_queue.py --seed 264 --output benchmarks/results/reproduction-b
+.\ffi_probe\.venv\Scripts\python.exe -B benchmarks/run_experiments.py --quick --repetitions 1 --output benchmarks/results/quick-check-new
 ```
 
-The benchmark checks that the installed extension matches the release library
-at `target/ffi-probe/release/ffi_probe.dll` using a file hash. If the build is in
-a different directory, supply its path with `--release-library`.
+Then run the full measurements:
 
-Default settings:
+```powershell
+.\ffi_probe\.venv\Scripts\python.exe -B benchmarks/run_experiments.py --output benchmarks/results/full-study-new
+```
 
-- Queue sizes: 100, 1,000, 10,000, and 100,000 requests.
-- Batch sizes: 1, 8, 64, 256, 1,024, and the whole queue. Sizes larger than the
-  queue are clipped, and duplicate cases are removed.
-- Two warm-up rounds and nine measured rounds per case, in shuffled order.
-- Repeated fill/drain cycles targeting 5 ms for the faster phase, with a limit
-  of 10,000 cycles per sample. Actual times and cycle counts are saved.
+Use an unused output directory each time, including after a failed run. The
+runner builds the release extension, runs all three test groups, builds the
+native benchmark, and runs the four workloads serially. Full defaults run every
+workload twice in separate processes, using different Python case-order seeds.
 
-Each cycle fills an empty queue and drains it, measuring enqueue and dequeue
-separately. The benchmark compares these interfaces:
+The runner requires this project's `ffi_probe/.venv` Python. It stops on a
+failed build, test, or experiment. A successful run ends with `Study completed`.
+Immediately afterward, `$LASTEXITCODE` should be `0`. `suite.json` should contain
+`"status": "complete"`.
 
-| Modes | What is measured |
+Finish editing source files before starting. The runner checks their hashes at
+the end to detect changes during the measurements. It does not run Git commands.
+
+## What each experiment measures
+
+| Experiment | Comparison and timing scope |
 | --- | --- |
-| `deque_single`, `rust_single` | One queue call per request. |
-| `deque_batch`, `rust_batch` | Batches using `deque.extend()` or the PyO3 batch methods. Deque batch removal uses a Python loop. |
-| `deque_copy_single`, `deque_copy_batch` | Additional deque cases that build new tuples during enqueue and dequeue to examine allocation costs. |
+| Fill/drain queue | Python deque versus PyO3 queue calls, with separate enqueue/dequeue timers. Input generation and empty queue construction are outside the timers. |
+| Full simulation | Python deque/calculations, Rust queue with Python calculations, or one Rust simulation call. Queue loading, calculations, and complete Python output creation are timed. |
+| Native Rust | Rust enqueue, dequeue, and the existing simulator without Python/PyO3. Removed-result allocation is timed; simulation queue loading is excluded. |
+| Interleaved queue | Remove and add small bursts while maintaining queue depth. Initial loading and incoming fixtures are outside the timers. |
 
-Batch inputs have two forms: `prepared` creates the batch lists before timing,
-while `sliced` includes creating each slice during enqueue timing. This makes
-the cost of preparing batches visible.
+Each timed run checks complete results outside its timers. Validation and final
+returned-output destruction are excluded; allocations and conversions occurring
+inside the measured operations remain included.
 
-Request creation, queue construction, correctness checks, and final result
-destruction are outside the timers. Queue growth, data conversion, Python loop
-work, and output creation are included. Every cycle checks the returned fields,
-FIFO order, and final queue length. Cyclic garbage collection is disabled during
-samples; reference counting remains active.
+Default Python queue/simulation sizes are 100, 1,000, 10,000, and 100,000, with
+two warm-ups and nine measured trials. Fill/drain repeats cycles to target
+approximately 5 ms for its faster phase; simulation targets 5 ms for the complete
+call. Both cap repetition at 10,000 cycles and save the actual cycle counts.
+The interleaved default uses depths 64, 1,024, and 10,000,
+bursts 1, 8, and 32, and 2,000 cycles per trial.
 
-## Results and interpretation
+The simplified native example uses constants in `benchmark_native.rs`: the same
+four sizes, two warm-ups, nine trials, and a target of one million requests per
+sample. It uses a fixed work count instead of duration-based calibration and
+prints raw CSV. The Python runner saves and summarizes that CSV. The native
+executable accepts no command-line options. `--quick` affects only the Python
+workloads; native settings remain the same.
 
-Each output directory contains:
+## Understand the modes
 
-- `environment.json`: software versions, machine information, parameters, and
-  source/build hashes.
-- `raw.csv`: individual samples, including separately marked warm-ups.
-- `summary.csv` and `summary.md`: medians, quartiles, and variability.
-- `comparisons.csv`: ratios of median times. A `deque_*_over_rust` ratio above
-  one favors Rust; `rust_single_over_rust` compares against individual Rust calls.
+`deque_single` and `rust_single` make one queue call per request. Python's deque
+stores references to existing Python tuples, while the Rust wrapper converts
+their numeric fields.
 
-Times are reported in **nanoseconds per request**, including repeated cycles.
-Lower is faster. Warm-ups are excluded from the summaries. Quartiles describe
-variation between trials and are not confidence intervals.
+`deque_batch` uses `deque.extend()` for enqueue and a Python pop loop for
+dequeue. `rust_batch` uses the PyO3 batch methods. The `deque_copy_*` controls
+create new tuples during enqueue and dequeue, but still share Python integers;
+they do not reproduce PyO3 conversion exactly.
 
-An important distinction is that deque stores references to Python objects,
-while the Rust interface converts numeric values and creates Python objects on
-return. The tuple-copy cases help examine allocation costs, but still share
-Python integers and do not reproduce PyO3 conversion exactly. Batching reduces
-the number of calls without removing per-request conversion costs.
+For batch inputs, `prepared` creates the batch lists before timing. `sliced`
+includes creating slices during enqueue timing. Neither removes per-request
+conversion costs from the Rust interface.
 
-These are queue fill/drain microbenchmarks on one machine. They do not measure
-vLLM inference throughput or token latency. The measured results and their
-implications are discussed in the [experiment report](../docs/local-queue-report.md).
+For the simulation comparison:
+
+| Mode | Queue | Scheduling calculations | Explicit Python-to-Rust calls per simulation |
+| --- | --- | --- | ---: |
+| `python_reference` | Python deque | Python | 0 |
+| `rust_queue_python_simulation` | Rust | Python | `2N + 1`, including construction |
+| `rust_bulk_simulation` | Rust | Rust | 1 |
+
+Bulk simulation calls the complete `simulate_fifo(requests)` operation. It does
+not call `enqueue_batch()`; once inside Rust, ordinary Rust queue calls do not
+cross the Python boundary again.
+
+## Read the output
+
+Start with `study-summary.md`. Each process set has `queue-N`, `simulation-N`,
+`native-N`, and `interleaved-N` directories containing raw CSV and summary
+CSV/Markdown. Python workloads save `environment.json`; native saves
+`environment.txt`. Python workloads also save comparison ratios. `suite.json`
+records commands, source/build hashes, settings, and status. `logs/` contains
+build, test, and experiment output.
+
+Times are nanoseconds per request, normalized over repeated cycles. Lower is
+faster. Summaries exclude warm-ups and show medians, inclusive quartiles, and
+variability. Quartiles describe the measured trials, not confidence intervals.
+Keep the two process runs visible rather than reporting only the best result.
+
+The interleaved `paired` value is enqueue plus dequeue time per remove/add pair.
+It is not divided by two and is not whole-trace wall time. Per-burst timer reads
+particularly affect small bursts; the saved timer diagnostic is not subtracted.
+
+Native and Python-facing timings have different boundaries, so their difference
+is not an exact measurement of FFI overhead. These experiments support local
+queue/interface comparisons, not a claim about vLLM inference throughput or
+token latency.
