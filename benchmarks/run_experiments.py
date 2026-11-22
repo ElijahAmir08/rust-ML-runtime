@@ -1,4 +1,4 @@
-"""Build, test, and run the independent queue study without Git or vLLM."""
+"""Build, test, and run the independent queue study"""
 
 import argparse
 import csv
@@ -24,7 +24,7 @@ SOURCES = [
     "benchmarks/benchmark_interleaved_queue.py", "benchmarks/run_experiments.py",
     "benchmarks/tests/test_local_queue.py", "benchmarks/tests/test_simulation_benchmark.py",
     "benchmarks/tests/test_interleaved_queue.py",
-    "benchmarks/tests/test_run_experiments.py", "benchmarks/audit_study.py",
+    "benchmarks/tests/test_run_experiments.py",
 ]
 
 
