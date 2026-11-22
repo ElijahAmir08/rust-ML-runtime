@@ -5,8 +5,9 @@ use pyo3::prelude::*;
 // is to be exposed to python
 #[pymodule]
 mod ffi_probe {
+    use pyo3::exceptions::PyOverflowError;
     use pyo3::prelude::*;
-    use rust_scheduler::{Request, RequestQueue};
+    use rust_scheduler::{Request, RequestQueue, simulate_fifo as simulate_rust_fifo};
 
     // Exposes a Rust struct as a python class
     #[pyclass]
@@ -72,6 +73,32 @@ mod ffi_probe {
         }
     }
 
+
+    // Return request records in insertion order
+    #[pyfunction]
+    fn simulate_fifo(requests: Vec<(u64, u64, u64)>) -> PyResult<Vec<(u64, u64, u64, u64)>> {
+        let mut queue = RequestQueue::new();
+        //Finish time of the previous request
+        let mut checked_now_ms: u64 = 0;
+        //Check the time arithmetic
+        for (id, arrival_ms, duration_ms) in requests {
+            // Start time can only be when the previous request finishes
+            let start_ms = checked_now_ms.max(arrival_ms);
+            match start_ms.checked_add(duration_ms) {
+                Some(finish_ms) => checked_now_ms = finish_ms,
+                None => return Err(PyOverflowError::new_err("finish_ms exceeds u64"))
+            }
+            queue.enqueue(Request {id, arrival_ms, duration_ms});
+        }
+        let records = simulate_rust_fifo(&mut queue);
+        let mut results = Vec::with_capacity(records.len());
+        for record in records {
+            results.push((record.id, record.start_ms, record.finish_ms, record.wait_ms));
+
+        }
+        // Finally the function succeeds and return the results
+        Ok(results)
+    }
     // Expose this function directly on the Python module
     #[pyfunction]
     fn count_requests(ids: Vec<u64>) -> usize {
