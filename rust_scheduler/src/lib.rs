@@ -133,4 +133,23 @@ mod tests { //Creates module containing the tests
         assert_eq!(queue.len(), 0);
         assert!(simulate_fifo(&mut queue).is_empty());
     }
+
+    #[test]
+    fn test_simulate_fifo_keeps_insertion_order() {
+        let mut queue = RequestQueue::new();
+        queue.enqueue(Request { id: 9, arrival_ms: 100, duration_ms: 0 });
+        queue.enqueue(Request { id: 2, arrival_ms: 0, duration_ms: 25 });
+        let records = simulate_fifo(&mut queue);
+        assert_eq!((records[0].id, records[0].start_ms, records[0].wait_ms), (9, 100, 0));
+        assert_eq!((records[1].id, records[1].start_ms, records[1].finish_ms, records[1].wait_ms), (2, 100, 125, 100));
+        assert_eq!(queue.len(), 0);
+    }
+
+    #[test]
+    fn test_simulate_fifo_largest_valid_timestamp() {
+        let mut queue = RequestQueue::new();
+        queue.enqueue(Request { id: 1, arrival_ms: u64::MAX, duration_ms: 0 });
+        let records = simulate_fifo(&mut queue);
+        assert_eq!((records[0].start_ms, records[0].finish_ms, records[0].wait_ms), (u64::MAX, u64::MAX, 0));
+    }
 }
