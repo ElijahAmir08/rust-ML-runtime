@@ -136,4 +136,33 @@
     - Challenges: 
         - These experiments demonstrate why the interface between Python and Rust is important when considering replacing CPU-side components of vLLM
         - I will continue to expose the existing Rust queue through PyO3 and benchmark its operations. As well as exploring any other strategies. However, for something like vLLM it does not seem likely that a Rust replacement in this form will show many improvements. 
-        
+
+
+# November 21st
+### What I have accomplished [EH]
+- Continued the Rust/PyO3 queue work and ran the complete experiments locally.
+- Worked through how the Python wrapper uses the existing Rust queue.
+    - The Rust queue returns `Option<Request>`, while the wrapper returns the request's three fields as a tuple or Python's `None` when the queue is empty.
+      - `&mut self` allows the queue methods to change the queue. The length method can use `&self` because it only reads the size.
+- Reviewed how the batch methods work.
+    - A batch dequeue removes the smaller of the requested amount and current queue length, so asking for more requests than exist drains what is available.
+    - `Vec::with_capacity(count)` reserves room but does not create requests. The loop still needs to push each removed request into the vector.
+    - Realized that fewer Python-to-Rust calls (Batching) do not mean the data conversion has disappeared. Each request still needs to be converted.
+- Learned/Used new Rust libraries:
+    - `Instant` measures elapsed time. 
+    - `black_box` helps discourage the compiler from removing the work being measured, although it is not a guarantee against every optimization.
+
+- Results: 
+     - With help interpreting the saved results, the distinction between a faster Rust operation and a useful Python-facing interface is clearer.
+    - At 100000 requests, batching 256 requests reduced Rust enqueue time from about 93-94 ns/request to 37 ns/request. Dequeue fell from about 110-112 to 56-57 ns/request.
+    - Ordinary `collections.deque` still performed these matched queue operations faster. Batching improved the Rust interface relative to its individual calls, but did not remove its conversion costs.
+    - Moving complete request handling into Rust was the positive result. At 100000 requests it took about 138-139 ns/request compared to 185-188 for the Python simulation, or about 25-26% less measured time.
+    - Keeping the simulation loop in Python while calling the Rust queue per request was slower than the Python reference.
+     - I need to look at both runs and the variability
+
+- Connection to the Project:
+    - This gives the project a tested numeric FIFO prototype and local measurements without depending on the full vLLM environment.
+    - The results suggest that deciding how much work Rust performs per call is important. Replacing a queue method alone was not enough to improve these local comparisons.
+    - The simulation calculates times from known durations; it does not execute inference requests. The measurements do not establish improved vLLM throughput or token latency.
+    - A possible integration still needs agreement on the actual request representation, required queue operations, and a profile showing whether queue work is important in the real runtime.
+    - The experiment instructions are in [README-local-queue.md](README-local-queue.md), and the measured results are summarized in [local-study-report.md](local-study-report md).
