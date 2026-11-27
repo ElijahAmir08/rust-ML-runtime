@@ -1,10 +1,46 @@
 # Local Rust/PyO3 queue study
 
-This report summarizes the full local run I did, and the measurements are visible in my-full-study
+## 1. Introduction and motivation
 
-The main result is that the division of responsibilities between Python and Rust is critical. Individual Python calls to the Rust queue were slower than ordinary collections.dequeue calls. Batching improved the Rust calls, but dequeue still won in matched queue comparisons. Moving the complete numeric FIFO simulation Rust produced a lower median time than the Python simulation at every tested size. 
+This report summarizes the full local run we did, and the measurements are visible in my-full-study
 
-At 100,000 requests, the bulk simulation took about 25-26% less measured time than Python. This is a result for a local simulation though, and does not integrate with vLLM. 
+We compared Python's 'collections.dequeue' with the Rust queue called through PyO3. The motivation was to investigate whether moving CPU-side request handling work into Rust could help a runtime such as vLLM. Before trying an integration, we  needed to understand what happened when Python called Rust, how data conversion affects time to complete, and how much work Rust should perform per call. 
+
+This report uses the full local run results. The measurements are saved in [my-full-study](../benchmarks/results/my-full-study/), with a [combined overview](../benchmarks/results/my-full-study/study-summary.md) and [commands](../benchmarks/results/my-full-study/suite.json).
+
+
+
+The main result is that the division of responsibilities between Python and Rust is critical. Individual Python calls to the Rust queue were slower than ordinary collections.dequeue calls. Batching improved the Rust calls, but dequeue still won in matched queue comparisons. The positive result came from moving the complete numeric FIFO simulation into Rust. The median time was lower at every tested size in both process runs. At 100,000 requests, it took about 25-26% less measured time than the Python simulation. 
+
+## 2. Research Questions and Hypotheses
+
+We organize the comparisons around the following questions. The hypotheses here are what we suspected would happen before running the measurements.
+
+| Question | Hypothesis examined | Result in this study |
+| --- | --- | --- |
+| Does replacing Python queue calls with the Rust interface help? | A Rust FIFO queue called through PyO3 will not lower queue-operation time due to conversion overhead | Supported by the selected scalar and batch comparisons with ordinary deque. |
+| Does sending requests in batches help the Rust interface? | Fewer calls improve Rust's enqueue/dequeue time relative to individual Rust calls. | Supported for useful batch sizes such as 256; the benefit does not mean every batch size is better or that Rust beats deque. |
+| Does moving the FIFO processing loop and time calculations into Rust help? | A complete Rust simulation call will only slightly be better than Python's | Supported by the median at every tested request count in both process runs. Improved more than originally anticipated. |
+
+An important disctinction throughout this study is that a complete queue-processing task does not mean that its queue container alone is faster. This is a matter of tradeoffs and how much work we decide to give Rust to do to lessen the PyO3 calls. 
+
+## 3. Background: Rust, Python, PyO3, and vLLM
+
+The Rust queue uses `VecDeque`, a double-ended queue, to add requests at the
+back and remove them from the front. The FIFO rule is insertion order. Arrival
+timestamps are data used by the simulator; the queue does not sort by them.
+
+Python's `collections.deque` already provides optimized native queue operations.
+The comparison therefore measures both the container and the interface used to
+access it, including any conversions required by the Rust wrapper.
+
+PyO3 exposes Rust functions and classes to Python. It also converts values
+between the languages. A Python request tuple is not automatically an owned
+Rust `Request`; its fields must be extracted and checked. Returning a request
+also creates a Python representation. The Python-facing timings include PyO3's
+input and output conversion work.
+
+
 
 ## Implementation and Question
 
