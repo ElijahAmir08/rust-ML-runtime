@@ -40,7 +40,7 @@ Rust `Request`; its fields must be extracted and checked. Returning a request
 also creates a Python representation. The Python-facing timings include PyO3's
 input and output conversion work.
 
-
+vLLM is the intended integration, but this simulation uses numeric request records instead of live request objects. A seperate [compatibility analysis] examines the locally avaliable queue and scheduler source. The local performance study and this static analysis answer two questions. What is the performance of these interfaces and what behavior a compatible replacement needs.
 
 ## Implementation and Question
 
