@@ -41,26 +41,29 @@ def timeseries(title, sql, gp, axis, unit=None, display="${__field.labels.label}
                         "tooltip": {"mode": "multi", "sort": "desc"}}}
 
 
-def barchart(title, sql, gp, axis, unit=None, desc="", log=False, colors=None):
-    """Bars per offered rate. `axis` labels the y-axis; the x-axis is the offered load."""
+def barchart(title, sql, gp, axis, unit=None, desc="", log=False, colors=None, x="rate", transformations=None):
+    """Bars per x value (default: offered rate). `axis` labels the y-axis. x=None: the first text column
+    (what a groupingToMatrix transformation produces, named "rate\\experiment")."""
     custom = {"fillOpacity": 85, "lineWidth": 0, "axisLabel": axis}
     if log:
         custom["scaleDistribution"] = {"type": "log", "log": 10}
     overrides = [{"matcher": {"id": "byName", "options": name},
                   "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": c}}]}
                  for name, c in (colors or {}).items()]
-    overrides.append({"matcher": {"id": "byName", "options": "rate"},
+    overrides.append({"matcher": {"id": "byRegexp", "options": "^rate"},
                       "properties": [{"id": "custom.axisLabel", "value": "offered load (requests per second)"}]})
     defaults = {"custom": custom}
     if unit:
         defaults["unit"] = unit
+    options = {"orientation": "vertical", "groupWidth": 0.75, "barWidth": 0.9,
+               "showValue": "never", "stacking": "none", "xTickLabelRotation": 0,
+               "legend": {"displayMode": "list", "placement": "bottom", "showLegend": True},
+               "tooltip": {"mode": "multi", "sort": "none"}}
+    if x:
+        options["xField"] = x
     return {"type": "barchart", "title": title, "description": desc, "gridPos": gp, "datasource": DS,
-            "targets": [target(sql, fmt="table")],
-            "fieldConfig": {"defaults": defaults, "overrides": overrides},
-            "options": {"xField": "rate", "orientation": "vertical", "groupWidth": 0.75, "barWidth": 0.9,
-                        "showValue": "never", "stacking": "none", "xTickLabelRotation": 0,
-                        "legend": {"displayMode": "list", "placement": "bottom", "showLegend": True},
-                        "tooltip": {"mode": "multi", "sort": "none"}}}
+            "targets": [target(sql, fmt="table")], "transformations": transformations or [],
+            "fieldConfig": {"defaults": defaults, "overrides": overrides}, "options": options}
 
 
 def table(title, sql, gp, link=True, desc=""):
@@ -117,7 +120,10 @@ def dashboard(uid, title, panels, variables, time_from, time_to, desc):
     return {"uid": uid, "title": title, "description": desc, "tags": ["vllm", "workload_sim"],
             "timezone": "utc", "schemaVersion": 39, "editable": True, "graphTooltip": 1,
             "time": {"from": time_from, "to": time_to}, "timepicker": {}, "refresh": "",
-            "templating": {"list": variables}, "panels": panels, "annotations": {"list": []}}
+            "templating": {"list": variables}, "panels": panels, "annotations": {"list": []},
+            # links to the other dashboards, top right
+            "links": [{"type": "dashboards", "tags": ["workload_sim"], "asDropdown": False, "title": "Dashboards",
+                       "includeVars": False, "keepTime": False, "targetBlank": False, "icon": "external link"}]}
 
 
 LATENCY_COLS = [  # (summary metric, table label, unit, decimals)
@@ -139,7 +145,8 @@ RUN_TABLE_SQL = """SELECT label AS run, scenario, rate AS [rate (req/s)], rep AS
   srv_kv_xfer_mean_ms AS [P/D KV transfer, mean (ms)], srv_kv_xfer_gb_per_s AS [P/D KV transfer (GB/s)],
   successes AS [completed (requests)], requests AS [sent (requests)], client_max_lag_ms AS [client max lag (ms)],
   run_id, experiment, from_ms, to_ms
-FROM runs WHERE experiment = '$experiment' {extra} ORDER BY mode, scenario, rate, rep"""
+FROM runs WHERE {where} ORDER BY mode, scenario, rate, experiment, rep"""
+EXPS = "experiment IN (${experiments:sqlstring})"  # multi-value experiments variable (compare dashboard)
 TABLE_DECIMALS = {
     "rate (req/s)": 2, "offered (req/s)": 2, "completed (req/s)": 2, "output (tokens/s)": 0,
     **{f"{lbl} {s} ({unit})": dec for _, lbl, unit, dec in LATENCY_COLS for s in STATS},
@@ -265,7 +272,8 @@ def overview():
     y += 8
     panels.append(row("All runs (click a run to open it over time)", y))
     y += 1
-    panels.append(table("Runs", RUN_TABLE_SQL.format(extra=""), {"x": 0, "y": y, "w": 24, "h": 14}))
+    panels.append(table("Runs", RUN_TABLE_SQL.format(where="experiment = '$experiment'"),
+                        {"x": 0, "y": y, "w": 24, "h": 14}))
     variables = [
         var("experiment", "Experiment", "SELECT DISTINCT experiment FROM runs ORDER BY experiment"),
         var("scenario", "Scenario",
@@ -347,21 +355,122 @@ def run_detail():
         timeseries("P/D: KV transfers per 1 s sample", f"SELECT time, kv_xfers AS value, label {s}",
                    {"x": 16, "y": 45, "w": 8, "h": 8}, "transfers", unit="none", min_=0,
                    desc="Disaggregated prefill/decode only: requests whose KV the decode GPU pulled over NIXL."),
-        table("Selected runs", RUN_TABLE_SQL.format(extra="AND " + RUNS), {"x": 0, "y": 53, "w": 24, "h": 6},
+        table("Selected runs", RUN_TABLE_SQL.format(where=RUNS), {"x": 0, "y": 53, "w": 24, "h": 6},
               link=False),
     ]
-    variables = [
-        var("experiment", "Experiment", "SELECT DISTINCT experiment FROM runs ORDER BY experiment"),
+    variables = [  # several experiments: the same scenario and rate of each sit next to each other in Run
+        var("experiment", "Experiment(s)", "SELECT DISTINCT experiment FROM runs ORDER BY experiment",
+            multi=True, include_all=True),
         var("run", "Run",
-            "SELECT run_id AS __value, label AS __text FROM runs WHERE experiment = '$experiment' "
-            "ORDER BY mode, scenario, rate, rep", multi=True),
+            "SELECT run_id AS __value, label AS __text FROM runs WHERE experiment IN (${experiment:sqlstring}) "
+            "ORDER BY mode, scenario, rate, experiment, rep", multi=True),
     ]
     return dashboard("vllm-run", "vLLM run detail", panels, variables, "1999-12-31T23:59:55.000Z", "2000-01-01T00:05:00.000Z",
                      "Load, vLLM scheduler state and latency over the course of selected runs.")
 
 
+COMPARE_GUIDE = """**Compare experiments.** Pick two or more experiments in *Experiments*. Each scenario row has one
+bar per experiment at every offered rate (x-axis), each bar the **median over repeats**. A missing bar means that
+experiment did not run that rate (the 2-GPU experiments sweep higher rates). Sweep runs of the same scenario use the
+same seeds, duration and warmup in every experiment, so same rate = same arrivals and prompts. The replay row
+compares trace replays (mean over repeats; check the experiments replayed the same window, see the table). To overlay
+runs from different experiments over time, select them in **vLLM run detail** (its *Experiment(s)* is multi-select)."""
+
+
+def compare():
+    def by_exp(col, scale=1):
+        """rate, experiment, value: every (rate, experiment) pair, so each experiment is a column in every chart
+        and keeps its color (null where it did not run that rate); groupingToMatrix turns it into one column
+        per experiment."""
+        val = f"a.[{col}]" + (f" * {scale}" if scale != 1 else "")
+        return (f"SELECT printf('%g req/s', r.rate) AS rate, e.experiment, {val} AS value "
+                f"FROM (SELECT DISTINCT rate FROM sweep_agg WHERE {EXPS} AND scenario = '$scenario') r "
+                f"CROSS JOIN (SELECT DISTINCT experiment FROM sweep_agg WHERE {EXPS} AND scenario = '$scenario') e "
+                f"LEFT JOIN sweep_agg a ON a.experiment = e.experiment AND a.scenario = '$scenario' AND a.rate = r.rate "
+                f"ORDER BY r.rate, e.experiment")
+
+    matrix = [{"id": "groupingToMatrix", "options": {"columnField": "experiment", "rowField": "rate",
+                                                     "valueField": "value", "emptyValue": "null"}}]
+    charts = [  # (title, sweep_agg column, y-axis label, unit, log scale, scale, description), 4 per row
+        ("Completed (requests/s)", "steady_requests_per_s_med", "throughput (requests/s)", "reqps", False, 1,
+         "Steady-state throughput. Below the offered rate (x-axis) = past saturation."),
+        ("Output throughput (tokens/s)", "steady_output_tokens_per_s_med", "output tokens per second", "none",
+         False, 1, ""),
+        ("vLLM queue: mean requests waiting", "srv_waiting_mean_med", "requests waiting", "none", False, 1,
+         "Summed over both servers for 2-GPU experiments."),
+        ("KV cache used, mean (%)", "srv_kv_cache_usage_mean_med", "KV-cache blocks in use (%)", "percent", False,
+         100, "Summed over both servers for 2-GPU experiments, so up to 200%."),
+        ("Time to first token p50 (log scale)", "ttft_p50_ms_med", "time to first token", "ms", True, 1, ""),
+        ("Inter-token latency p50", "itl_p50_ms_med", "gap between tokens", "ms", False, 1, ""),
+        ("Time per output token p50", "tpot_p50_ms_med", "time per output token", "ms", False, 1, ""),
+        ("End-to-end latency p50 (log scale)", "e2e_p50_ms_med", "end-to-end latency", "ms", True, 1, ""),
+        ("Time to first token p99 (log scale)", "ttft_p99_ms_med", "time to first token", "ms", True, 1, ""),
+        ("Inter-token latency p99", "itl_p99_ms_med", "gap between tokens", "ms", False, 1,
+         "Decode stalls: a big prefill in the same step, or a preemption."),
+        ("Time per output token p99", "tpot_p99_ms_med", "time per output token", "ms", False, 1, ""),
+        ("End-to-end latency p99 (log scale)", "e2e_p99_ms_med", "end-to-end latency", "ms", True, 1, ""),
+        ("Preemptions (count per run)", "srv_preemptions_med", "preemptions", "none", False, 1, ""),
+        ("Prefix cache hit rate (%)", "srv_prefix_cache_hit_rate_med", "prompt tokens found in cache (%)",
+         "percent", False, 100, "Should be ~0: prompts are random and the cache is reset before every run."),
+        ("vLLM queue wait: mean (ms)", "srv_queue_mean_ms_med", "time in vLLM's queue", "ms", False, 1, ""),
+        ("P/D: KV transfer time per request, mean (ms)", "srv_kv_xfer_mean_ms_med", "transfer time", "ms", False,
+         1, "Disaggregated prefill/decode experiments only."),
+    ]
+    panels = [text(COMPARE_GUIDE, {"x": 0, "y": 0, "w": 24, "h": 4})]
+    y = 4
+    panels.append(row("$scenario", y, repeat="scenario"))
+    y += 1
+    for i, (title, col, axis, unit, log, scale, desc) in enumerate(charts):
+        if i and i % 4 == 0:
+            y += 8
+        panels.append(barchart(title, by_exp(col, scale), {"x": 6 * (i % 4), "y": y, "w": 6, "h": 8}, axis,
+                               unit=unit, log=log, desc=desc, x=None, transformations=matrix))
+    y += 8
+
+    panels.append(row("Replay (trace)", y))
+    y += 1
+    rep = f"FROM runs WHERE mode = 'replay' AND {EXPS} GROUP BY experiment ORDER BY experiment"
+
+    def pq(m):  # p50 and p99 of one latency metric, one bar group per experiment
+        return f"SELECT experiment, AVG({m}_p50_ms) AS p50, AVG({m}_p99_ms) AS p99 {rep}"
+
+    for i, (title, sql, axis, unit, log, colors) in enumerate([
+        ("Replay: completed (requests/s) and output (tokens/s ÷ 100)",
+         f"SELECT experiment, AVG(steady_requests_per_s) AS [requests/s], "
+         f"AVG(steady_output_tokens_per_s) / 100 AS [output tokens/s ÷ 100] {rep}",
+         "throughput", "none", False, {"requests/s": "#94a3b8", "output tokens/s ÷ 100": "#2563eb"}),
+        ("Replay: time to first token p50, p99 (log scale)", pq("ttft"), "time to first token", "ms", True,
+         shades("#1d4ed8", "#60a5fa")),
+        ("Replay: inter-token latency p50, p99", pq("itl"), "gap between tokens", "ms", False,
+         shades("#7c3aed", "#c4b5fd")),
+        ("Replay: end-to-end latency p50, p99 (log scale)", pq("e2e"), "end-to-end latency", "ms", True,
+         shades("#9a3412", "#fdba74")),
+    ]):
+        panels.append(barchart(title, sql, {"x": 6 * i, "y": y, "w": 6, "h": 8}, axis, unit=unit, log=log,
+                               colors=colors, x="experiment"))
+    y += 8
+    panels.append(row("All runs of the selected experiments (click a run to open it over time)", y))
+    y += 1
+    panels.append(table("Runs", RUN_TABLE_SQL.format(where=EXPS), {"x": 0, "y": y, "w": 24, "h": 14}))
+    variables = [
+        var("experiments", "Experiments", "SELECT DISTINCT experiment FROM runs ORDER BY experiment",
+            multi=True, include_all=True),
+        var("scenario", "Scenario",
+            f"SELECT DISTINCT scenario FROM sweep_agg WHERE {EXPS} ORDER BY "
+            "CASE scenario WHEN 'scheduler' THEN 0 WHEN 'baseline' THEN 1 WHEN 'kv_cache' THEN 2 ELSE 3 END",
+            multi=True, include_all=True),
+    ]
+    d = dashboard("vllm-compare", "vLLM: compare experiments", panels, variables, "now-1h", "now",
+                  "The same scenarios and rates side by side for several experiments.")
+    d["timepicker"] = {"hidden": True}
+    for v in d["templating"]["list"]:
+        if v["name"] == "scenario":
+            v["current"] = {"selected": True, "text": ["All"], "value": ["$__all"]}
+    return d
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    for name, d in (("overview", overview()), ("run_detail", run_detail())):
+    for name, d in (("overview", overview()), ("run_detail", run_detail()), ("compare", compare())):
         (OUT / f"{name}.json").write_text(json.dumps(d, indent=2) + "\n")
         print(f"wrote {OUT / name}.json")

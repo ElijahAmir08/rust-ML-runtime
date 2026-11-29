@@ -12,8 +12,9 @@ Needs Docker (Docker Desktop on a Mac). From this folder:
 docker compose up        # first start downloads Grafana and the SQLite plugin
 ```
 
-Open <http://localhost:3000>. It opens on **vLLM baseline: overview**; the other dashboard is
-**vLLM run detail** (both are in the *vLLM benchmarks* folder). Stop with `Ctrl-C`, or
+Open <http://localhost:3000>. It opens on **vLLM baseline: overview**; the others are
+**vLLM run detail** and **vLLM: compare experiments** (all in the *vLLM benchmarks* folder, and linked at the
+top right of each dashboard). Stop with `Ctrl-C`, or
 `docker compose down` to remove the containers (`-v` also removes the stored database).
 
 By default it reads `../baselines/`, the committed results. To look at another folder of results:
@@ -33,7 +34,8 @@ docker compose run --rm loader
 | Dashboard | Shows |
 |---|---|
 | **overview** | One section per scenario, each value the median over repeats at each offered rate: throughput (requests and tokens/s), vLLM batch/queue and queue wait; TTFT, TPOT, ITL, E2E and normalized latency (mean, p50, p99); KV-cache use (mean, max), preemptions and the share of requests queued > 1 s. A table of every run at the bottom with every summary metric (incl. p90/p95); click a run's name to open it in *run detail*. |
-| **run detail** | Selected runs over time: arrivals and completions per second, `num_requests_running` (batch), `num_requests_waiting` (queue), KV-cache usage, TTFT/TPOT/E2E/normalized-latency percentiles per 10 s window, and one dot per request for TTFT and end-to-end latency. Select several runs in *Run* to overlay them. |
+| **run detail** | Selected runs over time: arrivals and completions per second, `num_requests_running` (batch), `num_requests_waiting` (queue), KV-cache usage, TTFT/TPOT/E2E/normalized-latency percentiles per 10 s window, and one dot per request for TTFT and end-to-end latency. Select several runs in *Run* to overlay them; *Experiment(s)* is multi-select, so you can overlay e.g. the same rate from two experiments. |
+| **compare experiments** | Pick several experiments: per scenario, one bar per experiment at every offered rate (median over repeats) for throughput, queue, KV-cache use, TTFT/ITL/TPOT/E2E p50 and p99, preemptions, prefix-cache hit rate and P/D transfer time. A missing bar = that experiment didn't run that rate. Then the trace replays side by side, and a table of every run of the selected experiments. |
 
 **Time axis.** Sweep runs are placed at 2000-01-01 00:00 UTC, so the axis reads as elapsed time
 (`00:01:30` = 90 s after the first request) and runs line up when overlaid. The first `warmup`
