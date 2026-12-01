@@ -1957,8 +1957,8 @@
             "uid": "workload-sim"
           },
           "queryType": "table",
-          "queryText": "SELECT label AS run, scenario, rate AS [rate (req/s)], rep AS repeat,\n  offered_rps AS [offered (req/s)], steady_requests_per_s AS [completed (req/s)],\n  steady_output_tokens_per_s AS [output (tokens/s)],\n  ttft_mean_ms AS [TTFT mean (ms)],\n  ttft_p50_ms AS [TTFT p50 (ms)],\n  ttft_p90_ms AS [TTFT p90 (ms)],\n  ttft_p95_ms AS [TTFT p95 (ms)],\n  ttft_p99_ms AS [TTFT p99 (ms)],\n  tpot_mean_ms AS [TPOT mean (ms/token)],\n  tpot_p50_ms AS [TPOT p50 (ms/token)],\n  tpot_p90_ms AS [TPOT p90 (ms/token)],\n  tpot_p95_ms AS [TPOT p95 (ms/token)],\n  tpot_p99_ms AS [TPOT p99 (ms/token)],\n  itl_mean_ms AS [ITL mean (ms)],\n  itl_p50_ms AS [ITL p50 (ms)],\n  itl_p90_ms AS [ITL p90 (ms)],\n  itl_p95_ms AS [ITL p95 (ms)],\n  itl_p99_ms AS [ITL p99 (ms)],\n  e2e_mean_ms AS [E2E mean (ms)],\n  e2e_p50_ms AS [E2E p50 (ms)],\n  e2e_p90_ms AS [E2E p90 (ms)],\n  e2e_p95_ms AS [E2E p95 (ms)],\n  e2e_p99_ms AS [E2E p99 (ms)],\n  norm_latency_mean_ms AS [norm. latency mean (ms/token)],\n  norm_latency_p50_ms AS [norm. latency p50 (ms/token)],\n  norm_latency_p90_ms AS [norm. latency p90 (ms/token)],\n  norm_latency_p95_ms AS [norm. latency p95 (ms/token)],\n  norm_latency_p99_ms AS [norm. latency p99 (ms/token)],\n  srv_running_mean AS [batch: mean running (requests)], srv_waiting_mean AS [queue: mean waiting (requests)],\n  srv_waiting_max AS [queue: max waiting (requests)],\n  srv_kv_cache_usage_mean * 100 AS [KV cache used, mean (%)], srv_kv_cache_usage_max * 100 AS [KV cache used, max (%)],\n  srv_preemptions AS [preemptions (count)], srv_queue_mean_ms AS [vLLM queue wait, mean (ms)],\n  [srv_queue_frac_over_1.0s] * 100 AS [waited > 1 s in vLLM queue (%)],\n  srv_prefix_cache_hit_rate * 100 AS [prefix cache hit rate (%)],\n  srv_resume_cache_hit_rate * 100 AS [resumed after preemption: KV still cached (%)],\n  srv_kv_xfer_mean_ms AS [P/D KV transfer, mean (ms)], srv_kv_xfer_gb_per_s AS [P/D KV transfer (GB/s)],\n  successes AS [completed (requests)], requests AS [sent (requests)], client_max_lag_ms AS [client max lag (ms)],\n  run_id, experiment, from_ms, to_ms\nFROM runs WHERE experiment IN (${experiments:sqlstring}) ORDER BY mode, scenario, rate, experiment, rep",
-          "rawQueryText": "SELECT label AS run, scenario, rate AS [rate (req/s)], rep AS repeat,\n  offered_rps AS [offered (req/s)], steady_requests_per_s AS [completed (req/s)],\n  steady_output_tokens_per_s AS [output (tokens/s)],\n  ttft_mean_ms AS [TTFT mean (ms)],\n  ttft_p50_ms AS [TTFT p50 (ms)],\n  ttft_p90_ms AS [TTFT p90 (ms)],\n  ttft_p95_ms AS [TTFT p95 (ms)],\n  ttft_p99_ms AS [TTFT p99 (ms)],\n  tpot_mean_ms AS [TPOT mean (ms/token)],\n  tpot_p50_ms AS [TPOT p50 (ms/token)],\n  tpot_p90_ms AS [TPOT p90 (ms/token)],\n  tpot_p95_ms AS [TPOT p95 (ms/token)],\n  tpot_p99_ms AS [TPOT p99 (ms/token)],\n  itl_mean_ms AS [ITL mean (ms)],\n  itl_p50_ms AS [ITL p50 (ms)],\n  itl_p90_ms AS [ITL p90 (ms)],\n  itl_p95_ms AS [ITL p95 (ms)],\n  itl_p99_ms AS [ITL p99 (ms)],\n  e2e_mean_ms AS [E2E mean (ms)],\n  e2e_p50_ms AS [E2E p50 (ms)],\n  e2e_p90_ms AS [E2E p90 (ms)],\n  e2e_p95_ms AS [E2E p95 (ms)],\n  e2e_p99_ms AS [E2E p99 (ms)],\n  norm_latency_mean_ms AS [norm. latency mean (ms/token)],\n  norm_latency_p50_ms AS [norm. latency p50 (ms/token)],\n  norm_latency_p90_ms AS [norm. latency p90 (ms/token)],\n  norm_latency_p95_ms AS [norm. latency p95 (ms/token)],\n  norm_latency_p99_ms AS [norm. latency p99 (ms/token)],\n  srv_running_mean AS [batch: mean running (requests)], srv_waiting_mean AS [queue: mean waiting (requests)],\n  srv_waiting_max AS [queue: max waiting (requests)],\n  srv_kv_cache_usage_mean * 100 AS [KV cache used, mean (%)], srv_kv_cache_usage_max * 100 AS [KV cache used, max (%)],\n  srv_preemptions AS [preemptions (count)], srv_queue_mean_ms AS [vLLM queue wait, mean (ms)],\n  [srv_queue_frac_over_1.0s] * 100 AS [waited > 1 s in vLLM queue (%)],\n  srv_prefix_cache_hit_rate * 100 AS [prefix cache hit rate (%)],\n  srv_resume_cache_hit_rate * 100 AS [resumed after preemption: KV still cached (%)],\n  srv_kv_xfer_mean_ms AS [P/D KV transfer, mean (ms)], srv_kv_xfer_gb_per_s AS [P/D KV transfer (GB/s)],\n  successes AS [completed (requests)], requests AS [sent (requests)], client_max_lag_ms AS [client max lag (ms)],\n  run_id, experiment, from_ms, to_ms\nFROM runs WHERE experiment IN (${experiments:sqlstring}) ORDER BY mode, scenario, rate, experiment, rep",
+          "queryText": "SELECT label AS run, scenario, rate AS [rate (req/s)], rep AS repeat,\n  offered_rps AS [offered (req/s)], steady_requests_per_s AS [completed (req/s)],\n  steady_output_tokens_per_s AS [output (tokens/s)],\n  ttft_mean_ms AS [TTFT mean (ms)],\n  ttft_p50_ms AS [TTFT p50 (ms)],\n  ttft_p90_ms AS [TTFT p90 (ms)],\n  ttft_p95_ms AS [TTFT p95 (ms)],\n  ttft_p99_ms AS [TTFT p99 (ms)],\n  tpot_mean_ms AS [TPOT mean (ms/token)],\n  tpot_p50_ms AS [TPOT p50 (ms/token)],\n  tpot_p90_ms AS [TPOT p90 (ms/token)],\n  tpot_p95_ms AS [TPOT p95 (ms/token)],\n  tpot_p99_ms AS [TPOT p99 (ms/token)],\n  itl_mean_ms AS [ITL mean (ms)],\n  itl_p50_ms AS [ITL p50 (ms)],\n  itl_p90_ms AS [ITL p90 (ms)],\n  itl_p95_ms AS [ITL p95 (ms)],\n  itl_p99_ms AS [ITL p99 (ms)],\n  e2e_mean_ms AS [E2E mean (ms)],\n  e2e_p50_ms AS [E2E p50 (ms)],\n  e2e_p90_ms AS [E2E p90 (ms)],\n  e2e_p95_ms AS [E2E p95 (ms)],\n  e2e_p99_ms AS [E2E p99 (ms)],\n  norm_latency_mean_ms AS [norm. latency mean (ms/token)],\n  norm_latency_p50_ms AS [norm. latency p50 (ms/token)],\n  norm_latency_p90_ms AS [norm. latency p90 (ms/token)],\n  norm_latency_p95_ms AS [norm. latency p95 (ms/token)],\n  norm_latency_p99_ms AS [norm. latency p99 (ms/token)],\n  srv_running_mean AS [batch: mean running (requests)], srv_waiting_mean AS [queue: mean waiting (requests)],\n  srv_waiting_max AS [queue: max waiting (requests)],\n  srv_kv_cache_usage_mean * 100 AS [KV cache used, mean (%)], srv_kv_cache_usage_max * 100 AS [KV cache used, max (%)],\n  srv_preemptions AS [preemptions (count)], srv_queue_mean_ms AS [vLLM queue wait, mean (ms)],\n  [srv_queue_frac_over_1.0s] * 100 AS [waited > 1 s in vLLM queue (%)],\n  srv_prefix_cache_hit_rate * 100 AS [prefix cache hit rate (%)],\n  srv_resume_cache_hit_rate * 100 AS [resumed after preemption: KV still cached (%)],\n  srv_kv_xfer_mean_ms AS [P/D KV transfer, mean (ms)], srv_kv_xfer_gb_per_s AS [P/D KV transfer (GB/s)],\n  ttft_all_mean_ms AS [TTFT mean, all requests (ms)], ttft_outside_vllm_ms AS [TTFT outside vLLM (ms)],\n  ttft_vllm_handoff_ms AS [TTFT vLLM handoffs (ms)], srv_queue_mean_ms AS [TTFT in vLLM queue (ms)],\n  srv_prefill_mean_ms AS [TTFT prefill (ms)], ttft_pd_prefill_server_ms AS [P/D TTFT: prefill server (ms)],\n  ttft_pd_decode_server_ms AS [P/D TTFT: decode server (ms)],\n  successes AS [completed (requests)], requests AS [sent (requests)], client_max_lag_ms AS [client max lag (ms)],\n  run_id, experiment, from_ms, to_ms\nFROM runs WHERE experiment IN (${experiments:sqlstring}) ORDER BY mode, scenario, rate, experiment, rep",
+          "rawQueryText": "SELECT label AS run, scenario, rate AS [rate (req/s)], rep AS repeat,\n  offered_rps AS [offered (req/s)], steady_requests_per_s AS [completed (req/s)],\n  steady_output_tokens_per_s AS [output (tokens/s)],\n  ttft_mean_ms AS [TTFT mean (ms)],\n  ttft_p50_ms AS [TTFT p50 (ms)],\n  ttft_p90_ms AS [TTFT p90 (ms)],\n  ttft_p95_ms AS [TTFT p95 (ms)],\n  ttft_p99_ms AS [TTFT p99 (ms)],\n  tpot_mean_ms AS [TPOT mean (ms/token)],\n  tpot_p50_ms AS [TPOT p50 (ms/token)],\n  tpot_p90_ms AS [TPOT p90 (ms/token)],\n  tpot_p95_ms AS [TPOT p95 (ms/token)],\n  tpot_p99_ms AS [TPOT p99 (ms/token)],\n  itl_mean_ms AS [ITL mean (ms)],\n  itl_p50_ms AS [ITL p50 (ms)],\n  itl_p90_ms AS [ITL p90 (ms)],\n  itl_p95_ms AS [ITL p95 (ms)],\n  itl_p99_ms AS [ITL p99 (ms)],\n  e2e_mean_ms AS [E2E mean (ms)],\n  e2e_p50_ms AS [E2E p50 (ms)],\n  e2e_p90_ms AS [E2E p90 (ms)],\n  e2e_p95_ms AS [E2E p95 (ms)],\n  e2e_p99_ms AS [E2E p99 (ms)],\n  norm_latency_mean_ms AS [norm. latency mean (ms/token)],\n  norm_latency_p50_ms AS [norm. latency p50 (ms/token)],\n  norm_latency_p90_ms AS [norm. latency p90 (ms/token)],\n  norm_latency_p95_ms AS [norm. latency p95 (ms/token)],\n  norm_latency_p99_ms AS [norm. latency p99 (ms/token)],\n  srv_running_mean AS [batch: mean running (requests)], srv_waiting_mean AS [queue: mean waiting (requests)],\n  srv_waiting_max AS [queue: max waiting (requests)],\n  srv_kv_cache_usage_mean * 100 AS [KV cache used, mean (%)], srv_kv_cache_usage_max * 100 AS [KV cache used, max (%)],\n  srv_preemptions AS [preemptions (count)], srv_queue_mean_ms AS [vLLM queue wait, mean (ms)],\n  [srv_queue_frac_over_1.0s] * 100 AS [waited > 1 s in vLLM queue (%)],\n  srv_prefix_cache_hit_rate * 100 AS [prefix cache hit rate (%)],\n  srv_resume_cache_hit_rate * 100 AS [resumed after preemption: KV still cached (%)],\n  srv_kv_xfer_mean_ms AS [P/D KV transfer, mean (ms)], srv_kv_xfer_gb_per_s AS [P/D KV transfer (GB/s)],\n  ttft_all_mean_ms AS [TTFT mean, all requests (ms)], ttft_outside_vllm_ms AS [TTFT outside vLLM (ms)],\n  ttft_vllm_handoff_ms AS [TTFT vLLM handoffs (ms)], srv_queue_mean_ms AS [TTFT in vLLM queue (ms)],\n  srv_prefill_mean_ms AS [TTFT prefill (ms)], ttft_pd_prefill_server_ms AS [P/D TTFT: prefill server (ms)],\n  ttft_pd_decode_server_ms AS [P/D TTFT: decode server (ms)],\n  successes AS [completed (requests)], requests AS [sent (requests)], client_max_lag_ms AS [client max lag (ms)],\n  run_id, experiment, from_ms, to_ms\nFROM runs WHERE experiment IN (${experiments:sqlstring}) ORDER BY mode, scenario, rate, experiment, rep",
           "timeColumns": [
             "time"
           ]
@@ -2849,6 +2849,146 @@
               {
                 "id": "custom.minWidth",
                 "value": 186
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TTFT mean, all requests (ms)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 258
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TTFT outside vLLM (ms)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 210
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TTFT vLLM handoffs (ms)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 218
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TTFT in vLLM queue (ms)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 218
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TTFT prefill (ms)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 170
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "P/D TTFT: prefill server (ms)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 266
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "P/D TTFT: decode server (ms)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 258
               }
             ]
           },

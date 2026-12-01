@@ -19,7 +19,7 @@ import pandas as pd
 from .client import VLLMClient
 from .load_generator import LoadGenerator
 from .metrics import RunMetrics
-from .server_metrics import ServerMonitor
+from .server_metrics import ServerMonitor, ttft_breakdown
 from .workload import PoissonWorkload, ReplayWorkload, Workload, load_trace, scenario_rows
 
 DEFAULT_TRACE = Path(__file__).parent.parent / "AzureLLMInferenceTrace_conv_1week.csv"
@@ -56,6 +56,9 @@ async def run_workload(args, workload: Workload, warmup: float,
             async with ServerMonitor(args.metrics_url, args.monitor_interval) as mon:
                 results = await gen.run(requests)
             server, series = mon.summary(gen.start, warmup), mon.timeseries(gen.start)
+            ttfts = [r.ttft for r in results if r.success]  # every request, like vLLM's histograms
+            if ttfts:
+                server |= ttft_breakdown(server, sum(ttfts) / len(ttfts) * 1000)
         else:
             results, server, series = await gen.run(requests), {}, None
     return RunMetrics(results, warmup, gen.max_lag, end, gen.start_unix), server, series

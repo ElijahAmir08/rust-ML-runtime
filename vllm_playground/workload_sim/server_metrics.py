@@ -20,6 +20,17 @@ GAUGES = {
     "kv_cache_usage": "vllm:kv_cache_usage_perc",  # fraction of KV-cache blocks in use, 0..1
 }
 QUEUE_HIST = "vllm:request_queue_time_seconds"
+# vLLM's own per-request timings (vllm/v1/metrics/stats.py). Splits the client's TTFT into: outside vLLM
+# (HTTP, request parsing, streaming back), queue (queued -> first scheduled), prefill (first scheduled -> the
+# engine step that produced the first token) and vLLM-internal handoffs (the rest of vLLM's TTFT, which runs
+# from the request reaching the frontend to its first token being processed there).
+TIMING_HISTS = {
+    "ttft": "vllm:time_to_first_token_seconds",
+    "e2e": "vllm:e2e_request_latency_seconds",
+    "queue": QUEUE_HIST,
+    "prefill": "vllm:request_prefill_time_seconds",
+    "decode": "vllm:request_decode_time_seconds",
+}
 PREEMPTIONS = "vllm:num_preemptions_total"
 PREFIX_HITS, PREFIX_QUERIES = "vllm:prefix_cache_hits_total", "vllm:prefix_cache_queries_total"
 # Our vLLM fork only (vllm/v1/metrics/loggers.py): requests resuming after a preemption. Absent = 0.
@@ -80,6 +91,8 @@ class ServerMonitor:
 
     With several servers (P/D: prefill + decode) every series is summed across them, the same way
     parse_prometheus sums across engines. So kv_cache_usage is a sum of fractions: 0..2 for two GPUs.
+    vLLM's timing histograms are also reported per server (srv0_*, srv1_*, in --metrics-url order),
+    because a mean over prefill and decode servers together means nothing.
     """
 
     def __init__(self, base_urls: str | list[str], interval: float = 1.0):
@@ -87,23 +100,26 @@ class ServerMonitor:
         self.interval = interval
         self.samples: list[tuple] = []  # (monotonic time, *GAUGES, *COUNTERS)
         self.start_snap = self.end_snap = None
+        self.start_snaps = self.end_snaps = None  # one per server
 
     async def _scrape_one(self, url: str) -> dict:
         async with self.session.get(url) as resp:
             resp.raise_for_status()
             return parse_prometheus(await resp.text())
 
-    async def _scrape(self) -> dict:
+    async def _scrape(self) -> tuple[dict, list[dict]]:
+        """(sum over all servers, each server's own)"""
+        snaps = await asyncio.gather(*(self._scrape_one(u) for u in self.urls))
         out = defaultdict(float)
-        for snap in await asyncio.gather(*(self._scrape_one(u) for u in self.urls)):
+        for snap in snaps:
             for k, v in snap.items():
                 out[k] += v
-        return out
+        return out, snaps
 
     async def _poll(self):
         while True:
             try:
-                snap = await self._scrape()
+                snap, _ = await self._scrape()
                 self.samples.append((time.monotonic(), *(snap.get((m, None), math.nan) for m in GAUGES.values()),
                                      *(snap.get((m, None), 0.0) for m in COUNTERS.values())))
             except (aiohttp.ClientError, asyncio.TimeoutError):
@@ -112,14 +128,14 @@ class ServerMonitor:
 
     async def __aenter__(self):
         self.session = aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=10))
-        self.start_snap = await self._scrape()
+        self.start_snap, self.start_snaps = await self._scrape()
         self._task = asyncio.create_task(self._poll())
         return self
 
     async def __aexit__(self, *exc):
         self._task.cancel()
         try:
-            self.end_snap = await self._scrape()
+            self.end_snap, self.end_snaps = await self._scrape()
         finally:
             await self.session.close()
 
@@ -183,4 +199,37 @@ class ServerMonitor:
             out["srv_kv_xfer_mean_mb"] = xfer_b / xfers / 2**20
             out["srv_kv_xfer_gb_per_s"] = xfer_b / xfer_s / 2**30 if xfer_s > 0 else math.nan
             out["srv_kv_xfer_failed"] = delta(XFER_FAILED)
+
+        # vLLM's own timing means (_sum / _count over the run); exact, unlike percentiles from its buckets
+        def timings(start, end, prefix):
+            for key, hist in TIMING_HISTS.items():
+                n = end.get((hist + "_count", None), 0.0) - start.get((hist + "_count", None), 0.0)
+                if n > 0:
+                    s = end.get((hist + "_sum", None), 0.0) - start.get((hist + "_sum", None), 0.0)
+                    out[f"{prefix}_{key}_mean_ms"] = s / n * 1000
+                    out[f"{prefix}_{key}_requests"] = n
+
+        if len(self.urls) == 1:
+            timings(self.start_snap, self.end_snap, "srv")  # srv_queue_mean_ms: same value as above
+        else:
+            for i, (a, b) in enumerate(zip(self.start_snaps, self.end_snaps)):
+                timings(a, b, f"srv{i}")
         return out
+
+
+def ttft_breakdown(server: dict, client_ttft_ms: float) -> dict:
+    """Split the client's mean TTFT (over the same requests vLLM counted: all of them, warmup included)
+    into parts that add up to it. One server: outside vLLM / vLLM handoffs / queue / prefill. Two servers
+    (P/D: srv0 = prefill, srv1 = decode, behind the proxy): the prefill server's whole request (its e2e),
+    the decode server's TTFT, and the rest (proxy, HTTP and streaming)."""
+    out = {"ttft_all_mean_ms": client_ttft_ms}
+    if "srv_ttft_mean_ms" in server:
+        t = server["srv_ttft_mean_ms"]
+        out["ttft_outside_vllm_ms"] = client_ttft_ms - t
+        if "srv_prefill_mean_ms" in server and "srv_queue_mean_ms" in server:
+            out["ttft_vllm_handoff_ms"] = t - server["srv_queue_mean_ms"] - server["srv_prefill_mean_ms"]
+    elif "srv0_e2e_mean_ms" in server and "srv1_ttft_mean_ms" in server:
+        out["ttft_pd_prefill_server_ms"] = server["srv0_e2e_mean_ms"]
+        out["ttft_pd_decode_server_ms"] = server["srv1_ttft_mean_ms"]
+        out["ttft_outside_vllm_ms"] = client_ttft_ms - server["srv0_e2e_mean_ms"] - server["srv1_ttft_mean_ms"]
+    return out

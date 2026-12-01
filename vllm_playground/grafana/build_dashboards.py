@@ -41,7 +41,8 @@ def timeseries(title, sql, gp, axis, unit=None, display="${__field.labels.label}
                         "tooltip": {"mode": "multi", "sort": "desc"}}}
 
 
-def barchart(title, sql, gp, axis, unit=None, desc="", log=False, colors=None, x="rate", transformations=None):
+def barchart(title, sql, gp, axis, unit=None, desc="", log=False, colors=None, x="rate", transformations=None,
+             stacking="none"):
     """Bars per x value (default: offered rate). `axis` labels the y-axis. x=None: the first text column
     (what a groupingToMatrix transformation produces, named "rate\\experiment")."""
     custom = {"fillOpacity": 85, "lineWidth": 0, "axisLabel": axis}
@@ -56,7 +57,7 @@ def barchart(title, sql, gp, axis, unit=None, desc="", log=False, colors=None, x
     if unit:
         defaults["unit"] = unit
     options = {"orientation": "vertical", "groupWidth": 0.75, "barWidth": 0.9,
-               "showValue": "never", "stacking": "none", "xTickLabelRotation": 0,
+               "showValue": "never", "stacking": stacking, "xTickLabelRotation": 0,
                "legend": {"displayMode": "list", "placement": "bottom", "showLegend": True},
                "tooltip": {"mode": "multi", "sort": "none"}}
     if x:
@@ -143,6 +144,10 @@ RUN_TABLE_SQL = """SELECT label AS run, scenario, rate AS [rate (req/s)], rep AS
   srv_prefix_cache_hit_rate * 100 AS [prefix cache hit rate (%)],
   srv_resume_cache_hit_rate * 100 AS [resumed after preemption: KV still cached (%)],
   srv_kv_xfer_mean_ms AS [P/D KV transfer, mean (ms)], srv_kv_xfer_gb_per_s AS [P/D KV transfer (GB/s)],
+  ttft_all_mean_ms AS [TTFT mean, all requests (ms)], ttft_outside_vllm_ms AS [TTFT outside vLLM (ms)],
+  ttft_vllm_handoff_ms AS [TTFT vLLM handoffs (ms)], srv_queue_mean_ms AS [TTFT in vLLM queue (ms)],
+  srv_prefill_mean_ms AS [TTFT prefill (ms)], ttft_pd_prefill_server_ms AS [P/D TTFT: prefill server (ms)],
+  ttft_pd_decode_server_ms AS [P/D TTFT: decode server (ms)],
   successes AS [completed (requests)], requests AS [sent (requests)], client_max_lag_ms AS [client max lag (ms)],
   run_id, experiment, from_ms, to_ms
 FROM runs WHERE {where} ORDER BY mode, scenario, rate, experiment, rep"""
@@ -155,7 +160,23 @@ TABLE_DECIMALS = {
     "vLLM queue wait, mean (ms)": 0, "waited > 1 s in vLLM queue (%)": 1, "prefix cache hit rate (%)": 1,
     "resumed after preemption: KV still cached (%)": 1, "P/D KV transfer, mean (ms)": 1, "P/D KV transfer (GB/s)": 2,
     "completed (requests)": 0, "sent (requests)": 0, "client max lag (ms)": 1,
+    "TTFT mean, all requests (ms)": 1, "TTFT outside vLLM (ms)": 1, "TTFT vLLM handoffs (ms)": 1,
+    "TTFT in vLLM queue (ms)": 1, "TTFT prefill (ms)": 1, "P/D TTFT: prefill server (ms)": 1,
+    "P/D TTFT: decode server (ms)": 1,
 }
+# Where the mean TTFT goes, stacked (parts add up to the client's mean TTFT over all requests). Single
+# server: outside vLLM + vLLM handoffs + queue + prefill. P/D: proxy/HTTP + prefill server + decode server.
+TTFT_PARTS = [("ttft_outside_vllm_ms", "outside vLLM (HTTP, streaming; P/D: + proxy)", "#94a3b8"),
+              ("ttft_vllm_handoff_ms", "vLLM handoffs", "#f59e0b"), ("srv_queue_mean_ms", "vLLM queue", "#be123c"),
+              ("srv_prefill_mean_ms", "prefill", "#2563eb"),
+              ("ttft_pd_prefill_server_ms", "P/D: prefill server (whole request)", "#1d4ed8"),
+              ("ttft_pd_decode_server_ms", "P/D: decode server (KV pull + first token)", "#7c3aed")]
+TTFT_DESC = ("Mean TTFT over every request of the run (warmup included, as vLLM counts them), split with vLLM's own "
+             "per-request timings: outside vLLM = client TTFT - vLLM's TTFT; handoffs = vLLM's TTFT - queue - "
+             "prefill (frontend <-> engine messages, waiting for the step to end). P/D: the prefill server's whole "
+             "request, then the decode server's TTFT; the rest is the proxy (both servers' queues are inside their "
+             "parts). Each part is the median over repeats, so the stack can differ slightly from the median "
+             "total. Empty for runs recorded before these metrics were added (2026-11-29).")
 
 
 def shades(dark, light):
@@ -269,6 +290,17 @@ def overview():
                  desc="Bytes moved ÷ transfer time. Raw NVLink between these V100s measured ~45 GB/s "
                       "(bench/nixl_check.py)."),
     ]
+    y += 8
+    parts = []
+    for col, name, _ in TTFT_PARTS:
+        expr = f"{col}_med"
+        if col == "srv_queue_mean_ms":  # only alongside the rest of the single-server breakdown (see TTFT_DESC)
+            expr = f"CASE WHEN ttft_vllm_handoff_ms_med IS NOT NULL THEN {expr} END"
+        parts.append(f"{expr} AS [{name}]")
+    panels.append(barchart("Where time to first token goes: mean (ms), stacked", f"SELECT {rate_lbl}, "
+                           + ", ".join(parts) + f" {agg}", {"x": 0, "y": y, "w": 24, "h": 8}, "time to first token",
+                           unit="ms", colors={name: c for _, name, c in TTFT_PARTS}, desc=TTFT_DESC,
+                           stacking="normal"))
     y += 8
     panels.append(row("All runs (click a run to open it over time)", y))
     y += 1

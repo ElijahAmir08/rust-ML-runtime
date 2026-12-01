@@ -36,6 +36,9 @@ AGG_METRICS = [
     "srv_queue_mean_ms", "srv_queue_frac_over_1.0s", "srv_preemptions", "srv_prefix_cache_hit_rate",
     "srv_resume_tokens", "srv_resume_cache_hit_rate",  # requests resuming after preemption (our vLLM fork)
     "srv_kv_xfers", "srv_kv_xfer_mean_ms", "srv_kv_xfer_mean_mb", "srv_kv_xfer_gb_per_s",  # P/D (NIXL)
+    # vLLM's own timings and the TTFT breakdown (workload_sim server_metrics.ttft_breakdown); P/D: srv0 = prefill
+    "srv_ttft_mean_ms", "srv_prefill_mean_ms", "ttft_all_mean_ms", "ttft_outside_vllm_ms", "ttft_vllm_handoff_ms",
+    "ttft_pd_prefill_server_ms", "ttft_pd_decode_server_ms",
 ]
 # server samples: gauges, then per-interval counter increases and hit rates (absent in older results)
 SERVER_COLUMNS = ["running", "waiting", "kv_cache_usage", "prefix_hits", "prefix_queries", "resume_hits",
