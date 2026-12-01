@@ -1,0 +1,12 @@
+warmup 1: 12 simulation cases checked and saved
+warmup 2: 12 simulation cases checked and saved
+measured 1: 12 simulation cases checked and saved
+measured 2: 12 simulation cases checked and saved
+measured 3: 12 simulation cases checked and saved
+measured 4: 12 simulation cases checked and saved
+measured 5: 12 simulation cases checked and saved
+measured 6: 12 simulation cases checked and saved
+measured 7: 12 simulation cases checked and saved
+measured 8: 12 simulation cases checked and saved
+measured 9: 12 simulation cases checked and saved
+Saved simulation results to C:\Users\mitch\Desktop\RuntimeSys\rust-ML-runtime\benchmarks\results\my-full-study\simulation-1
