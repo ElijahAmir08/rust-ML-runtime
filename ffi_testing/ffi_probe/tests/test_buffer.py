@@ -167,6 +167,217 @@ class QueueBufferTests(unittest.TestCase):
             self.assertEqual(len(queue), len(expected))
 
 
+def resizable(values):
+    """A bytearray holding uint64 values. Python refuses to resize a bytearray while a buffer of it is held,
+    so resizing it after a call proves the call released its buffer."""
+    return bytearray(array("Q", values).tobytes())
+
+
+def assert_released(test, data):
+    data.extend(bytes(24))  # BufferError if a buffer is still held
+    del data[-24:]
+
+
+class UnsafeBufferTests(unittest.TestCase):
+    """enqueue_buffer_unsafe / dequeue_into_unsafe / enqueue_row_unsafe / dequeue_row_unsafe."""
+
+    def test_batch_round_trip(self):
+        queue = PyRequestQueue()
+        queue.enqueue_buffer_unsafe(flat([(1, 2, 3), (4, 5, 6)]))
+        self.assertEqual(len(queue), 2)
+        out = array("Q", [0] * 9)
+        self.assertEqual(queue.dequeue_into_unsafe(out), 2)
+        self.assertEqual(out.tolist(), [1, 2, 3, 4, 5, 6, 0, 0, 0])  # extra row untouched
+        self.assertEqual(len(queue), 0)
+        self.assertEqual(queue.dequeue_into_unsafe(out), 0)
+
+    def test_dequeue_into_fills_at_most_its_rows(self):
+        queue = PyRequestQueue()
+        queue.enqueue_buffer_unsafe(flat([(i, i, i) for i in range(5)]))
+        out = array("Q", [0] * 6)
+        self.assertEqual(queue.dequeue_into_unsafe(out), 2)
+        self.assertEqual(unflatten(out, 3), [(0, 0, 0), (1, 1, 1)])
+        self.assertEqual(queue.dequeue_batch(10), [(2, 2, 2), (3, 3, 3), (4, 4, 4)])
+
+    def test_empty_buffers(self):
+        queue = PyRequestQueue()
+        queue.enqueue_buffer_unsafe(array("Q"))
+        queue.enqueue_buffer_unsafe(b"")
+        self.assertEqual(len(queue), 0)
+        queue.enqueue(1, 2, 3)
+        self.assertEqual(queue.dequeue_into_unsafe(array("Q")), 0)
+        self.assertEqual(queue.dequeue_into_unsafe(bytearray()), 0)
+        self.assertEqual(len(queue), 1)
+
+    def test_rows_by_index(self):
+        requests = flat([(10, 11, 12), (20, 21, 22), (30, 31, 32)])
+        queue = PyRequestQueue()
+        for index in (2, 0, 1):
+            queue.enqueue_row_unsafe(requests, index)
+        self.assertEqual(requests.tolist(), [10, 11, 12, 20, 21, 22, 30, 31, 32])  # input unchanged
+        out = array("Q", [7] * 9)
+        for index in (1, 2, 0):
+            self.assertTrue(queue.dequeue_row_unsafe(out, index))
+        self.assertEqual(unflatten(out, 3), [(20, 21, 22), (30, 31, 32), (10, 11, 12)])
+        self.assertEqual(len(queue), 0)
+
+    def test_dequeue_row_from_empty_queue_leaves_row_unchanged(self):
+        out = array("Q", [7] * 6)
+        self.assertFalse(PyRequestQueue().dequeue_row_unsafe(out, 1))
+        self.assertEqual(set(out), {7})
+
+    def test_u64_boundaries(self):
+        queue = PyRequestQueue()
+        queue.enqueue_buffer_unsafe(flat([(U64_MAX, 0, U64_MAX)]))
+        queue.enqueue_row_unsafe(flat([(0, U64_MAX, 0)]), 0)
+        out = array("Q", [1] * 6)
+        self.assertEqual(queue.dequeue_into_unsafe(out), 2)
+        self.assertEqual(unflatten(out, 3), [(U64_MAX, 0, U64_MAX), (0, U64_MAX, 0)])
+
+    def test_dtype_is_not_checked(self):
+        # By design: any 24-byte rows are read as raw uint64 bits (the checked methods raise BufferError here)
+        queue = PyRequestQueue()
+        queue.enqueue_buffer_unsafe(array("q", [-1, 2, 3]))
+        queue.enqueue_buffer_unsafe(array("d", [1.0, 0.0, 0.0]))
+        self.assertEqual(queue.dequeue_batch(2), [(U64_MAX, 2, 3), (0x3FF0000000000000, 0, 0)])
+
+    def test_out_of_range_index_raises_and_leaves_everything_unchanged(self):
+        queue = PyRequestQueue()
+        queue.enqueue(7, 8, 9)
+        requests = flat([(1, 2, 3), (4, 5, 6)])
+        out = array("Q", [5] * 6)
+        for index in (2, 1000, 2**63):
+            with self.subTest(index=index):
+                with self.assertRaisesRegex(IndexError, "out of range"):
+                    queue.enqueue_row_unsafe(requests, index)
+                with self.assertRaisesRegex(IndexError, "out of range"):
+                    queue.dequeue_row_unsafe(out, index)
+                self.assertEqual(len(queue), 1)
+                self.assertEqual(set(out), {5})
+        with self.assertRaises(OverflowError):  # negative indexes are refused by the usize conversion
+            queue.enqueue_row_unsafe(requests, -1)
+        with self.assertRaises(IndexError):  # no rows at all
+            queue.dequeue_row_unsafe(array("Q"), 0)
+        self.assertEqual(queue.dequeue(), (7, 8, 9))
+
+    def test_invalid_buffers_leave_queue_unchanged(self):
+        unaligned = memoryview(bytearray(25))[1:]  # 24 bytes starting 1 byte past an aligned address
+        strided = memoryview(array("Q", [0] * 6))[::2]
+        read_only = memoryview(array("Q", [0] * 3)).toreadonly()
+        queue = PyRequestQueue()
+        queue.enqueue(7, 8, 9)
+        for requests, error in [([(1, 2, 3)], TypeError), (None, TypeError), (array("Q", [1, 2]), ValueError),
+                                (bytes(25), ValueError), (unaligned, BufferError), (strided, BufferError)]:
+            with self.subTest(requests=requests):
+                with self.assertRaises(error):
+                    queue.enqueue_buffer_unsafe(requests)
+                with self.assertRaises(error):
+                    queue.enqueue_row_unsafe(requests, 0)
+                self.assertEqual(len(queue), 1)
+        for out, error in [(read_only, BufferError), (bytes(24), BufferError), (array("Q", [0] * 4), ValueError),
+                           (unaligned, BufferError), (strided, BufferError), ([0, 0, 0], TypeError)]:
+            with self.subTest(out=out):
+                with self.assertRaises(error):
+                    queue.dequeue_into_unsafe(out)
+                with self.assertRaises(error):
+                    queue.dequeue_row_unsafe(out, 0)
+                self.assertEqual(len(queue), 1)
+        self.assertEqual(queue.dequeue(), (7, 8, 9))
+
+    def test_buffers_are_released_after_success_and_errors(self):
+        queue = PyRequestQueue()
+        data = resizable([1, 2, 3, 4, 5, 6])
+        queue.enqueue_buffer_unsafe(data)
+        assert_released(self, data)
+        queue.enqueue_row_unsafe(data, 1)
+        assert_released(self, data)
+        out = resizable([0] * 6)
+        self.assertEqual(queue.dequeue_into_unsafe(out), 2)
+        assert_released(self, out)
+        self.assertTrue(queue.dequeue_row_unsafe(out, 0))
+        assert_released(self, out)
+        self.assertEqual(array("Q", bytes(out)).tolist(), [4, 5, 6, 4, 5, 6])
+        for call in (lambda: queue.enqueue_row_unsafe(data, 99), lambda: queue.dequeue_row_unsafe(out, 99)):
+            with self.assertRaises(IndexError):
+                call()
+        assert_released(self, data)
+        assert_released(self, out)
+        bad = bytearray(25)  # not whole rows
+        with self.assertRaises(ValueError):
+            queue.enqueue_buffer_unsafe(bad)
+        with self.assertRaises(ValueError):
+            queue.dequeue_into_unsafe(bad)
+        assert_released(self, bad)
+
+    def test_mixed_with_every_interface_against_deque(self):
+        queue = PyRequestQueue()
+        expected = deque()
+        rng = random.Random(267)
+        for step in range(2000):
+            action = rng.randrange(6)
+            if action == 0:
+                requests = [(step, offset, rng.randrange(U64_MAX)) for offset in range(rng.randrange(12))]
+                queue.enqueue_buffer_unsafe(flat(requests))
+                expected.extend(requests)
+            elif action == 1:
+                requests = [(step, offset, rng.randrange(20)) for offset in range(1 + rng.randrange(4))]
+                index = rng.randrange(len(requests))
+                queue.enqueue_row_unsafe(flat(requests), index)
+                expected.append(requests[index])
+            elif action == 2:
+                request = (step, rng.randrange(100), 0)
+                queue.enqueue(*request)
+                expected.append(request)
+            elif action == 3:
+                out = array("Q", [0] * (3 * rng.randrange(16)))
+                written = queue.dequeue_into_unsafe(out)
+                reference = [expected.popleft() for _ in range(min(len(out) // 3, len(expected)))]
+                self.assertEqual(written, len(reference))
+                self.assertEqual(unflatten(out, 3)[:written], reference)
+            elif action == 4:
+                out = array("Q", [U64_MAX] * 12)
+                index = rng.randrange(4)
+                got = queue.dequeue_row_unsafe(out, index)
+                self.assertEqual(got, bool(expected))
+                if got:
+                    self.assertEqual(unflatten(out, 3)[index], expected.popleft())
+                self.assertEqual(set(out[:3 * index] + out[3 * index + 3:]), {U64_MAX})
+            else:
+                count = rng.randrange(8)
+                reference = [expected.popleft() for _ in range(min(count, len(expected)))]
+                self.assertEqual(queue.dequeue_batch(count), reference)
+            self.assertEqual(len(queue), len(expected))
+
+
+@unittest.skipIf(np is None, "numpy not installed")
+class NumpyUnsafeTests(unittest.TestCase):
+    def test_two_dimensional_arrays_and_views(self):
+        queue = PyRequestQueue()
+        requests = np.arange(12, dtype=np.uint64).reshape(4, 3)
+        queue.enqueue_buffer_unsafe(requests[:2])
+        for index in (2, 3):
+            queue.enqueue_row_unsafe(requests, index)
+        out = np.zeros((4, 3), dtype=np.uint64)
+        self.assertEqual(queue.dequeue_into_unsafe(out[:3]), 3)
+        self.assertTrue(queue.dequeue_row_unsafe(out, 3))
+        self.assertEqual(out.tolist(), requests.tolist())
+
+    def test_non_contiguous_and_read_only_are_refused(self):
+        queue = PyRequestQueue()
+        queue.enqueue(1, 2, 3)
+        array_2d = np.zeros((4, 3), dtype=np.uint64)
+        for bad in (array_2d[::2], np.zeros((3, 4), dtype=np.uint64).T):
+            with self.subTest(shape=bad.shape):
+                with self.assertRaises((BufferError, ValueError)):
+                    queue.enqueue_buffer_unsafe(bad)
+                with self.assertRaises((BufferError, ValueError)):
+                    queue.dequeue_into_unsafe(bad)
+        array_2d.setflags(write=False)
+        with self.assertRaises((BufferError, ValueError)):
+            queue.dequeue_into_unsafe(array_2d)
+        self.assertEqual(len(queue), 1)
+
+
 @unittest.skipIf(np is None, "numpy not installed")
 class NumpyTests(unittest.TestCase):
     def test_two_dimensional_arrays(self):

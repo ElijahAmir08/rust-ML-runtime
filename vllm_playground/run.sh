@@ -80,6 +80,7 @@ record_run() {  # job id, run name, results dir
 
 for i in $(seq 0 $((n - 1))); do
     # RUN_NAME RUN_MODE SIM_CMD PRIME_CMD MODEL MAX_MODEL_LEN SERVE_ARGS VENV_PATH SEED PD PARTITION GPUS CPUS MEM TIME
+    unset MOCK_GPU MOCK_GPU_STEP_MS PROFILE  # optional; resolve.py sets them only for mock-GPU / profiled runs
     eval "$("${RESOLVE[@]}" "$conf" --run "$i")"
     selected "$RUN_NAME" || continue
     run_dir=$results/$RUN_NAME
@@ -89,6 +90,8 @@ for i in $(seq 0 $((n - 1))); do
         echo "== $RUN_NAME ($RUN_MODE, seed $SEED) -> $run_dir/"
         echo "  server:  vllm serve $MODEL --dtype half --max-model-len $MAX_MODEL_LEN $SERVE_ARGS   (venv $VENV_PATH)"
         [ "$PD" = 1 ] && echo "           x2 (prefill GPU + decode GPU, NixlConnector) behind vLLM's toy P/D proxy"
+        [ "${MOCK_GPU:-0}" = 1 ] && echo "           model execution mocked (mock_gpu.py), MOCK_GPU_STEP_MS=$MOCK_GPU_STEP_MS"
+        [ "${PROFILE:-0}" = 1 ] && echo "           under py-spy: flamegraph -> $run_dir/profile.svg"
         [ -n "$PRIME_CMD" ] && echo "  priming: $PRIME_CMD"
         echo "  command: $SIM_CMD"
         [ "$local_run" -eq 0 ] && echo "  sbatch:  --job-name=$job_name --partition=$PARTITION --gres=gpu:$GPUS --cpus-per-task=$CPUS --mem=$MEM --time=$TIME${after:+ --dependency=afterok:$after}"
@@ -106,6 +109,7 @@ for i in $(seq 0 $((n - 1))); do
 
     export RUN_DIR="$(pwd)/$run_dir" PRIME_DIR="$(pwd)/results/_priming/$out_name/$RUN_NAME"
     export SIM_CMD PRIME_CMD MODEL MAX_MODEL_LEN SERVE_ARGS VENV_PATH PD
+    export MOCK_GPU MOCK_GPU_STEP_MS PROFILE  # stay unset unless resolve.py set them
 
     if [ "$local_run" -eq 1 ]; then
         record_run local "$RUN_NAME" "$run_dir"

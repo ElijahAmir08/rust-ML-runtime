@@ -22,6 +22,9 @@ export VLLM_SERVER_DEV_MODE=1    # enables POST /reset_prefix_cache, which workl
                                  # (servers listen on 127.0.0.1 only, so the dev endpoints stay on this node)
 export CUDA_HOME=/sw/cuda/cuda-12.9
 source "$VENV_PATH/bin/activate"
+if [ "${MOCK_GPU:-0}" = 1 ]; then  # mock-GPU run: vllm's worker imports mock_gpu.py from this folder
+  export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}" MOCK_GPU_STEP_MS="${MOCK_GPU_STEP_MS:-0}"
+fi
 
 # ports for this job: base (server or proxy), +1/+2 P/D servers, +3/+4 NIXL side channels.
 # Stride 8 so jobs sharing a node never overlap.
@@ -82,6 +85,9 @@ if [ "${PD:-0}" = 1 ]; then
   LOGS=(prefill.log decode.log)
 else
   SERVE=$(serve $PORT)
+  if [ "${PROFILE:-0}" = 1 ]; then  # py-spy starts the server as its child and samples it and its subprocesses
+    SERVE="py-spy record --subprocesses --nonblocking --rate 100 --format flamegraph -o $RUN_DIR/profile.svg -- $SERVE"
+  fi
   echo "$SERVE" > "$RUN_DIR/server_cmd.txt"
   launch server.log "$SERVE"
   echo "waiting for vLLM on $URL ..."
@@ -108,4 +114,10 @@ for log in "${LOGS[@]}"; do  # the reset endpoint always answers 200; vLLM only 
     echo "WARNING: $log: $n prefix-cache resets refused (requests still holding KV); those runs may have cache hits"
   fi
 done
+if [ "${PROFILE:-0}" = 1 ]; then  # stop vllm (py-spy's child) so py-spy finishes and writes profile.svg
+  pkill -TERM -P "${PIDS[0]}" 2>/dev/null || true
+  for _ in $(seq 1 60); do kill -0 "${PIDS[0]}" 2>/dev/null || break; sleep 2; done
+  kill -0 "${PIDS[0]}" 2>/dev/null || trap - EXIT  # server gone: the EXIT trap's kill would fail and, with set -e, fail the job
+  [ -s "$RUN_DIR/profile.svg" ] && echo "profile: $RUN_DIR/profile.svg" || echo "WARNING: py-spy wrote no profile.svg"
+fi
 echo "done after $SECONDS s"

@@ -23,10 +23,16 @@ from datetime import datetime
 from pathlib import Path
 
 SERVER = {"model": "Qwen/Qwen2.5-7B-Instruct", "max_model_len": 8192, "args": [], "venv": "../vllm/.venv", "pd": False}
+# Optional server keys, off by default (see "Mock-GPU runs" in workload_sim.md):
+#   "mock_gpu": {"step_ms": 0}  skip the model execution (mock_gpu.py) to measure vLLM's CPU cost
+#   "profile": true             record a py-spy flamegraph of the server (profile.svg in the run folder)
+SERVER.update({"mock_gpu": None, "profile": False})
+MOCK_GPU = {"step_ms": 0}
 SLURM = {"partition": "gpu", "gpus": 1, "cpus": 8, "mem": "64G", "time": "8:00:00"}
 SWEEP = {"repeats": 3, "duration": 180, "warmup": 45, "prime": True, "short_ctx": 512, "long_ctx": 3072}
 REPLAY = {"repeats": 1}
 SCENARIOS = {"baseline", "scheduler", "kv_cache"}
+SCENARIOS.add("kv_churn")  # synthetic: long prompts (long_ctx..), outputs of 1-16 tokens
 TOP = {"description", "notes", "seed", "server", "slurm", "runs"}
 
 
@@ -125,6 +131,22 @@ def resolve_run(cfg, i):
         "PARTITION": slurm["partition"], "GPUS": str(slurm["gpus"]), "CPUS": str(slurm["cpus"]),
         "MEM": slurm["mem"], "TIME": slurm["time"],
     }
+    if server["mock_gpu"] is not None:  # only for configs that set it, so other configs resolve as before
+        mock = merged("server.mock_gpu", server["mock_gpu"], MOCK_GPU)
+        step_ms = mock["step_ms"]
+        if not isinstance(step_ms, (int, float)) or isinstance(step_ms, bool) or step_ms < 0:
+            fail(f'"server.mock_gpu.step_ms" must be a number >= 0, got {step_ms!r}')
+        if server["pd"]:
+            fail('"server.mock_gpu" does not support "pd": true')
+        out["SERVE_ARGS"] += " --worker-cls mock_gpu.MockWorker --load-format dummy"
+        out["MOCK_GPU"] = "1"
+        out["MOCK_GPU_STEP_MS"] = f"{step_ms:g}"
+    if server["profile"] is not False:
+        if server["profile"] is not True:
+            fail('"server.profile" must be true or false')
+        if server["pd"]:
+            fail('"server.profile" does not support "pd": true')
+        out["PROFILE"] = "1"
     return "\n".join(f"{k}={shlex.quote(v)}" for k, v in out.items())
 
 

@@ -1,0 +1,17 @@
+{
+  "description": "Scheduler-scenario sweep with the model execution mocked (mock_gpu.py): how much load vLLM's CPU side handles, and what each engine step costs",
+  "notes": "Same server as baseline_v1, but after startup (real warmup with dummy weights, so the KV cache has the same 254,800 tokens) the forward pass, logits and sampler are replaced by random tokens; the API server, tokenizer, scheduler, KV block manager, worker input prep and GPU copies, bookkeeping and detokenizer all run for real. Instant model (step_ms 0). Rates from results/mock_baseline_probe: everything kept up through 160 req/s (TTFT p50 22 ms), and at 320 req/s only ~240 req/s completed (TTFT p50 4 s, mostly outside the engine: API server handoff and client), so the rates bracket that limit. The real GPU tops out near 10 req/s. Duration 120 s + 30 s warmup: at these rates each point has 2,400-31,000 requests and latencies settle within a second. Above ~80 req/s the client fell 50-330 ms behind schedule in the probe, so check client_max_lag_ms; the per-step timing in mock_steps.csv does not depend on the client. Summarize with bench/mock_steps.py.",
+  "seed": 0,
+  "server": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "max_model_len": 8192,
+    "args": [],
+    "venv": "../vllm/.venv",
+    "mock_gpu": {"step_ms": 0}
+  },
+  "slurm": {"partition": "gpu", "gpus": 1, "cpus": 8, "mem": "64G", "time": "3:00:00"},
+  "runs": [
+    {"name": "scheduler", "mode": "sweep", "scenario": "scheduler",
+     "rates": [20, 60, 100, 140, 180, 220, 260], "repeats": 3, "duration": 120, "warmup": 30}
+  ]
+}

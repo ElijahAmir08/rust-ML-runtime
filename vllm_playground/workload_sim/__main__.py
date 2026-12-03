@@ -20,7 +20,7 @@ from .client import VLLMClient
 from .load_generator import LoadGenerator
 from .metrics import RunMetrics
 from .server_metrics import ServerMonitor, ttft_breakdown
-from .workload import PoissonWorkload, ReplayWorkload, Workload, load_trace, scenario_rows
+from .workload import PoissonWorkload, ReplayWorkload, Workload, kv_churn_rows, load_trace, scenario_rows
 
 DEFAULT_TRACE = Path(__file__).parent.parent / "AzureLLMInferenceTrace_conv_1week.csv"
 
@@ -126,8 +126,13 @@ def write_run_info(args, name: str) -> None:
 
 def sweep(args) -> None:
     write_run_info(args, f"sweep_{args.scenario}")
-    rows = scenario_rows(load_trace(args.trace), args.scenario, args.short_ctx, args.long_ctx)
-    print(f"{args.scenario}: sampling lengths from {len(rows):,} trace rows")
+    if args.scenario == "kv_churn":  # synthetic lengths, no trace
+        rows = kv_churn_rows(args.long_ctx, args.max_model_len)
+        print(f"kv_churn: prompts {rows.ContextTokens.min()}-{rows.ContextTokens.max()} tokens, "
+              f"outputs {rows.GeneratedTokens.min()}-{rows.GeneratedTokens.max()} tokens (uniform)")
+    else:
+        rows = scenario_rows(load_trace(args.trace), args.scenario, args.short_ctx, args.long_ctx)
+        print(f"{args.scenario}: sampling lengths from {len(rows):,} trace rows")
     summaries = []
     # repeats are the outer loop, so slow drift on the server affects every rate equally
     for rep in range(args.repeats):
@@ -182,12 +187,12 @@ def main() -> None:
     sub = parser.add_subparsers(dest="mode", required=True)
 
     s = sub.add_parser("sweep", parents=[common], help="Poisson arrivals at each of several rates")
-    s.add_argument("--scenario", choices=["baseline", "kv_cache", "scheduler"], default="baseline")
+    s.add_argument("--scenario", choices=["baseline", "kv_cache", "scheduler", "kv_churn"], default="baseline")
     s.add_argument("--rates", type=lambda v: [float(x) for x in v.split(",")], default=[1, 2, 4, 8])
     s.add_argument("--duration", type=float, default=180, help="measured seconds per rate")
     s.add_argument("--warmup", type=float, default=45, help="unmeasured seconds before each run")
     s.add_argument("--short-ctx", type=int, default=512, help="scheduler scenario: max prompt tokens")
-    s.add_argument("--long-ctx", type=int, default=3072, help="kv_cache scenario: min prompt tokens")
+    s.add_argument("--long-ctx", type=int, default=3072, help="kv_cache and kv_churn scenarios: min prompt tokens")
 
     r = sub.add_parser("replay", parents=[common], help="replay a window of the trace")
     r.add_argument("--start", required=True, help='UTC, e.g. "2024-05-14 06:00"')
