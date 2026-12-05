@@ -1,0 +1,5 @@
+warmup 1: 42 cases checked and saved
+measured 1: 42 cases checked and saved
+measured 2: 42 cases checked and saved
+measured 3: 42 cases checked and saved
+Saved 336 raw rows and 84 summaries to C:\Users\mitch\Desktop\RuntimeSys\rust-ML-runtime\benchmarks\results\my-quick-check\queue-1

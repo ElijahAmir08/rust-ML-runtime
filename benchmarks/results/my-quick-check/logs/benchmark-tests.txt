@@ -1,0 +1,18 @@
+test_all_modes_preserve_fifo_across_depth_and_tail_boundaries (test_interleaved_queue.InterleavedQueueTests.test_all_modes_preserve_fifo_across_depth_and_tail_boundaries) ... ok
+test_corrupt_expected_fields_are_detected_and_gc_restored (test_interleaved_queue.InterleavedQueueTests.test_corrupt_expected_fields_are_detected_and_gc_restored) ... ok
+test_invalid_fixture_dimensions_are_rejected (test_interleaved_queue.InterleavedQueueTests.test_invalid_fixture_dimensions_are_rejected) ... ok
+test_tail_normalization_and_paired_time_use_actual_request_count (test_interleaved_queue.InterleavedQueueTests.test_tail_normalization_and_paired_time_use_actual_request_count) ... ok
+test_all_runners_and_partial_batches_preserve_requests (test_local_queue.LocalBenchmarkTests.test_all_runners_and_partial_batches_preserve_requests) ... ok
+test_sample_restores_gc_after_correctness_failure (test_local_queue.LocalBenchmarkTests.test_sample_restores_gc_after_correctness_failure) ... ok
+test_summary_ignores_warmups_and_reports_inclusive_quartiles (test_local_queue.LocalBenchmarkTests.test_summary_ignores_warmups_and_reports_inclusive_quartiles) ... ok
+test_empty_invalid_and_incomplete_output_is_rejected (test_run_experiments.NativeRunnerTests.test_empty_invalid_and_incomplete_output_is_rejected) ... ok
+test_native_csv_produces_correct_statistics_and_result_files (test_run_experiments.NativeRunnerTests.test_native_csv_produces_correct_statistics_and_result_files) ... ok
+test_native_settings_are_read_from_output (test_run_experiments.NativeRunnerTests.test_native_settings_are_read_from_output) ... ok
+test_all_modes_return_the_same_complete_records (test_simulation_benchmark.SimulationBenchmarkTests.test_all_modes_return_the_same_complete_records) ... ok
+test_empty_input_and_overflow (test_simulation_benchmark.SimulationBenchmarkTests.test_empty_input_and_overflow) ... ok
+test_failed_validation_restores_gc_state (test_simulation_benchmark.SimulationBenchmarkTests.test_failed_validation_restores_gc_state) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.259s
+
+OK

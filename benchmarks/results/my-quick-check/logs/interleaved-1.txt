@@ -1,0 +1,5 @@
+warmup 1: 16 maintained-depth cases checked and saved
+measured 1: 16 maintained-depth cases checked and saved
+measured 2: 16 maintained-depth cases checked and saved
+measured 3: 16 maintained-depth cases checked and saved
+Saved 192 raw rows and 48 summaries to C:\Users\mitch\Desktop\RuntimeSys\rust-ML-runtime\benchmarks\results\my-quick-check\interleaved-1

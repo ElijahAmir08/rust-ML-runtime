@@ -1,0 +1,206 @@
+{
+  "started_utc": "2026-11-22T04:35:06.131475+00:00",
+  "status": "complete",
+  "quick": true,
+  "repetitions": 1,
+  "python": "C:\\Users\\mitch\\Desktop\\RuntimeSys\\rust-ML-runtime\\ffi_probe\\.venv\\Scripts\\python.exe",
+  "source_sha256": {
+    "rust_scheduler/src/lib.rs": "27ecc92ba74c81f68736654d19a9b27aadfdb22644d8803216b57c00211f4fee",
+    "rust_scheduler/Cargo.toml": "3b6ce30ee667c0c519a05a110827f6ceaf98f309df637895dc3b540ad6e44b91",
+    "rust_scheduler/Cargo.lock": "e49f033081c75da3a22a9368ca145b59836dbc2b21fc3fa6ed1f6e29941589b3",
+    "rust_scheduler/examples/benchmark_native.rs": "74ebc86b2ea18254d6bedbe64179954dd6a0707f6cd63b4ce10a00a08093cb1b",
+    "ffi_probe/src/lib.rs": "4b477339823d9850ebd20393c5413e04b68060e95dc0719d2f02cba7c9a9dd55",
+    "ffi_probe/Cargo.toml": "72c7a85a274b5ffa8fb31954f4ae6a04d441077d5356da5448bff5c1ddd9f58d",
+    "ffi_probe/Cargo.lock": "fadbbe51f20c30ec6307353a37a89df481fc49e1e8e3416e32cdad5cea361c83",
+    "ffi_probe/pyproject.toml": "820ba562d4a021739a4cb412de925cd302c389859a085f77d1e09a6566994a24",
+    "ffi_probe/tests/test_queue.py": "aa8647f7fd5a2732acc2855563441bf63f4dc434da889b0b80a379f090b53a19",
+    "ffi_probe/tests/test_simulation.py": "fa5ff3e6c2a96adef8900a7598c5151fb7df2af2c0a522d60cd9479e35d24843",
+    "benchmarks/benchmark_local_queue.py": "da9ee0eb498cf99843eb9befab7bd5394d35e60799c077e191bf666f031f656e",
+    "benchmarks/benchmark_simulation.py": "16cccff0757ad312bcecb5a840d6e92330c4f756129d207592997c8135a09d2d",
+    "benchmarks/benchmark_interleaved_queue.py": "7695c3e963d202f67c8c09e709e534cb502ff92178a43bf5f1d02eabfc414600",
+    "benchmarks/run_experiments.py": "e878b6dbee88700a27b781338f1a48e0c42dba27687af03e81bbd7b3b7f1ef9a",
+    "benchmarks/tests/test_local_queue.py": "f11f5d07a6a662aa5507ec7e22d8f080446b43d109595f08f2b4c66fbb084342",
+    "benchmarks/tests/test_simulation_benchmark.py": "65357c8f8be2a580d6995c448591f7ac6920c9775e854a670ba96d09c7db665a",
+    "benchmarks/tests/test_interleaved_queue.py": "964d9dcbfb99aa127dad904654d3a8eeda57a28eef0429c2ca2e5febd6766da1",
+    "benchmarks/tests/test_run_experiments.py": "6f115a94871ff276055e83da08a74b1920c7667a067ea700e899411ca1ee6b05"
+  },
+  "commands": [
+    {
+      "name": "build-extension",
+      "command": [
+        "C:\\Users\\mitch\\Desktop\\RuntimeSys\\rust-ML-runtime\\ffi_probe\\.venv\\Scripts\\python.exe",
+        "-m",
+        "maturin",
+        "develop",
+        "--manifest-path",
+        "ffi_probe/Cargo.toml",
+        "--release",
+        "--locked",
+        "--offline"
+      ],
+      "log": "logs\\build-extension.txt",
+      "exit_code": 0
+    },
+    {
+      "name": "rust-tests",
+      "command": [
+        "cargo",
+        "test",
+        "--manifest-path",
+        "rust_scheduler/Cargo.toml",
+        "--all-targets",
+        "--release",
+        "--locked",
+        "--offline",
+        "--target-dir",
+        "target/native-simple"
+      ],
+      "log": "logs\\rust-tests.txt",
+      "exit_code": 0
+    },
+    {
+      "name": "python-tests",
+      "command": [
+        "C:\\Users\\mitch\\Desktop\\RuntimeSys\\rust-ML-runtime\\ffi_probe\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "ffi_probe/tests",
+        "-v"
+      ],
+      "log": "logs\\python-tests.txt",
+      "exit_code": 0
+    },
+    {
+      "name": "benchmark-tests",
+      "command": [
+        "C:\\Users\\mitch\\Desktop\\RuntimeSys\\rust-ML-runtime\\ffi_probe\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "benchmarks/tests",
+        "-v"
+      ],
+      "log": "logs\\benchmark-tests.txt",
+      "exit_code": 0
+    },
+    {
+      "name": "build-native",
+      "command": [
+        "cargo",
+        "build",
+        "--manifest-path",
+        "rust_scheduler/Cargo.toml",
+        "--example",
+        "benchmark_native",
+        "--release",
+        "--locked",
+        "--offline",
+        "--target-dir",
+        "target/native-simple"
+      ],
+      "log": "logs\\build-native.txt",
+      "exit_code": 0
+    },
+    {
+      "name": "queue-1",
+      "command": [
+        "C:\\Users\\mitch\\Desktop\\RuntimeSys\\rust-ML-runtime\\ffi_probe\\.venv\\Scripts\\python.exe",
+        "-B",
+        "benchmarks/benchmark_local_queue.py",
+        "--seed",
+        "263",
+        "--output",
+        "C:\\Users\\mitch\\Desktop\\RuntimeSys\\rust-ML-runtime\\benchmarks\\results\\my-quick-check\\queue-1",
+        "--sizes",
+        "17",
+        "103",
+        "--batch-sizes",
+        "1",
+        "8",
+        "--warmups",
+        "1",
+        "--trials",
+        "3",
+        "--min-phase-ms",
+        "0.2"
+      ],
+      "log": "logs\\queue-1.txt",
+      "exit_code": 0
+    },
+    {
+      "name": "simulation-1",
+      "command": [
+        "C:\\Users\\mitch\\Desktop\\RuntimeSys\\rust-ML-runtime\\ffi_probe\\.venv\\Scripts\\python.exe",
+        "-B",
+        "benchmarks/benchmark_simulation.py",
+        "--seed",
+        "263",
+        "--release-library",
+        "C:\\Users\\mitch\\Desktop\\RuntimeSys\\rust-ML-runtime\\target\\ffi-probe\\release\\ffi_probe.dll",
+        "--output",
+        "C:\\Users\\mitch\\Desktop\\RuntimeSys\\rust-ML-runtime\\benchmarks\\results\\my-quick-check\\simulation-1",
+        "--sizes",
+        "17",
+        "103",
+        "--warmups",
+        "1",
+        "--trials",
+        "3",
+        "--min-sample-ms",
+        "0.2"
+      ],
+      "log": "logs\\simulation-1.txt",
+      "exit_code": 0
+    },
+    {
+      "name": "native-1",
+      "command": [
+        "C:\\Users\\mitch\\Desktop\\RuntimeSys\\rust-ML-runtime\\target\\native-simple\\release\\examples\\benchmark_native.exe"
+      ],
+      "log": "logs\\native-1.txt",
+      "exit_code": 0
+    },
+    {
+      "name": "interleaved-1",
+      "command": [
+        "C:\\Users\\mitch\\Desktop\\RuntimeSys\\rust-ML-runtime\\ffi_probe\\.venv\\Scripts\\python.exe",
+        "-B",
+        "benchmarks/benchmark_interleaved_queue.py",
+        "--seed",
+        "263",
+        "--output",
+        "C:\\Users\\mitch\\Desktop\\RuntimeSys\\rust-ML-runtime\\benchmarks\\results\\my-quick-check\\interleaved-1",
+        "--depths",
+        "17",
+        "103",
+        "--burst-sizes",
+        "1",
+        "8",
+        "--cycles",
+        "20",
+        "--warmups",
+        "1",
+        "--trials",
+        "3"
+      ],
+      "log": "logs\\interleaved-1.txt",
+      "exit_code": 0
+    }
+  ],
+  "binary_sha256": {
+    "target\\native-simple\\release\\examples\\benchmark_native.exe": "5c6f6f384ba9d5f6598e474d5971b7e7e47392c4c0b75a6a4ab6e865185fcd9a",
+    "target\\ffi-probe\\release\\ffi_probe.dll": "b447ccaf3edbf6a031925dfeed0199a4067c964a4b63f5b9b2353258fb507870"
+  },
+  "workload_parameters": {
+    "native-1": {
+      "warmups": 2,
+      "trials": 9
+    }
+  },
+  "finished_utc": "2026-11-22T04:35:21.764718+00:00"
+}

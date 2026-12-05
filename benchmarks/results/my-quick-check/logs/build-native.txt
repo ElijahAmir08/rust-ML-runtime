@@ -1,0 +1,2 @@
+   Compiling rust_scheduler v0.1.0 (C:\Users\mitch\Desktop\RuntimeSys\rust-ML-runtime\rust_scheduler)
+    Finished `release` profile [optimized] target(s) in 0.63s

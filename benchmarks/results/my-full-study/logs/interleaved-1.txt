@@ -1,0 +1,12 @@
+warmup 1: 36 maintained-depth cases checked and saved
+warmup 2: 36 maintained-depth cases checked and saved
+measured 1: 36 maintained-depth cases checked and saved
+measured 2: 36 maintained-depth cases checked and saved
+measured 3: 36 maintained-depth cases checked and saved
+measured 4: 36 maintained-depth cases checked and saved
+measured 5: 36 maintained-depth cases checked and saved
+measured 6: 36 maintained-depth cases checked and saved
+measured 7: 36 maintained-depth cases checked and saved
+measured 8: 36 maintained-depth cases checked and saved
+measured 9: 36 maintained-depth cases checked and saved
+Saved 1188 raw rows and 108 summaries to C:\Users\mitch\Desktop\RuntimeSys\rust-ML-runtime\benchmarks\results\my-full-study\interleaved-1

@@ -1,0 +1,21 @@
+    Finished `release` profile [optimized] target(s) in 0.06s
+     Running unittests src\lib.rs (target/native-simple\release\deps\rust_scheduler-6ffb7ed7ddb42864.exe)
+
+running 6 tests
+test tests::test_empty_queue ... ok
+test tests::test_fields_and_repeated_operations ... ok
+test tests::test_fifo_order ... ok
+test tests::test_simulate_fifo_keeps_insertion_order ... ok
+test tests::test_simulate_fifo_largest_valid_timestamp ... ok
+test tests::test_simulate_fifo_waiting_and_idle_time ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples\benchmark_native.rs (target/native-simple\release\examples\benchmark_native-f27ef80dfa75942a.exe)
+
+running 2 tests
+test tests::fixtures_match_the_original_numeric_pattern ... ok
+test tests::timing_paths_handle_waiting_idle_time_and_zero_duration ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
