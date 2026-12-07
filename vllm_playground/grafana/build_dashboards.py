@@ -200,7 +200,8 @@ def overview():
     y = 4
     panels.append(row("$scenario", y, repeat="scenario"))
     y += 1
-    agg = "FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate"
+    # sweep_agg.rate, not rate: that would sort by the printf'd text label (10, 12, 2, 4, ...)
+    agg = "FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate"
     rate_lbl = "printf('%g req/s', rate) AS rate"
 
     def lat(m):  # mean, p50 and p99 columns of one latency metric

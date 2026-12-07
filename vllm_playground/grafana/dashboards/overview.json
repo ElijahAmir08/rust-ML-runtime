@@ -118,8 +118,8 @@
             "uid": "workload-sim"
           },
           "queryType": "table",
-          "queryText": "SELECT printf('%g req/s', rate) AS rate, offered_rps_med AS offered, steady_requests_per_s_med AS completed FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
-          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, offered_rps_med AS offered, steady_requests_per_s_med AS completed FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
+          "queryText": "SELECT printf('%g req/s', rate) AS rate, offered_rps_med AS offered, steady_requests_per_s_med AS completed FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
+          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, offered_rps_med AS offered, steady_requests_per_s_med AS completed FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
           "timeColumns": [
             "time"
           ]
@@ -222,8 +222,8 @@
             "uid": "workload-sim"
           },
           "queryType": "table",
-          "queryText": "SELECT printf('%g req/s', rate) AS rate, steady_output_tokens_per_s_med AS [output tokens/s] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
-          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, steady_output_tokens_per_s_med AS [output tokens/s] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
+          "queryText": "SELECT printf('%g req/s', rate) AS rate, steady_output_tokens_per_s_med AS [output tokens/s] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
+          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, steady_output_tokens_per_s_med AS [output tokens/s] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
           "timeColumns": [
             "time"
           ]
@@ -311,8 +311,8 @@
             "uid": "workload-sim"
           },
           "queryType": "table",
-          "queryText": "SELECT printf('%g req/s', rate) AS rate, srv_running_mean_med AS [batch (running)], srv_waiting_mean_med AS [queued (waiting)] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
-          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, srv_running_mean_med AS [batch (running)], srv_waiting_mean_med AS [queued (waiting)] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
+          "queryText": "SELECT printf('%g req/s', rate) AS rate, srv_running_mean_med AS [batch (running)], srv_waiting_mean_med AS [queued (waiting)] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
+          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, srv_running_mean_med AS [batch (running)], srv_waiting_mean_med AS [queued (waiting)] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
           "timeColumns": [
             "time"
           ]
@@ -415,8 +415,8 @@
             "uid": "workload-sim"
           },
           "queryType": "table",
-          "queryText": "SELECT printf('%g req/s', rate) AS rate, srv_queue_mean_ms_med AS [mean wait] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
-          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, srv_queue_mean_ms_med AS [mean wait] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
+          "queryText": "SELECT printf('%g req/s', rate) AS rate, srv_queue_mean_ms_med AS [mean wait] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
+          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, srv_queue_mean_ms_med AS [mean wait] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
           "timeColumns": [
             "time"
           ]
@@ -504,8 +504,8 @@
             "uid": "workload-sim"
           },
           "queryType": "table",
-          "queryText": "SELECT printf('%g req/s', rate) AS rate, ttft_mean_ms_med AS mean, ttft_p50_ms_med AS p50, ttft_p99_ms_med AS p99 FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
-          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, ttft_mean_ms_med AS mean, ttft_p50_ms_med AS p50, ttft_p99_ms_med AS p99 FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
+          "queryText": "SELECT printf('%g req/s', rate) AS rate, ttft_mean_ms_med AS mean, ttft_p50_ms_med AS p50, ttft_p99_ms_med AS p99 FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
+          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, ttft_mean_ms_med AS mean, ttft_p50_ms_med AS p50, ttft_p99_ms_med AS p99 FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
           "timeColumns": [
             "time"
           ]
@@ -627,8 +627,8 @@
             "uid": "workload-sim"
           },
           "queryType": "table",
-          "queryText": "SELECT printf('%g req/s', rate) AS rate, tpot_mean_ms_med AS mean, tpot_p50_ms_med AS p50, tpot_p99_ms_med AS p99 FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
-          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, tpot_mean_ms_med AS mean, tpot_p50_ms_med AS p50, tpot_p99_ms_med AS p99 FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
+          "queryText": "SELECT printf('%g req/s', rate) AS rate, tpot_mean_ms_med AS mean, tpot_p50_ms_med AS p50, tpot_p99_ms_med AS p99 FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
+          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, tpot_mean_ms_med AS mean, tpot_p50_ms_med AS p50, tpot_p99_ms_med AS p99 FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
           "timeColumns": [
             "time"
           ]
@@ -746,8 +746,8 @@
             "uid": "workload-sim"
           },
           "queryType": "table",
-          "queryText": "SELECT printf('%g req/s', rate) AS rate, itl_mean_ms_med AS mean, itl_p50_ms_med AS p50, itl_p99_ms_med AS p99 FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
-          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, itl_mean_ms_med AS mean, itl_p50_ms_med AS p50, itl_p99_ms_med AS p99 FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
+          "queryText": "SELECT printf('%g req/s', rate) AS rate, itl_mean_ms_med AS mean, itl_p50_ms_med AS p50, itl_p99_ms_med AS p99 FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
+          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, itl_mean_ms_med AS mean, itl_p50_ms_med AS p50, itl_p99_ms_med AS p99 FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
           "timeColumns": [
             "time"
           ]
@@ -865,8 +865,8 @@
             "uid": "workload-sim"
           },
           "queryType": "table",
-          "queryText": "SELECT printf('%g req/s', rate) AS rate, e2e_mean_ms_med AS mean, e2e_p50_ms_med AS p50, e2e_p99_ms_med AS p99 FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
-          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, e2e_mean_ms_med AS mean, e2e_p50_ms_med AS p50, e2e_p99_ms_med AS p99 FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
+          "queryText": "SELECT printf('%g req/s', rate) AS rate, e2e_mean_ms_med AS mean, e2e_p50_ms_med AS p50, e2e_p99_ms_med AS p99 FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
+          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, e2e_mean_ms_med AS mean, e2e_p50_ms_med AS p50, e2e_p99_ms_med AS p99 FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
           "timeColumns": [
             "time"
           ]
@@ -988,8 +988,8 @@
             "uid": "workload-sim"
           },
           "queryType": "table",
-          "queryText": "SELECT printf('%g req/s', rate) AS rate, norm_latency_mean_ms_med AS mean, norm_latency_p50_ms_med AS p50, norm_latency_p99_ms_med AS p99 FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
-          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, norm_latency_mean_ms_med AS mean, norm_latency_p50_ms_med AS p50, norm_latency_p99_ms_med AS p99 FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
+          "queryText": "SELECT printf('%g req/s', rate) AS rate, norm_latency_mean_ms_med AS mean, norm_latency_p50_ms_med AS p50, norm_latency_p99_ms_med AS p99 FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
+          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, norm_latency_mean_ms_med AS mean, norm_latency_p50_ms_med AS p50, norm_latency_p99_ms_med AS p99 FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
           "timeColumns": [
             "time"
           ]
@@ -1111,8 +1111,8 @@
             "uid": "workload-sim"
           },
           "queryType": "table",
-          "queryText": "SELECT printf('%g req/s', rate) AS rate, srv_kv_cache_usage_mean_med * 100 AS mean, srv_kv_cache_usage_max_med * 100 AS max FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
-          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, srv_kv_cache_usage_mean_med * 100 AS mean, srv_kv_cache_usage_max_med * 100 AS max FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
+          "queryText": "SELECT printf('%g req/s', rate) AS rate, srv_kv_cache_usage_mean_med * 100 AS mean, srv_kv_cache_usage_max_med * 100 AS max FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
+          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, srv_kv_cache_usage_mean_med * 100 AS mean, srv_kv_cache_usage_max_med * 100 AS max FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
           "timeColumns": [
             "time"
           ]
@@ -1215,8 +1215,8 @@
             "uid": "workload-sim"
           },
           "queryType": "table",
-          "queryText": "SELECT printf('%g req/s', rate) AS rate, srv_preemptions_med AS preemptions FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
-          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, srv_preemptions_med AS preemptions FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
+          "queryText": "SELECT printf('%g req/s', rate) AS rate, srv_preemptions_med AS preemptions FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
+          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, srv_preemptions_med AS preemptions FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
           "timeColumns": [
             "time"
           ]
@@ -1304,8 +1304,8 @@
             "uid": "workload-sim"
           },
           "queryType": "table",
-          "queryText": "SELECT printf('%g req/s', rate) AS rate, [srv_queue_frac_over_1.0s_med] * 100 AS [waited > 1 s] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
-          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, [srv_queue_frac_over_1.0s_med] * 100 AS [waited > 1 s] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
+          "queryText": "SELECT printf('%g req/s', rate) AS rate, [srv_queue_frac_over_1.0s_med] * 100 AS [waited > 1 s] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
+          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, [srv_queue_frac_over_1.0s_med] * 100 AS [waited > 1 s] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
           "timeColumns": [
             "time"
           ]
@@ -1393,8 +1393,8 @@
             "uid": "workload-sim"
           },
           "queryType": "table",
-          "queryText": "SELECT printf('%g req/s', rate) AS rate, srv_prefix_cache_hit_rate_med * 100 AS [new requests], srv_resume_cache_hit_rate_med * 100 AS [resumed after preemption] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
-          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, srv_prefix_cache_hit_rate_med * 100 AS [new requests], srv_resume_cache_hit_rate_med * 100 AS [resumed after preemption] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
+          "queryText": "SELECT printf('%g req/s', rate) AS rate, srv_prefix_cache_hit_rate_med * 100 AS [new requests], srv_resume_cache_hit_rate_med * 100 AS [resumed after preemption] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
+          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, srv_prefix_cache_hit_rate_med * 100 AS [new requests], srv_resume_cache_hit_rate_med * 100 AS [resumed after preemption] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
           "timeColumns": [
             "time"
           ]
@@ -1497,8 +1497,8 @@
             "uid": "workload-sim"
           },
           "queryType": "table",
-          "queryText": "SELECT printf('%g req/s', rate) AS rate, srv_resume_tokens_med AS [tokens] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
-          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, srv_resume_tokens_med AS [tokens] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
+          "queryText": "SELECT printf('%g req/s', rate) AS rate, srv_resume_tokens_med AS [tokens] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
+          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, srv_resume_tokens_med AS [tokens] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
           "timeColumns": [
             "time"
           ]
@@ -1586,8 +1586,8 @@
             "uid": "workload-sim"
           },
           "queryType": "table",
-          "queryText": "SELECT printf('%g req/s', rate) AS rate, srv_kv_xfer_mean_ms_med AS [mean transfer] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
-          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, srv_kv_xfer_mean_ms_med AS [mean transfer] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
+          "queryText": "SELECT printf('%g req/s', rate) AS rate, srv_kv_xfer_mean_ms_med AS [mean transfer] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
+          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, srv_kv_xfer_mean_ms_med AS [mean transfer] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
           "timeColumns": [
             "time"
           ]
@@ -1675,8 +1675,8 @@
             "uid": "workload-sim"
           },
           "queryType": "table",
-          "queryText": "SELECT printf('%g req/s', rate) AS rate, srv_kv_xfer_gb_per_s_med AS [bandwidth] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
-          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, srv_kv_xfer_gb_per_s_med AS [bandwidth] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
+          "queryText": "SELECT printf('%g req/s', rate) AS rate, srv_kv_xfer_gb_per_s_med AS [bandwidth] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
+          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, srv_kv_xfer_gb_per_s_med AS [bandwidth] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
           "timeColumns": [
             "time"
           ]
@@ -1764,8 +1764,8 @@
             "uid": "workload-sim"
           },
           "queryType": "table",
-          "queryText": "SELECT printf('%g req/s', rate) AS rate, ttft_outside_vllm_ms_med AS [outside vLLM (HTTP, streaming; P/D: + proxy)], ttft_vllm_handoff_ms_med AS [vLLM handoffs], CASE WHEN ttft_vllm_handoff_ms_med IS NOT NULL THEN srv_queue_mean_ms_med END AS [vLLM queue], srv_prefill_mean_ms_med AS [prefill], ttft_pd_prefill_server_ms_med AS [P/D: prefill server (whole request)], ttft_pd_decode_server_ms_med AS [P/D: decode server (KV pull + first token)] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
-          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, ttft_outside_vllm_ms_med AS [outside vLLM (HTTP, streaming; P/D: + proxy)], ttft_vllm_handoff_ms_med AS [vLLM handoffs], CASE WHEN ttft_vllm_handoff_ms_med IS NOT NULL THEN srv_queue_mean_ms_med END AS [vLLM queue], srv_prefill_mean_ms_med AS [prefill], ttft_pd_prefill_server_ms_med AS [P/D: prefill server (whole request)], ttft_pd_decode_server_ms_med AS [P/D: decode server (KV pull + first token)] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY rate",
+          "queryText": "SELECT printf('%g req/s', rate) AS rate, ttft_outside_vllm_ms_med AS [outside vLLM (HTTP, streaming; P/D: + proxy)], ttft_vllm_handoff_ms_med AS [vLLM handoffs], CASE WHEN ttft_vllm_handoff_ms_med IS NOT NULL THEN srv_queue_mean_ms_med END AS [vLLM queue], srv_prefill_mean_ms_med AS [prefill], ttft_pd_prefill_server_ms_med AS [P/D: prefill server (whole request)], ttft_pd_decode_server_ms_med AS [P/D: decode server (KV pull + first token)] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
+          "rawQueryText": "SELECT printf('%g req/s', rate) AS rate, ttft_outside_vllm_ms_med AS [outside vLLM (HTTP, streaming; P/D: + proxy)], ttft_vllm_handoff_ms_med AS [vLLM handoffs], CASE WHEN ttft_vllm_handoff_ms_med IS NOT NULL THEN srv_queue_mean_ms_med END AS [vLLM queue], srv_prefill_mean_ms_med AS [prefill], ttft_pd_prefill_server_ms_med AS [P/D: prefill server (whole request)], ttft_pd_decode_server_ms_med AS [P/D: decode server (KV pull + first token)] FROM sweep_agg WHERE experiment = '$experiment' AND scenario = '$scenario' ORDER BY sweep_agg.rate",
           "timeColumns": [
             "time"
           ]

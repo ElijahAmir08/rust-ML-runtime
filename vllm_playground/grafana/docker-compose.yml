@@ -13,7 +13,9 @@ services:
     command: ["python", "/app/load_results.py", "/results", "/data/results.db"]
 
   grafana:
-    image: grafana/grafana:11.6.0
+    # 11.6 cancels the panel queries of repeated rows when the number of repeats changes (switching to an
+    # experiment with a different number of scenarios, e.g. kv_churn), leaving stale charts until a reload
+    image: grafana/grafana:12.3.0
     depends_on:
       loader:
         condition: service_completed_successfully
