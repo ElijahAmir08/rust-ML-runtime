@@ -1,0 +1,41 @@
+{
+  "description": "baseline_v1's trace replay (2024-05-14 10:00-16:00 at 6x) with the model mocked, at two scaled-up loads",
+  "notes": "Same window, speedup and seed as baseline_v1's replay_0514, but keeping far more of the trace's requests: baseline_v1 used rate_scale 0.0019 (~0.75 req/s, sized for the real GPU). The trace averages 65 req/s here (85 in the busiest minute, around 14:00), so at 6x: rate_scale 0.2 -> ~78 req/s on average, ~102 at the peak (keeps up throughout); rate_scale 0.3 -> ~117 on average, ~153 at the peak (reaches the ~150 req/s limit found by results/mock_replay_probe, so it saturates at the peak and recovers). Model execution mocked (mock_gpu.py, instant). Each run is its own job; 1 h of replay each. Summarize per-step timing with bench/mock_steps.py.",
+  "seed": 0,
+  "server": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "max_model_len": 8192,
+    "args": [],
+    "venv": "../vllm/.venv",
+    "mock_gpu": {
+      "step_ms": 0
+    }
+  },
+  "slurm": {
+    "partition": "gpu",
+    "gpus": 1,
+    "cpus": 8,
+    "mem": "64G",
+    "time": "2:30:00"
+  },
+  "runs": [
+    {
+      "name": "replay_0514_scale0_2",
+      "mode": "replay",
+      "start": "2024-05-14 10:00",
+      "hours": 6,
+      "speedup": 6,
+      "rate_scale": 0.2,
+      "repeats": 1
+    },
+    {
+      "name": "replay_0514_scale0_3",
+      "mode": "replay",
+      "start": "2024-05-14 10:00",
+      "hours": 6,
+      "speedup": 6,
+      "rate_scale": 0.3,
+      "repeats": 1
+    }
+  ]
+}
