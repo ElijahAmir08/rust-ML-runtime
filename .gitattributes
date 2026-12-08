@@ -1,0 +1,4 @@
+*.sh text eol=lf
+*.slurm text eol=lf
+# Keep measured artifacts and raw tool output byte-for-byte, including CRLF.
+benchmarks/results/rust-kv-cache-v2/** -text -whitespace

@@ -1,0 +1,1243 @@
+{
+  "created_utc": "2026-12-08T18:47:53.793763+00:00",
+  "kind": "manager",
+  "analysis_script_sha256": "fe73211e43f6522c106680d7ca7e03a23e497461c2a530932fc2b627119f6688",
+  "unit": "ns per complete request workflow",
+  "comparison_contract": {
+    "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 12, GenuineIntel",
+    "iterations": 300,
+    "warmups": 2,
+    "trials": 9,
+    "pool_blocks": 4097,
+    "decode_steps": 2,
+    "blocks": [
+      1,
+      4,
+      8,
+      32,
+      128
+    ],
+    "source_harness": true
+  },
+  "aggregation": "Each central time is the median of the labeled process-run medians. Individual measured trials are not pooled. Ratios use these central times.",
+  "variation": "Process-median min/max ranges and per-run Q1/Q3 trial ranges are descriptive variation, not confidence intervals or significance tests. Cross-version runs are not paired; their ratio envelope includes every pair of process medians.",
+  "scope": "Saved CPU component/manager measurements only; no GPU inference improvement is established.",
+  "warnings": [],
+  "excluded_cases": [],
+  "runs": [
+    {
+      "label": "v1-1",
+      "version": "v1",
+      "directory": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\benchmarks\\results\\rust-kv-cache-v2\\final-v1-manager-1",
+      "input_sha256": {
+        "environment.json": "0c3933075bfdf07799d11176368650eb561c3693afc7911b0641f9ef66f0bbf9",
+        "summary.csv": "15f55182fc9e8e83a5d6b9af245fe1988fde62011b9b99ee53a72f9b2f5b856b",
+        "raw.csv": "2747f35dea6600d6c4299a40daa5e901aab32d2b7a1cc0aaaf2541c95d0ee2d0"
+      },
+      "environment": {
+        "created_utc": "2026-12-08T18:45:06.521200+00:00",
+        "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 12, GenuineIntel",
+        "source_harness": true,
+        "scope": "actual KVCacheManager/coordinator/single-type/pool CPU method definitions with prehashed lightweight requests; no normal vLLM import, real Request hashing, GPU tensors, or inference",
+        "arguments": {
+          "source_harness": true,
+          "blocks": [
+            1,
+            4,
+            8,
+            32,
+            128
+          ],
+          "pool_blocks": 4097,
+          "iterations": 300,
+          "decode_steps": 2,
+          "warmups": 2,
+          "trials": 9,
+          "seed": 263,
+          "output": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\benchmarks\\results\\rust-kv-cache-v2\\final-v1-manager-1"
+        },
+        "actual_pool_classes": [
+          "BlockPool",
+          "RustBlockPool"
+        ],
+        "extension": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-implementation-2026-12-07\\.venv\\Lib\\site-packages\\_rust_kv_cache\\_rust_kv_cache.cp314-win_amd64.pyd",
+        "extension_module": "_rust_kv_cache._rust_kv_cache",
+        "extension_sha256": "98aacf1c95edc8ad6dd17a27ac305a30feb51900bdb6addcf21b01387eca51ac",
+        "build_profile": "release",
+        "wrapper": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-implementation-2026-12-07\\.venv\\Lib\\site-packages\\_rust_kv_cache\\__init__.py",
+        "wrapper_sha256": "be5cbf4880e8d17f7a764cae90319547724c3b9c65aa35c55423459451f1055a",
+        "source_sha256": {
+          "rust_kv_cache/benchmark_pool.py": "80e252f35c0a45f7d3a58c7040e2d748ffb1294317d382c583785992f6a663bb",
+          "rust_kv_cache/test_support.py": "95057666a73aa83557f210f2a88f26cf8b5b0a497cae46515a8ce2a763890ce2",
+          "rust_kv_cache/Cargo.toml": "c635a26cd4381b24d95ccd4141bd2a86d9cc20ab487c68ee5ed31699ae4e11d5",
+          "rust_kv_cache/Cargo.lock": "a4ca9ec876845b6105809a72f6510ea497231253dfead7847a597cc687952897",
+          "rust_kv_cache/pyproject.toml": "9bd03d97467845dd97c2ceb2287b925ee0428bb4adc0c39781c080f378dc25d3",
+          "rust_kv_cache/src/lib.rs": "1d1a9b829ee5574360a0083bc915e0a331c10f2e1f6e0a13e05f0268f385fc57",
+          "vllm/vllm/v1/core/block_pool.py": "de34694a565b33cf9beb1f432ddeaa151da3326bbf807ca91a7370619d2cce0f",
+          "vllm/vllm/v1/core/kv_cache_utils.py": "348765014da616ac1af34d2c8491ed338f5ea124ae5324a3969447e5afb76fdf",
+          "vllm/vllm/v1/core/kv_cache_coordinator.py": "432b4108501a3c08021376b2d1c22e673ae67160dcf69d56da790d17629bcf06",
+          "vllm/vllm/v1/core/single_type_kv_cache_manager.py": "78f7ee2e8ff2d09f7e6431a3235e1426431870b2a57430a431abfeeb93bcae6e",
+          "vllm/vllm/v1/core/kv_cache_manager.py": "6d4c5e38a646567580cc902cc77e4a7ee3ecedf901d8c5eaefa986bc660fd998",
+          "vllm/vllm/v1/core/rust_block_pool.py": "730f59e9f15e464fee2b989c53d82d0db977c4273f148a25d4165a18c248d69a",
+          "vllm/vllm/v1/kv_cache_interface.py": "dd0e73002885ad488c115f5a4e360877277e917aab17075bfe94e5e7fdc6ea7f",
+          "vllm/vllm/v1/core/sched/scheduler.py": "e8f7260a80ce96ada72ab6ceea33b48a73975f2ff3807abd4f0fef3cf69fbc5f",
+          "vllm/vllm/envs.py": "4263d1c99dc22da67c979ad85fb620fb77b3ea12617b0acfa5db26cfbb391e15",
+          "rust_kv_cache/benchmark_manager.py": "6dd69b151781adabb320ae6645688b7cea33807b2a5ce61bf78812eb677fc6a7"
+        },
+        "correctness": "complete output equivalence and pool state equality after preflight and each trial passed",
+        "workload": "one active request at a time; prefix caching enabled; each workflow does prefix lookup, prefill allocation, full initial ID export, common-prefix counts, decode allocations/new-ID exports, and request free",
+        "cold_request": "unique hash prefixes per request; all cache hashes reset outside each sample; persistent pool/free order across iterations and samples",
+        "warm_shared_prefix": "a seeded cached prefix is reused; prompt has one uncached token after the shared full blocks; final physical tail blocks are still allocated/freed",
+        "timing": "one interval around all request workflows; includes caller token-count updates, Python loops/output collection, manager calls, native work, conversions, and intermediate destruction",
+        "exclusions": "manager/pool construction, prepared future token hashes, warm-prefix seeding, cold cache reset, state/output validation, and final output destruction",
+        "gc": "cyclic collection disabled per sample and restored; normal reference counting remains active",
+        "normalization": "elapsed time divided by complete request workflows, not token count or individual pool calls",
+        "uncertainty": "Q1-Q3 trial variability, not confidence intervals"
+      },
+      "summaries": [
+        {
+          "operation": "cold_request",
+          "size": 1,
+          "python": {
+            "median_ns": 26852.0,
+            "q1_ns": 26735.666666666668,
+            "q3_ns": 27078.666666666668,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 25807.666666666668,
+            "q1_ns": 25463.666666666668,
+            "q3_ns": 26101.666666666668,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cold_request",
+          "size": 4,
+          "python": {
+            "median_ns": 33671.666666666664,
+            "q1_ns": 33506.0,
+            "q3_ns": 34303.666666666664,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 31666.666666666668,
+            "q1_ns": 30662.333333333332,
+            "q3_ns": 32415.0,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cold_request",
+          "size": 8,
+          "python": {
+            "median_ns": 38524.0,
+            "q1_ns": 38213.0,
+            "q3_ns": 40505.0,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 35511.333333333336,
+            "q1_ns": 34888.333333333336,
+            "q3_ns": 36627.666666666664,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cold_request",
+          "size": 32,
+          "python": {
+            "median_ns": 72905.33333333333,
+            "q1_ns": 69787.66666666667,
+            "q3_ns": 77291.66666666667,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 63028.333333333336,
+            "q1_ns": 60547.333333333336,
+            "q3_ns": 63916.0,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cold_request",
+          "size": 128,
+          "python": {
+            "median_ns": 198634.0,
+            "q1_ns": 196825.66666666666,
+            "q3_ns": 213505.66666666666,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 163433.0,
+            "q1_ns": 159803.66666666666,
+            "q3_ns": 175131.33333333334,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "warm_shared_prefix",
+          "size": 1,
+          "python": {
+            "median_ns": 25549.333333333332,
+            "q1_ns": 25385.0,
+            "q3_ns": 26135.333333333332,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 25504.0,
+            "q1_ns": 25125.666666666668,
+            "q3_ns": 25660.666666666668,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "warm_shared_prefix",
+          "size": 4,
+          "python": {
+            "median_ns": 30570.0,
+            "q1_ns": 30531.666666666668,
+            "q3_ns": 30601.333333333332,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 29665.666666666668,
+            "q1_ns": 29620.666666666668,
+            "q3_ns": 29949.0,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "warm_shared_prefix",
+          "size": 8,
+          "python": {
+            "median_ns": 37135.0,
+            "q1_ns": 36782.333333333336,
+            "q3_ns": 37986.333333333336,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 34846.666666666664,
+            "q1_ns": 34592.666666666664,
+            "q3_ns": 35049.0,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "warm_shared_prefix",
+          "size": 32,
+          "python": {
+            "median_ns": 65911.0,
+            "q1_ns": 65309.666666666664,
+            "q3_ns": 67485.33333333333,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 55443.666666666664,
+            "q1_ns": 55304.666666666664,
+            "q3_ns": 56587.0,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "warm_shared_prefix",
+          "size": 128,
+          "python": {
+            "median_ns": 190772.33333333334,
+            "q1_ns": 185890.0,
+            "q3_ns": 192414.33333333334,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 145675.0,
+            "q1_ns": 143714.33333333334,
+            "q3_ns": 148013.66666666666,
+            "trials": 9
+          }
+        }
+      ]
+    },
+    {
+      "label": "v1-2",
+      "version": "v1",
+      "directory": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\benchmarks\\results\\rust-kv-cache-v2\\final-v1-manager-2",
+      "input_sha256": {
+        "environment.json": "8362d42f7af58d1d348451793138d2f3bf9bd594068f654acb298d6e5b5e3379",
+        "summary.csv": "bf6646abe986038a54864227291641c5aaec2342990341ebfa4fd02a2ae5025a",
+        "raw.csv": "21c52c0046935b4ee203dda280de1847a7347a0d332ab5168fc3950d6d403772"
+      },
+      "environment": {
+        "created_utc": "2026-12-08T18:45:33.977599+00:00",
+        "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 12, GenuineIntel",
+        "source_harness": true,
+        "scope": "actual KVCacheManager/coordinator/single-type/pool CPU method definitions with prehashed lightweight requests; no normal vLLM import, real Request hashing, GPU tensors, or inference",
+        "arguments": {
+          "source_harness": true,
+          "blocks": [
+            1,
+            4,
+            8,
+            32,
+            128
+          ],
+          "pool_blocks": 4097,
+          "iterations": 300,
+          "decode_steps": 2,
+          "warmups": 2,
+          "trials": 9,
+          "seed": 264,
+          "output": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\benchmarks\\results\\rust-kv-cache-v2\\final-v1-manager-2"
+        },
+        "actual_pool_classes": [
+          "BlockPool",
+          "RustBlockPool"
+        ],
+        "extension": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-implementation-2026-12-07\\.venv\\Lib\\site-packages\\_rust_kv_cache\\_rust_kv_cache.cp314-win_amd64.pyd",
+        "extension_module": "_rust_kv_cache._rust_kv_cache",
+        "extension_sha256": "98aacf1c95edc8ad6dd17a27ac305a30feb51900bdb6addcf21b01387eca51ac",
+        "build_profile": "release",
+        "wrapper": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-implementation-2026-12-07\\.venv\\Lib\\site-packages\\_rust_kv_cache\\__init__.py",
+        "wrapper_sha256": "be5cbf4880e8d17f7a764cae90319547724c3b9c65aa35c55423459451f1055a",
+        "source_sha256": {
+          "rust_kv_cache/benchmark_pool.py": "80e252f35c0a45f7d3a58c7040e2d748ffb1294317d382c583785992f6a663bb",
+          "rust_kv_cache/test_support.py": "95057666a73aa83557f210f2a88f26cf8b5b0a497cae46515a8ce2a763890ce2",
+          "rust_kv_cache/Cargo.toml": "c635a26cd4381b24d95ccd4141bd2a86d9cc20ab487c68ee5ed31699ae4e11d5",
+          "rust_kv_cache/Cargo.lock": "a4ca9ec876845b6105809a72f6510ea497231253dfead7847a597cc687952897",
+          "rust_kv_cache/pyproject.toml": "9bd03d97467845dd97c2ceb2287b925ee0428bb4adc0c39781c080f378dc25d3",
+          "rust_kv_cache/src/lib.rs": "1d1a9b829ee5574360a0083bc915e0a331c10f2e1f6e0a13e05f0268f385fc57",
+          "vllm/vllm/v1/core/block_pool.py": "de34694a565b33cf9beb1f432ddeaa151da3326bbf807ca91a7370619d2cce0f",
+          "vllm/vllm/v1/core/kv_cache_utils.py": "348765014da616ac1af34d2c8491ed338f5ea124ae5324a3969447e5afb76fdf",
+          "vllm/vllm/v1/core/kv_cache_coordinator.py": "432b4108501a3c08021376b2d1c22e673ae67160dcf69d56da790d17629bcf06",
+          "vllm/vllm/v1/core/single_type_kv_cache_manager.py": "78f7ee2e8ff2d09f7e6431a3235e1426431870b2a57430a431abfeeb93bcae6e",
+          "vllm/vllm/v1/core/kv_cache_manager.py": "6d4c5e38a646567580cc902cc77e4a7ee3ecedf901d8c5eaefa986bc660fd998",
+          "vllm/vllm/v1/core/rust_block_pool.py": "730f59e9f15e464fee2b989c53d82d0db977c4273f148a25d4165a18c248d69a",
+          "vllm/vllm/v1/kv_cache_interface.py": "dd0e73002885ad488c115f5a4e360877277e917aab17075bfe94e5e7fdc6ea7f",
+          "vllm/vllm/v1/core/sched/scheduler.py": "e8f7260a80ce96ada72ab6ceea33b48a73975f2ff3807abd4f0fef3cf69fbc5f",
+          "vllm/vllm/envs.py": "4263d1c99dc22da67c979ad85fb620fb77b3ea12617b0acfa5db26cfbb391e15",
+          "rust_kv_cache/benchmark_manager.py": "6dd69b151781adabb320ae6645688b7cea33807b2a5ce61bf78812eb677fc6a7"
+        },
+        "correctness": "complete output equivalence and pool state equality after preflight and each trial passed",
+        "workload": "one active request at a time; prefix caching enabled; each workflow does prefix lookup, prefill allocation, full initial ID export, common-prefix counts, decode allocations/new-ID exports, and request free",
+        "cold_request": "unique hash prefixes per request; all cache hashes reset outside each sample; persistent pool/free order across iterations and samples",
+        "warm_shared_prefix": "a seeded cached prefix is reused; prompt has one uncached token after the shared full blocks; final physical tail blocks are still allocated/freed",
+        "timing": "one interval around all request workflows; includes caller token-count updates, Python loops/output collection, manager calls, native work, conversions, and intermediate destruction",
+        "exclusions": "manager/pool construction, prepared future token hashes, warm-prefix seeding, cold cache reset, state/output validation, and final output destruction",
+        "gc": "cyclic collection disabled per sample and restored; normal reference counting remains active",
+        "normalization": "elapsed time divided by complete request workflows, not token count or individual pool calls",
+        "uncertainty": "Q1-Q3 trial variability, not confidence intervals"
+      },
+      "summaries": [
+        {
+          "operation": "cold_request",
+          "size": 1,
+          "python": {
+            "median_ns": 27294.0,
+            "q1_ns": 26768.0,
+            "q3_ns": 28394.666666666668,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 26017.0,
+            "q1_ns": 25073.333333333332,
+            "q3_ns": 27031.0,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cold_request",
+          "size": 4,
+          "python": {
+            "median_ns": 32005.666666666668,
+            "q1_ns": 31876.0,
+            "q3_ns": 32508.666666666668,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 29924.0,
+            "q1_ns": 29399.333333333332,
+            "q3_ns": 29959.666666666668,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cold_request",
+          "size": 8,
+          "python": {
+            "median_ns": 39362.0,
+            "q1_ns": 37436.0,
+            "q3_ns": 40075.333333333336,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 34936.666666666664,
+            "q1_ns": 34412.666666666664,
+            "q3_ns": 36816.0,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cold_request",
+          "size": 32,
+          "python": {
+            "median_ns": 70019.66666666667,
+            "q1_ns": 67790.66666666667,
+            "q3_ns": 72330.66666666667,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 59984.0,
+            "q1_ns": 59025.0,
+            "q3_ns": 61693.0,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cold_request",
+          "size": 128,
+          "python": {
+            "median_ns": 188845.66666666666,
+            "q1_ns": 186955.0,
+            "q3_ns": 192266.0,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 162583.66666666666,
+            "q1_ns": 159980.33333333334,
+            "q3_ns": 166288.66666666666,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "warm_shared_prefix",
+          "size": 1,
+          "python": {
+            "median_ns": 26307.0,
+            "q1_ns": 26277.0,
+            "q3_ns": 27074.0,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 25513.666666666668,
+            "q1_ns": 25428.666666666668,
+            "q3_ns": 25858.333333333332,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "warm_shared_prefix",
+          "size": 4,
+          "python": {
+            "median_ns": 30985.333333333332,
+            "q1_ns": 30614.333333333332,
+            "q3_ns": 31407.666666666668,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 29964.0,
+            "q1_ns": 29918.666666666668,
+            "q3_ns": 30258.333333333332,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "warm_shared_prefix",
+          "size": 8,
+          "python": {
+            "median_ns": 36314.333333333336,
+            "q1_ns": 35807.666666666664,
+            "q3_ns": 36774.0,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 34323.666666666664,
+            "q1_ns": 33895.0,
+            "q3_ns": 34785.666666666664,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "warm_shared_prefix",
+          "size": 32,
+          "python": {
+            "median_ns": 66907.0,
+            "q1_ns": 66097.66666666667,
+            "q3_ns": 68392.33333333333,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 56906.0,
+            "q1_ns": 55760.666666666664,
+            "q3_ns": 58071.666666666664,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "warm_shared_prefix",
+          "size": 128,
+          "python": {
+            "median_ns": 191065.66666666666,
+            "q1_ns": 187254.0,
+            "q3_ns": 192335.0,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 142936.66666666666,
+            "q1_ns": 141286.0,
+            "q3_ns": 144077.66666666666,
+            "trials": 9
+          }
+        }
+      ]
+    },
+    {
+      "label": "v2-1",
+      "version": "v2",
+      "directory": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\benchmarks\\results\\rust-kv-cache-v2\\final-v2-manager-1",
+      "input_sha256": {
+        "environment.json": "9b1998eb0e36b2b31d9839467cf0b3185ded9ad5abd11d38ae4363950e9a0003",
+        "summary.csv": "4b75373bd0a81756806ee37ce450c1d8ed5e439716ce7b1694d5a0257c761e88",
+        "raw.csv": "1e88735c77fa4cde196f4a250c339b4bd491153954d1d6e130792164159c2988"
+      },
+      "environment": {
+        "created_utc": "2026-12-08T18:44:59.564384+00:00",
+        "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 12, GenuineIntel",
+        "source_harness": true,
+        "scope": "actual KVCacheManager/coordinator/single-type/pool CPU method definitions with prehashed lightweight requests; no normal vLLM import, real Request hashing, GPU tensors, or inference",
+        "arguments": {
+          "source_harness": true,
+          "blocks": [
+            1,
+            4,
+            8,
+            32,
+            128
+          ],
+          "pool_blocks": 4097,
+          "iterations": 300,
+          "decode_steps": 2,
+          "warmups": 2,
+          "trials": 9,
+          "seed": 263,
+          "output": "benchmarks\\results\\rust-kv-cache-v2\\final-v2-manager-1"
+        },
+        "actual_pool_classes": [
+          "BlockPool",
+          "RustBlockPool"
+        ],
+        "extension": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\.venv\\Lib\\site-packages\\_rust_kv_cache\\_rust_kv_cache.cp314-win_amd64.pyd",
+        "extension_module": "_rust_kv_cache._rust_kv_cache",
+        "extension_sha256": "b2e38b798f8fce32c7da42c0c4af23332a9bb98266629e120e406cedb8a287a5",
+        "build_profile": "release",
+        "native_api_version": 2,
+        "native_version": "0.2.0",
+        "wrapper": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\.venv\\Lib\\site-packages\\_rust_kv_cache\\__init__.py",
+        "wrapper_sha256": "be5cbf4880e8d17f7a764cae90319547724c3b9c65aa35c55423459451f1055a",
+        "parent_commit": "0fdc65bc43078a67e0b3f1ec1af0edfc86ce29bd",
+        "vllm_commit": "178b6a8c3e2c44659540e9a49d8ff6004fae2973",
+        "python_executable": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\.venv\\Scripts\\python.exe",
+        "revision_note": "Source hashes also identify uncommitted experimental edits",
+        "source_sha256": {
+          "rust_kv_cache/benchmark_pool.py": "22f53eae4e012dd200e516f16f0f6cddbe6994fed51348caac1b6daa0b7ab572",
+          "rust_kv_cache/test_support.py": "95057666a73aa83557f210f2a88f26cf8b5b0a497cae46515a8ce2a763890ce2",
+          "rust_kv_cache/Cargo.toml": "65867082f0822032b77d946269d965d4eb016f983c92081d9b19376b955df83a",
+          "rust_kv_cache/Cargo.lock": "db27786ae04ed72c168be2790f5628281b6c5f3e5642fef6c438b44a3002d8f6",
+          "rust_kv_cache/pyproject.toml": "9bd03d97467845dd97c2ceb2287b925ee0428bb4adc0c39781c080f378dc25d3",
+          "rust_kv_cache/src/lib.rs": "98e6cba8d85de197889e22b883fef917a94e536ff6ce008aef17eb47565eb13c",
+          "vllm/vllm/v1/core/block_pool.py": "de34694a565b33cf9beb1f432ddeaa151da3326bbf807ca91a7370619d2cce0f",
+          "vllm/vllm/v1/core/kv_cache_utils.py": "348765014da616ac1af34d2c8491ed338f5ea124ae5324a3969447e5afb76fdf",
+          "vllm/vllm/v1/core/kv_cache_coordinator.py": "951641c8ed7fcc477498f9ff05738bec1270cba9139fdeb4bfd8ad9471db8db6",
+          "vllm/vllm/v1/core/single_type_kv_cache_manager.py": "f37543a83ee86f60d26bcad2ebe30ed6535f59b96d286bc380b7da338fcff13a",
+          "vllm/vllm/v1/core/kv_cache_manager.py": "6d4c5e38a646567580cc902cc77e4a7ee3ecedf901d8c5eaefa986bc660fd998",
+          "vllm/vllm/v1/core/rust_block_pool.py": "54709488c4fe7d6185420ceab86792704192b72abfa5c5222b1dd0edb739b2e1",
+          "vllm/vllm/v1/core/rust_kv_attestation.py": "8b74bc89ecfa9cf31fc6a4e8cd3491621759c41fd28828f23035a17368d83e51",
+          "vllm/vllm/v1/kv_cache_interface.py": "dd0e73002885ad488c115f5a4e360877277e917aab17075bfe94e5e7fdc6ea7f",
+          "vllm/vllm/v1/core/sched/scheduler.py": "e8f7260a80ce96ada72ab6ceea33b48a73975f2ff3807abd4f0fef3cf69fbc5f",
+          "vllm/vllm/envs.py": "5ab0d9fd2cb4010b5619d693ad86d8133027b717b4344791a85760a5e5f6fa55",
+          "rust_kv_cache/benchmark_manager.py": "f21bceb178c209a8aa914cfcf2a3011e9dc12ec07dd14df4a85f6216cf66ee96"
+        },
+        "correctness": "complete output equivalence and pool state equality after preflight and each trial passed",
+        "workload": "one active request at a time; prefix caching enabled; each workflow does prefix lookup, prefill allocation, full initial ID export, common-prefix counts, decode allocations/new-ID exports, and request free",
+        "cold_request": "unique hash prefixes per request; all cache hashes reset outside each sample; persistent pool/free order across iterations and samples",
+        "warm_shared_prefix": "a seeded cached prefix is reused; prompt has one uncached token after the shared full blocks; final physical tail blocks are still allocated/freed",
+        "timing": "one interval around all request workflows; includes caller token-count updates, Python loops/output collection, manager calls, native work, conversions, and intermediate destruction",
+        "exclusions": "manager/pool construction, prepared future token hashes, warm-prefix seeding, cold cache reset, state/output validation, and final output destruction",
+        "gc": "cyclic collection disabled per sample and restored; normal reference counting remains active",
+        "normalization": "elapsed time divided by complete request workflows, not token count or individual pool calls",
+        "uncertainty": "Q1-Q3 trial variability, not confidence intervals"
+      },
+      "summaries": [
+        {
+          "operation": "cold_request",
+          "size": 1,
+          "python": {
+            "median_ns": 30125.0,
+            "q1_ns": 29182.666666666668,
+            "q3_ns": 32473.333333333332,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 25025.0,
+            "q1_ns": 23927.333333333332,
+            "q3_ns": 25593.666666666668,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cold_request",
+          "size": 4,
+          "python": {
+            "median_ns": 31931.333333333332,
+            "q1_ns": 31842.666666666668,
+            "q3_ns": 32503.666666666668,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 29713.666666666668,
+            "q1_ns": 28591.333333333332,
+            "q3_ns": 30475.333333333332,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cold_request",
+          "size": 8,
+          "python": {
+            "median_ns": 37762.333333333336,
+            "q1_ns": 37390.333333333336,
+            "q3_ns": 38287.666666666664,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 33631.0,
+            "q1_ns": 33335.333333333336,
+            "q3_ns": 33762.666666666664,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cold_request",
+          "size": 32,
+          "python": {
+            "median_ns": 68427.0,
+            "q1_ns": 67621.66666666667,
+            "q3_ns": 69638.33333333333,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 57528.333333333336,
+            "q1_ns": 56644.0,
+            "q3_ns": 59601.333333333336,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cold_request",
+          "size": 128,
+          "python": {
+            "median_ns": 196683.0,
+            "q1_ns": 191074.66666666666,
+            "q3_ns": 204483.0,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 167821.0,
+            "q1_ns": 165504.0,
+            "q3_ns": 170854.66666666666,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "warm_shared_prefix",
+          "size": 1,
+          "python": {
+            "median_ns": 26762.0,
+            "q1_ns": 26497.333333333332,
+            "q3_ns": 27286.333333333332,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 25244.666666666668,
+            "q1_ns": 24510.0,
+            "q3_ns": 25998.333333333332,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "warm_shared_prefix",
+          "size": 4,
+          "python": {
+            "median_ns": 33280.333333333336,
+            "q1_ns": 31076.0,
+            "q3_ns": 33445.666666666664,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 26324.333333333332,
+            "q1_ns": 26241.333333333332,
+            "q3_ns": 26758.666666666668,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "warm_shared_prefix",
+          "size": 8,
+          "python": {
+            "median_ns": 37148.666666666664,
+            "q1_ns": 36965.333333333336,
+            "q3_ns": 38643.666666666664,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 29423.333333333332,
+            "q1_ns": 28940.333333333332,
+            "q3_ns": 31297.0,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "warm_shared_prefix",
+          "size": 32,
+          "python": {
+            "median_ns": 69287.0,
+            "q1_ns": 66111.66666666667,
+            "q3_ns": 70597.33333333333,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 45507.0,
+            "q1_ns": 45016.666666666664,
+            "q3_ns": 47004.666666666664,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "warm_shared_prefix",
+          "size": 128,
+          "python": {
+            "median_ns": 181684.33333333334,
+            "q1_ns": 180992.33333333334,
+            "q3_ns": 183219.0,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 104911.33333333333,
+            "q1_ns": 102013.33333333333,
+            "q3_ns": 107129.33333333333,
+            "trials": 9
+          }
+        }
+      ]
+    },
+    {
+      "label": "v2-2",
+      "version": "v2",
+      "directory": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\benchmarks\\results\\rust-kv-cache-v2\\final-v2-manager-2",
+      "input_sha256": {
+        "environment.json": "d2ff41fd45b742c2594398613f71d50aa9b9324bff2e207069f4021a01e26e6e",
+        "summary.csv": "d47765dbf09b7c169aff04191f4a16bebff1af05457db52f058a083ac8bf4896",
+        "raw.csv": "4c2157fd561ac58fd789e27c7322335bfb8eb3f3aed5836a45cb39402cd5d6f7"
+      },
+      "environment": {
+        "created_utc": "2026-12-08T18:45:40.441267+00:00",
+        "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 12, GenuineIntel",
+        "source_harness": true,
+        "scope": "actual KVCacheManager/coordinator/single-type/pool CPU method definitions with prehashed lightweight requests; no normal vLLM import, real Request hashing, GPU tensors, or inference",
+        "arguments": {
+          "source_harness": true,
+          "blocks": [
+            1,
+            4,
+            8,
+            32,
+            128
+          ],
+          "pool_blocks": 4097,
+          "iterations": 300,
+          "decode_steps": 2,
+          "warmups": 2,
+          "trials": 9,
+          "seed": 264,
+          "output": "benchmarks\\results\\rust-kv-cache-v2\\final-v2-manager-2"
+        },
+        "actual_pool_classes": [
+          "BlockPool",
+          "RustBlockPool"
+        ],
+        "extension": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\.venv\\Lib\\site-packages\\_rust_kv_cache\\_rust_kv_cache.cp314-win_amd64.pyd",
+        "extension_module": "_rust_kv_cache._rust_kv_cache",
+        "extension_sha256": "b2e38b798f8fce32c7da42c0c4af23332a9bb98266629e120e406cedb8a287a5",
+        "build_profile": "release",
+        "native_api_version": 2,
+        "native_version": "0.2.0",
+        "wrapper": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\.venv\\Lib\\site-packages\\_rust_kv_cache\\__init__.py",
+        "wrapper_sha256": "be5cbf4880e8d17f7a764cae90319547724c3b9c65aa35c55423459451f1055a",
+        "parent_commit": "0fdc65bc43078a67e0b3f1ec1af0edfc86ce29bd",
+        "vllm_commit": "178b6a8c3e2c44659540e9a49d8ff6004fae2973",
+        "python_executable": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\.venv\\Scripts\\python.exe",
+        "revision_note": "Source hashes also identify uncommitted experimental edits",
+        "source_sha256": {
+          "rust_kv_cache/benchmark_pool.py": "22f53eae4e012dd200e516f16f0f6cddbe6994fed51348caac1b6daa0b7ab572",
+          "rust_kv_cache/test_support.py": "95057666a73aa83557f210f2a88f26cf8b5b0a497cae46515a8ce2a763890ce2",
+          "rust_kv_cache/Cargo.toml": "65867082f0822032b77d946269d965d4eb016f983c92081d9b19376b955df83a",
+          "rust_kv_cache/Cargo.lock": "db27786ae04ed72c168be2790f5628281b6c5f3e5642fef6c438b44a3002d8f6",
+          "rust_kv_cache/pyproject.toml": "9bd03d97467845dd97c2ceb2287b925ee0428bb4adc0c39781c080f378dc25d3",
+          "rust_kv_cache/src/lib.rs": "98e6cba8d85de197889e22b883fef917a94e536ff6ce008aef17eb47565eb13c",
+          "vllm/vllm/v1/core/block_pool.py": "de34694a565b33cf9beb1f432ddeaa151da3326bbf807ca91a7370619d2cce0f",
+          "vllm/vllm/v1/core/kv_cache_utils.py": "348765014da616ac1af34d2c8491ed338f5ea124ae5324a3969447e5afb76fdf",
+          "vllm/vllm/v1/core/kv_cache_coordinator.py": "951641c8ed7fcc477498f9ff05738bec1270cba9139fdeb4bfd8ad9471db8db6",
+          "vllm/vllm/v1/core/single_type_kv_cache_manager.py": "f37543a83ee86f60d26bcad2ebe30ed6535f59b96d286bc380b7da338fcff13a",
+          "vllm/vllm/v1/core/kv_cache_manager.py": "6d4c5e38a646567580cc902cc77e4a7ee3ecedf901d8c5eaefa986bc660fd998",
+          "vllm/vllm/v1/core/rust_block_pool.py": "54709488c4fe7d6185420ceab86792704192b72abfa5c5222b1dd0edb739b2e1",
+          "vllm/vllm/v1/core/rust_kv_attestation.py": "8b74bc89ecfa9cf31fc6a4e8cd3491621759c41fd28828f23035a17368d83e51",
+          "vllm/vllm/v1/kv_cache_interface.py": "dd0e73002885ad488c115f5a4e360877277e917aab17075bfe94e5e7fdc6ea7f",
+          "vllm/vllm/v1/core/sched/scheduler.py": "e8f7260a80ce96ada72ab6ceea33b48a73975f2ff3807abd4f0fef3cf69fbc5f",
+          "vllm/vllm/envs.py": "5ab0d9fd2cb4010b5619d693ad86d8133027b717b4344791a85760a5e5f6fa55",
+          "rust_kv_cache/benchmark_manager.py": "f21bceb178c209a8aa914cfcf2a3011e9dc12ec07dd14df4a85f6216cf66ee96"
+        },
+        "correctness": "complete output equivalence and pool state equality after preflight and each trial passed",
+        "workload": "one active request at a time; prefix caching enabled; each workflow does prefix lookup, prefill allocation, full initial ID export, common-prefix counts, decode allocations/new-ID exports, and request free",
+        "cold_request": "unique hash prefixes per request; all cache hashes reset outside each sample; persistent pool/free order across iterations and samples",
+        "warm_shared_prefix": "a seeded cached prefix is reused; prompt has one uncached token after the shared full blocks; final physical tail blocks are still allocated/freed",
+        "timing": "one interval around all request workflows; includes caller token-count updates, Python loops/output collection, manager calls, native work, conversions, and intermediate destruction",
+        "exclusions": "manager/pool construction, prepared future token hashes, warm-prefix seeding, cold cache reset, state/output validation, and final output destruction",
+        "gc": "cyclic collection disabled per sample and restored; normal reference counting remains active",
+        "normalization": "elapsed time divided by complete request workflows, not token count or individual pool calls",
+        "uncertainty": "Q1-Q3 trial variability, not confidence intervals"
+      },
+      "summaries": [
+        {
+          "operation": "cold_request",
+          "size": 1,
+          "python": {
+            "median_ns": 27329.666666666668,
+            "q1_ns": 27053.666666666668,
+            "q3_ns": 30212.666666666668,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 24466.0,
+            "q1_ns": 23883.666666666668,
+            "q3_ns": 25997.666666666668,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cold_request",
+          "size": 4,
+          "python": {
+            "median_ns": 31967.666666666668,
+            "q1_ns": 31888.333333333332,
+            "q3_ns": 33722.666666666664,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 29167.0,
+            "q1_ns": 28298.333333333332,
+            "q3_ns": 30171.333333333332,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cold_request",
+          "size": 8,
+          "python": {
+            "median_ns": 38601.666666666664,
+            "q1_ns": 37522.666666666664,
+            "q3_ns": 39153.0,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 33059.0,
+            "q1_ns": 32889.0,
+            "q3_ns": 33621.333333333336,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cold_request",
+          "size": 32,
+          "python": {
+            "median_ns": 71422.33333333333,
+            "q1_ns": 71333.0,
+            "q3_ns": 74495.33333333333,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 62212.333333333336,
+            "q1_ns": 59534.0,
+            "q3_ns": 65422.333333333336,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cold_request",
+          "size": 128,
+          "python": {
+            "median_ns": 188158.66666666666,
+            "q1_ns": 186608.66666666666,
+            "q3_ns": 193372.33333333334,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 153332.0,
+            "q1_ns": 151174.33333333334,
+            "q3_ns": 154820.66666666666,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "warm_shared_prefix",
+          "size": 1,
+          "python": {
+            "median_ns": 26224.0,
+            "q1_ns": 26062.666666666668,
+            "q3_ns": 26308.0,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 23233.333333333332,
+            "q1_ns": 22829.0,
+            "q3_ns": 23265.666666666668,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "warm_shared_prefix",
+          "size": 4,
+          "python": {
+            "median_ns": 31902.333333333332,
+            "q1_ns": 31237.333333333332,
+            "q3_ns": 33520.333333333336,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 25799.666666666668,
+            "q1_ns": 25763.333333333332,
+            "q3_ns": 26511.333333333332,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "warm_shared_prefix",
+          "size": 8,
+          "python": {
+            "median_ns": 36518.333333333336,
+            "q1_ns": 36381.333333333336,
+            "q3_ns": 36863.333333333336,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 28994.333333333332,
+            "q1_ns": 28779.666666666668,
+            "q3_ns": 29172.666666666668,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "warm_shared_prefix",
+          "size": 32,
+          "python": {
+            "median_ns": 69429.33333333333,
+            "q1_ns": 67025.33333333333,
+            "q3_ns": 71387.0,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 45605.0,
+            "q1_ns": 44212.333333333336,
+            "q3_ns": 46794.333333333336,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "warm_shared_prefix",
+          "size": 128,
+          "python": {
+            "median_ns": 187433.0,
+            "q1_ns": 182648.0,
+            "q3_ns": 191247.33333333334,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 102462.0,
+            "q1_ns": 102091.0,
+            "q3_ns": 105987.0,
+            "trials": 9
+          }
+        }
+      ]
+    }
+  ],
+  "comparison": [
+    {
+      "operation": "cold_request",
+      "size": 1,
+      "unit": "ns per complete request workflow",
+      "python_v1_ns": 27073.0,
+      "python_v1_run_min_ns": 26852.0,
+      "python_v1_run_max_ns": 27294.0,
+      "rust_v1_ns": 25912.333333333336,
+      "rust_v1_run_min_ns": 25807.666666666668,
+      "rust_v1_run_max_ns": 26017.0,
+      "python_v2_ns": 28727.333333333336,
+      "python_v2_run_min_ns": 27329.666666666668,
+      "python_v2_run_max_ns": 30125.0,
+      "rust_v2_ns": 24745.5,
+      "rust_v2_run_min_ns": 24466.0,
+      "rust_v2_run_max_ns": 25025.0,
+      "python_v1_over_rust_v1": 1.0447920552632592,
+      "python_v1_over_rust_v1_run_min": 1.0404660113919635,
+      "python_v1_over_rust_v1_run_max": 1.0490832916938924,
+      "python_v2_over_rust_v2": 1.1609114115024282,
+      "python_v2_over_rust_v2_run_min": 1.1170467860159679,
+      "python_v2_over_rust_v2_run_max": 1.2037962037962038,
+      "rust_v1_over_rust_v2": 1.0471533544819598,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.0312753912753914,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.0633940979318237
+    },
+    {
+      "operation": "cold_request",
+      "size": 4,
+      "unit": "ns per complete request workflow",
+      "python_v1_ns": 32838.666666666664,
+      "python_v1_run_min_ns": 32005.666666666668,
+      "python_v1_run_max_ns": 33671.666666666664,
+      "rust_v1_ns": 30795.333333333336,
+      "rust_v1_run_min_ns": 29924.0,
+      "rust_v1_run_max_ns": 31666.666666666668,
+      "python_v2_ns": 31949.5,
+      "python_v2_run_min_ns": 31931.333333333332,
+      "python_v2_run_max_ns": 31967.666666666668,
+      "rust_v2_ns": 29440.333333333336,
+      "rust_v2_run_min_ns": 29167.0,
+      "rust_v2_run_max_ns": 29713.666666666668,
+      "python_v1_over_rust_v1": 1.0663520446820944,
+      "python_v1_over_rust_v1_run_min": 1.063315789473684,
+      "python_v1_over_rust_v1_run_max": 1.0695651205275587,
+      "python_v2_over_rust_v2": 1.0852288810135753,
+      "python_v2_over_rust_v2_run_min": 1.07463456770734,
+      "python_v2_over_rust_v2_run_max": 1.096021759751317,
+      "rust_v1_over_rust_v2": 1.0460252940976664,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.007078673113382,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.0857018776928264
+    },
+    {
+      "operation": "cold_request",
+      "size": 8,
+      "unit": "ns per complete request workflow",
+      "python_v1_ns": 38943.0,
+      "python_v1_run_min_ns": 38524.0,
+      "python_v1_run_max_ns": 39362.0,
+      "rust_v1_ns": 35224.0,
+      "rust_v1_run_min_ns": 34936.666666666664,
+      "rust_v1_run_max_ns": 35511.333333333336,
+      "python_v2_ns": 38182.0,
+      "python_v2_run_min_ns": 37762.333333333336,
+      "python_v2_run_max_ns": 38601.666666666664,
+      "rust_v2_ns": 33345.0,
+      "rust_v2_run_min_ns": 33059.0,
+      "rust_v2_run_max_ns": 33631.0,
+      "python_v1_over_rust_v1": 1.1055814217578923,
+      "python_v1_over_rust_v1_run_min": 1.0848367657273734,
+      "python_v1_over_rust_v1_run_max": 1.1266673027382883,
+      "python_v2_over_rust_v2": 1.1450592292697557,
+      "python_v2_over_rust_v2_run_min": 1.1228430119037,
+      "python_v2_over_rust_v2_run_max": 1.1676598404872096,
+      "rust_v1_over_rust_v2": 1.056350277402909,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.038823307860803,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.0741805055607652
+    },
+    {
+      "operation": "cold_request",
+      "size": 32,
+      "unit": "ns per complete request workflow",
+      "python_v1_ns": 71462.5,
+      "python_v1_run_min_ns": 70019.66666666667,
+      "python_v1_run_max_ns": 72905.33333333333,
+      "rust_v1_ns": 61506.16666666667,
+      "rust_v1_run_min_ns": 59984.0,
+      "rust_v1_run_max_ns": 63028.333333333336,
+      "python_v2_ns": 69924.66666666666,
+      "python_v2_run_min_ns": 68427.0,
+      "python_v2_run_max_ns": 71422.33333333333,
+      "rust_v2_ns": 59870.333333333336,
+      "rust_v2_run_min_ns": 57528.333333333336,
+      "rust_v2_run_max_ns": 62212.333333333336,
+      "python_v1_over_rust_v1": 1.1618753675105746,
+      "python_v1_over_rust_v1_run_min": 1.1567073009493083,
+      "python_v1_over_rust_v1_run_max": 1.1673057259713702,
+      "python_v2_over_rust_v2": 1.167935148738106,
+      "python_v2_over_rust_v2_run_min": 1.148041385148711,
+      "python_v2_over_rust_v2_run_max": 1.1894486774632789,
+      "rust_v1_over_rust_v2": 1.0273229367911765,
+      "rust_v1_over_rust_v2_all_pairs_min": 0.9641818074658294,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.095605064171278
+    },
+    {
+      "operation": "cold_request",
+      "size": 128,
+      "unit": "ns per complete request workflow",
+      "python_v1_ns": 193739.8333333333,
+      "python_v1_run_min_ns": 188845.66666666666,
+      "python_v1_run_max_ns": 198634.0,
+      "rust_v1_ns": 163008.3333333333,
+      "rust_v1_run_min_ns": 162583.66666666666,
+      "rust_v1_run_max_ns": 163433.0,
+      "python_v2_ns": 192420.8333333333,
+      "python_v2_run_min_ns": 188158.66666666666,
+      "python_v2_run_max_ns": 196683.0,
+      "rust_v2_ns": 160576.5,
+      "rust_v2_run_min_ns": 153332.0,
+      "rust_v2_run_max_ns": 167821.0,
+      "python_v1_over_rust_v1": 1.1885271714125045,
+      "python_v1_over_rust_v1_run_min": 1.1615291408936117,
+      "python_v1_over_rust_v1_run_max": 1.2153848977868607,
+      "python_v2_over_rust_v2": 1.1983125384681652,
+      "python_v2_over_rust_v2_run_min": 1.171980860559763,
+      "python_v2_over_rust_v2_run_max": 1.2271324098470422,
+      "rust_v1_over_rust_v2": 1.015144391198795,
+      "rust_v1_over_rust_v2_all_pairs_min": 0.9687921455995773,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.0658766597970417
+    },
+    {
+      "operation": "warm_shared_prefix",
+      "size": 1,
+      "unit": "ns per complete request workflow",
+      "python_v1_ns": 25928.166666666664,
+      "python_v1_run_min_ns": 25549.333333333332,
+      "python_v1_run_max_ns": 26307.0,
+      "rust_v1_ns": 25508.833333333336,
+      "rust_v1_run_min_ns": 25504.0,
+      "rust_v1_run_max_ns": 25513.666666666668,
+      "python_v2_ns": 26493.0,
+      "python_v2_run_min_ns": 26224.0,
+      "python_v2_run_max_ns": 26762.0,
+      "rust_v2_ns": 24239.0,
+      "rust_v2_run_min_ns": 23233.333333333332,
+      "rust_v2_run_max_ns": 25244.666666666668,
+      "python_v1_over_rust_v1": 1.0164387499754985,
+      "python_v1_over_rust_v1_run_min": 1.0017774989544124,
+      "python_v1_over_rust_v1_run_max": 1.0310944461138474,
+      "python_v2_over_rust_v2": 1.0929906349271834,
+      "python_v2_over_rust_v2_run_min": 1.0601051047085852,
+      "python_v2_over_rust_v2_run_max": 1.128723098995696,
+      "rust_v1_over_rust_v2": 1.0523880248085042,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.0102727968943934,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.098149210903874
+    },
+    {
+      "operation": "warm_shared_prefix",
+      "size": 4,
+      "unit": "ns per complete request workflow",
+      "python_v1_ns": 30777.666666666664,
+      "python_v1_run_min_ns": 30570.0,
+      "python_v1_run_max_ns": 30985.333333333332,
+      "rust_v1_ns": 29814.833333333336,
+      "rust_v1_run_min_ns": 29665.666666666668,
+      "rust_v1_run_max_ns": 29964.0,
+      "python_v2_ns": 32591.333333333336,
+      "python_v2_run_min_ns": 31902.333333333332,
+      "python_v2_run_max_ns": 33280.333333333336,
+      "rust_v2_ns": 26062.0,
+      "rust_v2_run_min_ns": 25799.666666666668,
+      "rust_v2_run_max_ns": 26324.333333333332,
+      "python_v1_over_rust_v1": 1.032293768761634,
+      "python_v1_over_rust_v1_run_min": 1.03048417362383,
+      "python_v1_over_rust_v1_run_max": 1.0340853468606772,
+      "python_v2_over_rust_v2": 1.2505307855626329,
+      "python_v2_over_rust_v2_run_min": 1.236540523779377,
+      "python_v2_over_rust_v2_run_max": 1.2642422093626937,
+      "rust_v1_over_rust_v2": 1.1439963676361498,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.1269294569029922,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.1614103541389422
+    },
+    {
+      "operation": "warm_shared_prefix",
+      "size": 8,
+      "unit": "ns per complete request workflow",
+      "python_v1_ns": 36724.66666666667,
+      "python_v1_run_min_ns": 36314.333333333336,
+      "python_v1_run_max_ns": 37135.0,
+      "rust_v1_ns": 34585.166666666664,
+      "rust_v1_run_min_ns": 34323.666666666664,
+      "rust_v1_run_max_ns": 34846.666666666664,
+      "python_v2_ns": 36833.5,
+      "python_v2_run_min_ns": 36518.333333333336,
+      "python_v2_run_max_ns": 37148.666666666664,
+      "rust_v2_ns": 29208.833333333332,
+      "rust_v2_run_min_ns": 28994.333333333332,
+      "rust_v2_run_max_ns": 29423.333333333332,
+      "python_v1_over_rust_v1": 1.0618617808212578,
+      "python_v1_over_rust_v1_run_min": 1.0579969117518526,
+      "python_v1_over_rust_v1_run_max": 1.0656686435814042,
+      "python_v2_over_rust_v2": 1.2610397539557099,
+      "python_v2_over_rust_v2_run_min": 1.2594989825598106,
+      "python_v2_over_rust_v2_run_max": 1.2625580604962048,
+      "rust_v1_over_rust_v2": 1.1840653227048894,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.166545825308712,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.2018440384902798
+    },
+    {
+      "operation": "warm_shared_prefix",
+      "size": 32,
+      "unit": "ns per complete request workflow",
+      "python_v1_ns": 66409.0,
+      "python_v1_run_min_ns": 65911.0,
+      "python_v1_run_max_ns": 66907.0,
+      "rust_v1_ns": 56174.83333333333,
+      "rust_v1_run_min_ns": 55443.666666666664,
+      "rust_v1_run_max_ns": 56906.0,
+      "python_v2_ns": 69358.16666666666,
+      "python_v2_run_min_ns": 69287.0,
+      "python_v2_run_max_ns": 69429.33333333333,
+      "rust_v2_ns": 45556.0,
+      "rust_v2_run_min_ns": 45507.0,
+      "rust_v2_run_max_ns": 45605.0,
+      "python_v1_over_rust_v1": 1.182184192802827,
+      "python_v1_over_rust_v1_run_min": 1.1757459670333532,
+      "python_v1_over_rust_v1_run_max": 1.1887922275462783,
+      "python_v2_over_rust_v2": 1.5224814879854829,
+      "python_v2_over_rust_v2_run_min": 1.5224061689142272,
+      "python_v2_over_rust_v2_run_max": 1.522556969257477,
+      "rust_v1_over_rust_v2": 1.2330940673749524,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.2157365785915286,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.2504889357681235
+    },
+    {
+      "operation": "warm_shared_prefix",
+      "size": 128,
+      "unit": "ns per complete request workflow",
+      "python_v1_ns": 190919.0,
+      "python_v1_run_min_ns": 190772.33333333334,
+      "python_v1_run_max_ns": 191065.66666666666,
+      "rust_v1_ns": 144305.8333333333,
+      "rust_v1_run_min_ns": 142936.66666666666,
+      "rust_v1_run_max_ns": 145675.0,
+      "python_v2_ns": 184558.6666666667,
+      "python_v2_run_min_ns": 181684.33333333334,
+      "python_v2_run_max_ns": 187433.0,
+      "rust_v2_ns": 103686.66666666666,
+      "rust_v2_run_min_ns": 102462.0,
+      "rust_v2_run_max_ns": 104911.33333333333,
+      "python_v1_over_rust_v1": 1.3230165100740905,
+      "python_v1_over_rust_v1_run_min": 1.309574967107145,
+      "python_v1_over_rust_v1_run_max": 1.33671556167067,
+      "python_v2_over_rust_v2": 1.7799652800102879,
+      "python_v2_over_rust_v2_run_min": 1.7317893840512943,
+      "python_v2_over_rust_v2_run_max": 1.829292810993344,
+      "rust_v1_over_rust_v2": 1.391749180222465,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.3624521024102894,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.4217465987390447
+    }
+  ]
+}

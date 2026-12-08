@@ -1,0 +1,5025 @@
+{
+  "created_utc": "2026-12-08T18:47:53.988981+00:00",
+  "kind": "pool",
+  "analysis_script_sha256": "fe73211e43f6522c106680d7ca7e03a23e497461c2a530932fc2b627119f6688",
+  "unit": "ns per configured block",
+  "comparison_contract": {
+    "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 12, GenuineIntel",
+    "iterations": 1000,
+    "warmups": 2,
+    "trials": 9,
+    "pool_blocks": 4097,
+    "batches": [
+      1,
+      4,
+      8,
+      32,
+      128
+    ],
+    "source_harness": true
+  },
+  "aggregation": "Each central time is the median of the labeled process-run medians. Individual measured trials are not pooled. Ratios use these central times.",
+  "variation": "Process-median min/max ranges and per-run Q1/Q3 trial ranges are descriptive variation, not confidence intervals or significance tests. Cross-version runs are not paired; their ratio envelope includes every pair of process medians.",
+  "scope": "Saved CPU component/manager measurements only; no GPU inference improvement is established.",
+  "warnings": [
+    "Only cases present in every supplied run are compared. Missing cases are listed explicitly; no V1 result is inferred for an unmeasured V2 operation."
+  ],
+  "excluded_cases": [
+    {
+      "operation": "evict",
+      "size": 1,
+      "missing_from": [
+        "v1-1",
+        "v1-2"
+      ]
+    },
+    {
+      "operation": "evict",
+      "size": 4,
+      "missing_from": [
+        "v1-1",
+        "v1-2"
+      ]
+    },
+    {
+      "operation": "evict",
+      "size": 8,
+      "missing_from": [
+        "v1-1",
+        "v1-2"
+      ]
+    },
+    {
+      "operation": "evict",
+      "size": 32,
+      "missing_from": [
+        "v1-1",
+        "v1-2"
+      ]
+    },
+    {
+      "operation": "evict",
+      "size": 128,
+      "missing_from": [
+        "v1-1",
+        "v1-2"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "label": "v1-1",
+      "version": "v1",
+      "directory": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\benchmarks\\results\\rust-kv-cache-v2\\final-v1-pool-1",
+      "input_sha256": {
+        "environment.json": "21dc5dda4111bb0f56d921b14d497f3e90705a0b77df9619c861596f3e514bd4",
+        "summary.csv": "d34c438eec832a437aa217947a4c1c817f19db50836553a35904c7095eadd107",
+        "raw.csv": "bb6c2d3b5bfafde9629f921f3e439c5885a46651453b9ce361027211d0520919"
+      },
+      "environment": {
+        "created_utc": "2026-12-08T18:45:27.248571+00:00",
+        "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 12, GenuineIntel",
+        "source_harness": true,
+        "scope": "CPU bookkeeping only; no GPU inference, normal-import validation, request hashing, or tensors",
+        "extension": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-implementation-2026-12-07\\.venv\\Lib\\site-packages\\_rust_kv_cache\\_rust_kv_cache.cp314-win_amd64.pyd",
+        "extension_module": "_rust_kv_cache._rust_kv_cache",
+        "extension_sha256": "98aacf1c95edc8ad6dd17a27ac305a30feb51900bdb6addcf21b01387eca51ac",
+        "build_profile": "release",
+        "wrapper": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-implementation-2026-12-07\\.venv\\Lib\\site-packages\\_rust_kv_cache\\__init__.py",
+        "wrapper_sha256": "be5cbf4880e8d17f7a764cae90319547724c3b9c65aa35c55423459451f1055a",
+        "source_sha256": {
+          "rust_kv_cache/benchmark_pool.py": "80e252f35c0a45f7d3a58c7040e2d748ffb1294317d382c583785992f6a663bb",
+          "rust_kv_cache/test_support.py": "95057666a73aa83557f210f2a88f26cf8b5b0a497cae46515a8ce2a763890ce2",
+          "rust_kv_cache/Cargo.toml": "c635a26cd4381b24d95ccd4141bd2a86d9cc20ab487c68ee5ed31699ae4e11d5",
+          "rust_kv_cache/Cargo.lock": "a4ca9ec876845b6105809a72f6510ea497231253dfead7847a597cc687952897",
+          "rust_kv_cache/pyproject.toml": "9bd03d97467845dd97c2ceb2287b925ee0428bb4adc0c39781c080f378dc25d3",
+          "rust_kv_cache/src/lib.rs": "1d1a9b829ee5574360a0083bc915e0a331c10f2e1f6e0a13e05f0268f385fc57",
+          "vllm/vllm/v1/core/block_pool.py": "de34694a565b33cf9beb1f432ddeaa151da3326bbf807ca91a7370619d2cce0f",
+          "vllm/vllm/v1/core/kv_cache_utils.py": "348765014da616ac1af34d2c8491ed338f5ea124ae5324a3969447e5afb76fdf",
+          "vllm/vllm/v1/core/kv_cache_coordinator.py": "432b4108501a3c08021376b2d1c22e673ae67160dcf69d56da790d17629bcf06",
+          "vllm/vllm/v1/core/single_type_kv_cache_manager.py": "78f7ee2e8ff2d09f7e6431a3235e1426431870b2a57430a431abfeeb93bcae6e",
+          "vllm/vllm/v1/core/kv_cache_manager.py": "6d4c5e38a646567580cc902cc77e4a7ee3ecedf901d8c5eaefa986bc660fd998",
+          "vllm/vllm/v1/core/rust_block_pool.py": "730f59e9f15e464fee2b989c53d82d0db977c4273f148a25d4165a18c248d69a",
+          "vllm/vllm/v1/kv_cache_interface.py": "dd0e73002885ad488c115f5a4e360877277e917aab17075bfe94e5e7fdc6ea7f",
+          "vllm/vllm/v1/core/sched/scheduler.py": "e8f7260a80ce96ada72ab6ceea33b48a73975f2ff3807abd4f0fef3cf69fbc5f",
+          "vllm/vllm/envs.py": "4263d1c99dc22da67c979ad85fb620fb77b3ea12617b0acfa5db26cfbb391e15"
+        },
+        "arguments": {
+          "source_harness": true,
+          "pool_blocks": 4097,
+          "batches": [
+            1,
+            4,
+            8,
+            32,
+            128
+          ],
+          "iterations": 1000,
+          "warmups": 2,
+          "trials": 9,
+          "seed": 264,
+          "output": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\benchmarks\\results\\rust-kv-cache-v2\\final-v1-pool-1"
+        },
+        "correctness": "identical initial state, per-case preflight, and post-trial state comparisons passed",
+        "timing": "per-call intervals except compound (one interval around repeated allocate/cache/free cycles); includes Python/PyO3 conversions and output allocation",
+        "exclusions": "pool construction, prepared input hashes/lists, cleanup for isolated phases, validation, and final returned-list destruction",
+        "compound": "includes all repeated allocate/cache/free operations and intermediate list destruction; normalized per block cycle, not per individual sub-operation",
+        "fixture": "reused SHA-256 bytes prepared outside timing; one full-attention cache group; cached-store/compound reuse hash keys and can create duplicate cached IDs",
+        "normalization": "ns_per_block divides by iterations times configured batch. Prefix scans count input candidates, not only examined hashes; first-miss scans may stop after one lookup. Multiply by batch for time per complete scan.",
+        "gc": "cyclic collection disabled per sample and restored; reference counting remains active",
+        "empty_timer_median_ns": 100.0,
+        "timer_diagnostic_subtracted": false,
+        "uncertainty": "Q1-Q3 across measured trials; not confidence intervals"
+      },
+      "summaries": [
+        {
+          "operation": "allocate",
+          "size": 1,
+          "python": {
+            "median_ns": 549.6,
+            "q1_ns": 539.0,
+            "q3_ns": 564.8,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 338.9,
+            "q1_ns": 334.1,
+            "q3_ns": 340.7,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "allocate",
+          "size": 4,
+          "python": {
+            "median_ns": 265.625,
+            "q1_ns": 264.375,
+            "q3_ns": 299.375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 119.625,
+            "q1_ns": 114.375,
+            "q3_ns": 126.5,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "allocate",
+          "size": 8,
+          "python": {
+            "median_ns": 215.1125,
+            "q1_ns": 208.875,
+            "q3_ns": 220.15,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 88.8375,
+            "q1_ns": 88.5375,
+            "q3_ns": 92.1,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "allocate",
+          "size": 32,
+          "python": {
+            "median_ns": 176.559375,
+            "q1_ns": 175.471875,
+            "q3_ns": 183.375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 57.81875,
+            "q1_ns": 57.2125,
+            "q3_ns": 57.9125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "allocate",
+          "size": 128,
+          "python": {
+            "median_ns": 158.52890625,
+            "q1_ns": 156.46015625,
+            "q3_ns": 165.1390625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 51.61640625,
+            "q1_ns": 50.778125,
+            "q3_ns": 53.89453125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_hit",
+          "size": 1,
+          "python": {
+            "median_ns": 642.4,
+            "q1_ns": 639.5,
+            "q3_ns": 652.8,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 638.2,
+            "q1_ns": 634.3,
+            "q3_ns": 646.5,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_hit",
+          "size": 4,
+          "python": {
+            "median_ns": 536.375,
+            "q1_ns": 533.625,
+            "q3_ns": 541.35,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 531.675,
+            "q1_ns": 530.125,
+            "q3_ns": 534.325,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_hit",
+          "size": 8,
+          "python": {
+            "median_ns": 510.2375,
+            "q1_ns": 502.55,
+            "q3_ns": 519.6,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 511.4625,
+            "q1_ns": 509.1375,
+            "q3_ns": 518.275,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_hit",
+          "size": 32,
+          "python": {
+            "median_ns": 500.2,
+            "q1_ns": 498.75,
+            "q3_ns": 510.23125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 506.465625,
+            "q1_ns": 500.6625,
+            "q3_ns": 512.1,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_hit",
+          "size": 128,
+          "python": {
+            "median_ns": 512.92734375,
+            "q1_ns": 508.8359375,
+            "q3_ns": 526.38125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 515.5609375,
+            "q1_ns": 513.69375,
+            "q3_ns": 527.26015625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_miss",
+          "size": 1,
+          "python": {
+            "median_ns": 546.1,
+            "q1_ns": 541.1,
+            "q3_ns": 546.8,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 512.9,
+            "q1_ns": 510.7,
+            "q3_ns": 514.3,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_miss",
+          "size": 4,
+          "python": {
+            "median_ns": 445.825,
+            "q1_ns": 441.0,
+            "q3_ns": 450.875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 413.325,
+            "q1_ns": 412.725,
+            "q3_ns": 416.375,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_miss",
+          "size": 8,
+          "python": {
+            "median_ns": 453.5375,
+            "q1_ns": 450.7625,
+            "q3_ns": 455.6375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 402.8625,
+            "q1_ns": 396.95,
+            "q3_ns": 407.725,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_miss",
+          "size": 32,
+          "python": {
+            "median_ns": 449.721875,
+            "q1_ns": 442.00625,
+            "q3_ns": 458.734375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 400.68125,
+            "q1_ns": 397.709375,
+            "q3_ns": 402.08125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_miss",
+          "size": 128,
+          "python": {
+            "median_ns": 441.79921875,
+            "q1_ns": 437.23046875,
+            "q3_ns": 446.09296875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 388.2984375,
+            "q1_ns": 388.1765625,
+            "q3_ns": 392.80625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_store",
+          "size": 1,
+          "python": {
+            "median_ns": 1310.5,
+            "q1_ns": 1278.7,
+            "q3_ns": 1380.2,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 1231.8,
+            "q1_ns": 1217.7,
+            "q3_ns": 1395.5,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_store",
+          "size": 4,
+          "python": {
+            "median_ns": 905.075,
+            "q1_ns": 837.125,
+            "q3_ns": 1013.575,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 616.75,
+            "q1_ns": 611.3,
+            "q3_ns": 638.725,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_store",
+          "size": 8,
+          "python": {
+            "median_ns": 746.5625,
+            "q1_ns": 725.8625,
+            "q3_ns": 760.675,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 497.925,
+            "q1_ns": 490.45,
+            "q3_ns": 540.4,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_store",
+          "size": 32,
+          "python": {
+            "median_ns": 644.803125,
+            "q1_ns": 635.196875,
+            "q3_ns": 663.903125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 404.85,
+            "q1_ns": 402.728125,
+            "q3_ns": 425.73125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_store",
+          "size": 128,
+          "python": {
+            "median_ns": 623.946875,
+            "q1_ns": 622.7421875,
+            "q3_ns": 637.4421875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 414.440625,
+            "q1_ns": 404.32265625,
+            "q3_ns": 420.4609375,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "compound",
+          "size": 1,
+          "python": {
+            "median_ns": 2588.9,
+            "q1_ns": 2456.5,
+            "q3_ns": 2824.8,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 2039.3,
+            "q1_ns": 1982.5,
+            "q3_ns": 2093.9,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "compound",
+          "size": 4,
+          "python": {
+            "median_ns": 1642.3,
+            "q1_ns": 1582.725,
+            "q3_ns": 1664.15,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 981.975,
+            "q1_ns": 954.4,
+            "q3_ns": 1019.575,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "compound",
+          "size": 8,
+          "python": {
+            "median_ns": 1455.85,
+            "q1_ns": 1429.1625,
+            "q3_ns": 1456.5125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 851.0,
+            "q1_ns": 829.9875,
+            "q3_ns": 912.4125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "compound",
+          "size": 32,
+          "python": {
+            "median_ns": 1314.709375,
+            "q1_ns": 1305.50625,
+            "q3_ns": 1334.753125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 719.95625,
+            "q1_ns": 706.971875,
+            "q3_ns": 762.984375,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "compound",
+          "size": 128,
+          "python": {
+            "median_ns": 1281.08828125,
+            "q1_ns": 1256.98125,
+            "q3_ns": 1316.76015625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 704.24140625,
+            "q1_ns": 694.4625,
+            "q3_ns": 721.76328125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "free",
+          "size": 1,
+          "python": {
+            "median_ns": 496.0,
+            "q1_ns": 490.3,
+            "q3_ns": 498.7,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 438.3,
+            "q1_ns": 427.8,
+            "q3_ns": 440.1,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "free",
+          "size": 4,
+          "python": {
+            "median_ns": 197.1,
+            "q1_ns": 195.25,
+            "q3_ns": 199.025,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 166.025,
+            "q1_ns": 165.125,
+            "q3_ns": 168.85,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "free",
+          "size": 8,
+          "python": {
+            "median_ns": 144.6375,
+            "q1_ns": 143.725,
+            "q3_ns": 146.1875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 124.7,
+            "q1_ns": 122.2875,
+            "q3_ns": 136.5875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "free",
+          "size": 32,
+          "python": {
+            "median_ns": 104.146875,
+            "q1_ns": 102.125,
+            "q3_ns": 105.66875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 84.23125,
+            "q1_ns": 84.1875,
+            "q3_ns": 84.590625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "free",
+          "size": 128,
+          "python": {
+            "median_ns": 97.184375,
+            "q1_ns": 96.62578125,
+            "q3_ns": 97.44453125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 79.396875,
+            "q1_ns": 78.4078125,
+            "q3_ns": 83.47265625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan",
+          "size": 1,
+          "python": {
+            "median_ns": 2131.3,
+            "q1_ns": 2078.6,
+            "q3_ns": 2274.5,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 1466.5,
+            "q1_ns": 1435.6,
+            "q3_ns": 1501.4,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan",
+          "size": 4,
+          "python": {
+            "median_ns": 1035.225,
+            "q1_ns": 1028.975,
+            "q3_ns": 1040.675,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 718.4,
+            "q1_ns": 715.0,
+            "q3_ns": 726.05,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan",
+          "size": 8,
+          "python": {
+            "median_ns": 846.0125,
+            "q1_ns": 839.025,
+            "q3_ns": 852.65,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 475.4,
+            "q1_ns": 463.9,
+            "q3_ns": 505.35,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan",
+          "size": 32,
+          "python": {
+            "median_ns": 725.240625,
+            "q1_ns": 723.465625,
+            "q3_ns": 728.6875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 264.684375,
+            "q1_ns": 262.596875,
+            "q3_ns": 273.659375,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan",
+          "size": 128,
+          "python": {
+            "median_ns": 690.3125,
+            "q1_ns": 684.88125,
+            "q3_ns": 691.25,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 215.35390625,
+            "q1_ns": 212.98828125,
+            "q3_ns": 217.20546875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_first_miss",
+          "size": 1,
+          "python": {
+            "median_ns": 1834.4,
+            "q1_ns": 1798.2,
+            "q3_ns": 1985.5,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 1373.2,
+            "q1_ns": 1349.5,
+            "q3_ns": 1422.7,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_first_miss",
+          "size": 4,
+          "python": {
+            "median_ns": 450.525,
+            "q1_ns": 446.1,
+            "q3_ns": 457.725,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 347.4,
+            "q1_ns": 346.125,
+            "q3_ns": 368.925,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_first_miss",
+          "size": 8,
+          "python": {
+            "median_ns": 224.1,
+            "q1_ns": 223.1,
+            "q3_ns": 225.225,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 171.65,
+            "q1_ns": 169.2,
+            "q3_ns": 179.1375,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_first_miss",
+          "size": 32,
+          "python": {
+            "median_ns": 56.371875,
+            "q1_ns": 55.990625,
+            "q3_ns": 56.509375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 43.5,
+            "q1_ns": 42.80625,
+            "q3_ns": 43.771875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_first_miss",
+          "size": 128,
+          "python": {
+            "median_ns": 14.46953125,
+            "q1_ns": 14.20859375,
+            "q3_ns": 14.51015625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 10.93203125,
+            "q1_ns": 10.66015625,
+            "q3_ns": 11.0234375,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_partialhit",
+          "size": 1,
+          "python": {
+            "median_ns": 1798.0,
+            "q1_ns": 1783.8,
+            "q3_ns": 1870.4,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 1347.9,
+            "q1_ns": 1330.0,
+            "q3_ns": 1356.4,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_partialhit",
+          "size": 4,
+          "python": {
+            "median_ns": 803.875,
+            "q1_ns": 799.1,
+            "q3_ns": 818.225,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 668.025,
+            "q1_ns": 665.025,
+            "q3_ns": 671.75,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_partialhit",
+          "size": 8,
+          "python": {
+            "median_ns": 570.8625,
+            "q1_ns": 566.9,
+            "q3_ns": 653.8125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 396.5875,
+            "q1_ns": 394.7,
+            "q3_ns": 405.9875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_partialhit",
+          "size": 32,
+          "python": {
+            "median_ns": 400.25625,
+            "q1_ns": 396.4875,
+            "q3_ns": 404.21875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 199.16875,
+            "q1_ns": 193.528125,
+            "q3_ns": 199.325,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_partialhit",
+          "size": 128,
+          "python": {
+            "median_ns": 355.14375,
+            "q1_ns": 352.20546875,
+            "q3_ns": 364.06875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 141.1609375,
+            "q1_ns": 141.009375,
+            "q3_ns": 144.4859375,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "touch",
+          "size": 1,
+          "python": {
+            "median_ns": 317.3,
+            "q1_ns": 312.4,
+            "q3_ns": 320.5,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 472.1,
+            "q1_ns": 472.0,
+            "q3_ns": 473.6,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "touch",
+          "size": 4,
+          "python": {
+            "median_ns": 210.075,
+            "q1_ns": 204.075,
+            "q3_ns": 212.5,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 185.35,
+            "q1_ns": 183.375,
+            "q3_ns": 275.95,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "touch",
+          "size": 8,
+          "python": {
+            "median_ns": 180.2375,
+            "q1_ns": 179.275,
+            "q3_ns": 189.525,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 127.9125,
+            "q1_ns": 127.5125,
+            "q3_ns": 128.0375,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "touch",
+          "size": 32,
+          "python": {
+            "median_ns": 176.515625,
+            "q1_ns": 173.0375,
+            "q3_ns": 185.28125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 91.56875,
+            "q1_ns": 89.196875,
+            "q3_ns": 93.246875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "touch",
+          "size": 128,
+          "python": {
+            "median_ns": 161.60390625,
+            "q1_ns": 161.46796875,
+            "q3_ns": 163.65703125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 79.94140625,
+            "q1_ns": 79.11875,
+            "q3_ns": 81.20078125,
+            "trials": 9
+          }
+        }
+      ]
+    },
+    {
+      "label": "v1-2",
+      "version": "v1",
+      "directory": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\benchmarks\\results\\rust-kv-cache-v2\\final-v1-pool-2",
+      "input_sha256": {
+        "environment.json": "765579e703ff2cd9bd49f8ce6d2d55115676e52b8b45306d0a10631d9f0877e0",
+        "summary.csv": "bff441dc096b236c73eb1b59784c683a13b65dafcd230a53a5b91f9015cf4082",
+        "raw.csv": "7e222ffb47e8f7848008cc53732b67b45b5fce40b2cb51fc9d25e6432ec28ec0"
+      },
+      "environment": {
+        "created_utc": "2026-12-08T18:46:39.728266+00:00",
+        "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 12, GenuineIntel",
+        "source_harness": true,
+        "scope": "CPU bookkeeping only; no GPU inference, normal-import validation, request hashing, or tensors",
+        "extension": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-implementation-2026-12-07\\.venv\\Lib\\site-packages\\_rust_kv_cache\\_rust_kv_cache.cp314-win_amd64.pyd",
+        "extension_module": "_rust_kv_cache._rust_kv_cache",
+        "extension_sha256": "98aacf1c95edc8ad6dd17a27ac305a30feb51900bdb6addcf21b01387eca51ac",
+        "build_profile": "release",
+        "wrapper": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-implementation-2026-12-07\\.venv\\Lib\\site-packages\\_rust_kv_cache\\__init__.py",
+        "wrapper_sha256": "be5cbf4880e8d17f7a764cae90319547724c3b9c65aa35c55423459451f1055a",
+        "source_sha256": {
+          "rust_kv_cache/benchmark_pool.py": "80e252f35c0a45f7d3a58c7040e2d748ffb1294317d382c583785992f6a663bb",
+          "rust_kv_cache/test_support.py": "95057666a73aa83557f210f2a88f26cf8b5b0a497cae46515a8ce2a763890ce2",
+          "rust_kv_cache/Cargo.toml": "c635a26cd4381b24d95ccd4141bd2a86d9cc20ab487c68ee5ed31699ae4e11d5",
+          "rust_kv_cache/Cargo.lock": "a4ca9ec876845b6105809a72f6510ea497231253dfead7847a597cc687952897",
+          "rust_kv_cache/pyproject.toml": "9bd03d97467845dd97c2ceb2287b925ee0428bb4adc0c39781c080f378dc25d3",
+          "rust_kv_cache/src/lib.rs": "1d1a9b829ee5574360a0083bc915e0a331c10f2e1f6e0a13e05f0268f385fc57",
+          "vllm/vllm/v1/core/block_pool.py": "de34694a565b33cf9beb1f432ddeaa151da3326bbf807ca91a7370619d2cce0f",
+          "vllm/vllm/v1/core/kv_cache_utils.py": "348765014da616ac1af34d2c8491ed338f5ea124ae5324a3969447e5afb76fdf",
+          "vllm/vllm/v1/core/kv_cache_coordinator.py": "432b4108501a3c08021376b2d1c22e673ae67160dcf69d56da790d17629bcf06",
+          "vllm/vllm/v1/core/single_type_kv_cache_manager.py": "78f7ee2e8ff2d09f7e6431a3235e1426431870b2a57430a431abfeeb93bcae6e",
+          "vllm/vllm/v1/core/kv_cache_manager.py": "6d4c5e38a646567580cc902cc77e4a7ee3ecedf901d8c5eaefa986bc660fd998",
+          "vllm/vllm/v1/core/rust_block_pool.py": "730f59e9f15e464fee2b989c53d82d0db977c4273f148a25d4165a18c248d69a",
+          "vllm/vllm/v1/kv_cache_interface.py": "dd0e73002885ad488c115f5a4e360877277e917aab17075bfe94e5e7fdc6ea7f",
+          "vllm/vllm/v1/core/sched/scheduler.py": "e8f7260a80ce96ada72ab6ceea33b48a73975f2ff3807abd4f0fef3cf69fbc5f",
+          "vllm/vllm/envs.py": "4263d1c99dc22da67c979ad85fb620fb77b3ea12617b0acfa5db26cfbb391e15"
+        },
+        "arguments": {
+          "source_harness": true,
+          "pool_blocks": 4097,
+          "batches": [
+            1,
+            4,
+            8,
+            32,
+            128
+          ],
+          "iterations": 1000,
+          "warmups": 2,
+          "trials": 9,
+          "seed": 263,
+          "output": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\benchmarks\\results\\rust-kv-cache-v2\\final-v1-pool-2"
+        },
+        "correctness": "identical initial state, per-case preflight, and post-trial state comparisons passed",
+        "timing": "per-call intervals except compound (one interval around repeated allocate/cache/free cycles); includes Python/PyO3 conversions and output allocation",
+        "exclusions": "pool construction, prepared input hashes/lists, cleanup for isolated phases, validation, and final returned-list destruction",
+        "compound": "includes all repeated allocate/cache/free operations and intermediate list destruction; normalized per block cycle, not per individual sub-operation",
+        "fixture": "reused SHA-256 bytes prepared outside timing; one full-attention cache group; cached-store/compound reuse hash keys and can create duplicate cached IDs",
+        "normalization": "ns_per_block divides by iterations times configured batch. Prefix scans count input candidates, not only examined hashes; first-miss scans may stop after one lookup. Multiply by batch for time per complete scan.",
+        "gc": "cyclic collection disabled per sample and restored; reference counting remains active",
+        "empty_timer_median_ns": 100.0,
+        "timer_diagnostic_subtracted": false,
+        "uncertainty": "Q1-Q3 across measured trials; not confidence intervals"
+      },
+      "summaries": [
+        {
+          "operation": "allocate",
+          "size": 1,
+          "python": {
+            "median_ns": 563.2,
+            "q1_ns": 555.1,
+            "q3_ns": 563.8,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 342.1,
+            "q1_ns": 333.8,
+            "q3_ns": 355.0,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "allocate",
+          "size": 4,
+          "python": {
+            "median_ns": 256.75,
+            "q1_ns": 255.4,
+            "q3_ns": 259.0,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 117.7,
+            "q1_ns": 115.85,
+            "q3_ns": 119.0,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "allocate",
+          "size": 8,
+          "python": {
+            "median_ns": 200.9,
+            "q1_ns": 200.4625,
+            "q3_ns": 205.575,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 88.35,
+            "q1_ns": 87.4125,
+            "q3_ns": 89.3875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "allocate",
+          "size": 32,
+          "python": {
+            "median_ns": 166.146875,
+            "q1_ns": 165.140625,
+            "q3_ns": 174.834375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 56.8875,
+            "q1_ns": 55.96875,
+            "q3_ns": 57.534375,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "allocate",
+          "size": 128,
+          "python": {
+            "median_ns": 161.90625,
+            "q1_ns": 158.3703125,
+            "q3_ns": 164.16171875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 50.9828125,
+            "q1_ns": 50.86484375,
+            "q3_ns": 51.74140625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_hit",
+          "size": 1,
+          "python": {
+            "median_ns": 617.5,
+            "q1_ns": 606.4,
+            "q3_ns": 622.1,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 621.5,
+            "q1_ns": 616.0,
+            "q3_ns": 629.6,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_hit",
+          "size": 4,
+          "python": {
+            "median_ns": 593.1,
+            "q1_ns": 520.825,
+            "q3_ns": 657.85,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 534.625,
+            "q1_ns": 529.275,
+            "q3_ns": 545.8,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_hit",
+          "size": 8,
+          "python": {
+            "median_ns": 502.9,
+            "q1_ns": 498.5625,
+            "q3_ns": 511.75,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 515.7625,
+            "q1_ns": 513.8375,
+            "q3_ns": 518.2875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_hit",
+          "size": 32,
+          "python": {
+            "median_ns": 506.375,
+            "q1_ns": 496.459375,
+            "q3_ns": 510.790625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 514.046875,
+            "q1_ns": 505.63125,
+            "q3_ns": 531.28125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_hit",
+          "size": 128,
+          "python": {
+            "median_ns": 497.77734375,
+            "q1_ns": 497.2375,
+            "q3_ns": 499.03046875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 511.83359375,
+            "q1_ns": 507.096875,
+            "q3_ns": 520.428125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_miss",
+          "size": 1,
+          "python": {
+            "median_ns": 537.1,
+            "q1_ns": 534.3,
+            "q3_ns": 543.7,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 521.6,
+            "q1_ns": 516.9,
+            "q3_ns": 524.6,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_miss",
+          "size": 4,
+          "python": {
+            "median_ns": 437.725,
+            "q1_ns": 437.25,
+            "q3_ns": 455.15,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 420.35,
+            "q1_ns": 412.9,
+            "q3_ns": 431.275,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_miss",
+          "size": 8,
+          "python": {
+            "median_ns": 442.0625,
+            "q1_ns": 440.5125,
+            "q3_ns": 448.1,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 406.9125,
+            "q1_ns": 404.0125,
+            "q3_ns": 448.5125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_miss",
+          "size": 32,
+          "python": {
+            "median_ns": 437.7375,
+            "q1_ns": 436.74375,
+            "q3_ns": 444.58125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 402.859375,
+            "q1_ns": 396.990625,
+            "q3_ns": 405.446875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_miss",
+          "size": 128,
+          "python": {
+            "median_ns": 429.5140625,
+            "q1_ns": 427.59609375,
+            "q3_ns": 432.49765625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 386.35625,
+            "q1_ns": 385.3921875,
+            "q3_ns": 387.6015625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_store",
+          "size": 1,
+          "python": {
+            "median_ns": 1255.1,
+            "q1_ns": 1246.2,
+            "q3_ns": 1282.2,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 1195.0,
+            "q1_ns": 1176.5,
+            "q3_ns": 1268.2,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_store",
+          "size": 4,
+          "python": {
+            "median_ns": 803.5,
+            "q1_ns": 787.25,
+            "q3_ns": 805.125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 605.4,
+            "q1_ns": 600.45,
+            "q3_ns": 613.625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_store",
+          "size": 8,
+          "python": {
+            "median_ns": 736.2375,
+            "q1_ns": 734.0125,
+            "q3_ns": 747.0375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 491.1375,
+            "q1_ns": 485.225,
+            "q3_ns": 511.95,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_store",
+          "size": 32,
+          "python": {
+            "median_ns": 627.990625,
+            "q1_ns": 624.203125,
+            "q3_ns": 637.725,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 400.1375,
+            "q1_ns": 399.39375,
+            "q3_ns": 414.825,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_store",
+          "size": 128,
+          "python": {
+            "median_ns": 619.77265625,
+            "q1_ns": 616.78984375,
+            "q3_ns": 623.5921875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 394.89453125,
+            "q1_ns": 385.571875,
+            "q3_ns": 397.45,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "compound",
+          "size": 1,
+          "python": {
+            "median_ns": 2536.6,
+            "q1_ns": 2498.3,
+            "q3_ns": 2601.4,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 1993.5,
+            "q1_ns": 1986.6,
+            "q3_ns": 2007.4,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "compound",
+          "size": 4,
+          "python": {
+            "median_ns": 1549.15,
+            "q1_ns": 1529.8,
+            "q3_ns": 1574.175,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 960.425,
+            "q1_ns": 955.5,
+            "q3_ns": 996.3,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "compound",
+          "size": 8,
+          "python": {
+            "median_ns": 1446.975,
+            "q1_ns": 1442.6375,
+            "q3_ns": 1468.15,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 851.85,
+            "q1_ns": 847.0125,
+            "q3_ns": 870.75,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "compound",
+          "size": 32,
+          "python": {
+            "median_ns": 1250.9125,
+            "q1_ns": 1226.865625,
+            "q3_ns": 1264.98125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 682.959375,
+            "q1_ns": 681.175,
+            "q3_ns": 742.6375,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "compound",
+          "size": 128,
+          "python": {
+            "median_ns": 1238.37578125,
+            "q1_ns": 1207.7578125,
+            "q3_ns": 1259.29453125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 675.72421875,
+            "q1_ns": 671.51875,
+            "q3_ns": 700.3703125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "free",
+          "size": 1,
+          "python": {
+            "median_ns": 487.0,
+            "q1_ns": 481.6,
+            "q3_ns": 488.8,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 425.2,
+            "q1_ns": 423.2,
+            "q3_ns": 425.4,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "free",
+          "size": 4,
+          "python": {
+            "median_ns": 197.125,
+            "q1_ns": 196.325,
+            "q3_ns": 197.9,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 166.875,
+            "q1_ns": 166.325,
+            "q3_ns": 168.275,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "free",
+          "size": 8,
+          "python": {
+            "median_ns": 144.2125,
+            "q1_ns": 143.725,
+            "q3_ns": 144.6875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 124.8375,
+            "q1_ns": 122.7375,
+            "q3_ns": 125.7375,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "free",
+          "size": 32,
+          "python": {
+            "median_ns": 102.878125,
+            "q1_ns": 102.56875,
+            "q3_ns": 103.028125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 86.115625,
+            "q1_ns": 85.940625,
+            "q3_ns": 86.915625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "free",
+          "size": 128,
+          "python": {
+            "median_ns": 97.23671875,
+            "q1_ns": 95.49609375,
+            "q3_ns": 99.70078125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 79.5421875,
+            "q1_ns": 78.49140625,
+            "q3_ns": 80.32421875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan",
+          "size": 1,
+          "python": {
+            "median_ns": 2109.4,
+            "q1_ns": 2069.2,
+            "q3_ns": 2123.4,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 1439.5,
+            "q1_ns": 1437.8,
+            "q3_ns": 1443.0,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan",
+          "size": 4,
+          "python": {
+            "median_ns": 1046.975,
+            "q1_ns": 1015.125,
+            "q3_ns": 1121.625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 755.95,
+            "q1_ns": 713.15,
+            "q3_ns": 788.85,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan",
+          "size": 8,
+          "python": {
+            "median_ns": 863.3125,
+            "q1_ns": 855.3375,
+            "q3_ns": 865.075,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 467.45,
+            "q1_ns": 465.3875,
+            "q3_ns": 470.6,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan",
+          "size": 32,
+          "python": {
+            "median_ns": 744.34375,
+            "q1_ns": 741.365625,
+            "q3_ns": 771.409375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 272.696875,
+            "q1_ns": 259.6875,
+            "q3_ns": 273.45625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan",
+          "size": 128,
+          "python": {
+            "median_ns": 695.51875,
+            "q1_ns": 683.03671875,
+            "q3_ns": 717.7359375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 215.97421875,
+            "q1_ns": 213.1765625,
+            "q3_ns": 221.26953125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_first_miss",
+          "size": 1,
+          "python": {
+            "median_ns": 1713.5,
+            "q1_ns": 1699.3,
+            "q3_ns": 1746.0,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 1315.2,
+            "q1_ns": 1310.5,
+            "q3_ns": 1356.9,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_first_miss",
+          "size": 4,
+          "python": {
+            "median_ns": 440.575,
+            "q1_ns": 435.05,
+            "q3_ns": 443.925,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 348.35,
+            "q1_ns": 334.975,
+            "q3_ns": 359.25,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_first_miss",
+          "size": 8,
+          "python": {
+            "median_ns": 241.2125,
+            "q1_ns": 217.4,
+            "q3_ns": 248.3,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 185.9,
+            "q1_ns": 170.9875,
+            "q3_ns": 217.9375,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_first_miss",
+          "size": 32,
+          "python": {
+            "median_ns": 59.659375,
+            "q1_ns": 57.671875,
+            "q3_ns": 72.00625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 44.803125,
+            "q1_ns": 43.053125,
+            "q3_ns": 48.95625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_first_miss",
+          "size": 128,
+          "python": {
+            "median_ns": 13.75859375,
+            "q1_ns": 13.5828125,
+            "q3_ns": 14.25859375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 10.284375,
+            "q1_ns": 10.2328125,
+            "q3_ns": 10.54375,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_partialhit",
+          "size": 1,
+          "python": {
+            "median_ns": 1762.9,
+            "q1_ns": 1728.4,
+            "q3_ns": 1767.0,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 1341.2,
+            "q1_ns": 1306.3,
+            "q3_ns": 1343.4,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_partialhit",
+          "size": 4,
+          "python": {
+            "median_ns": 791.25,
+            "q1_ns": 785.375,
+            "q3_ns": 800.6,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 663.125,
+            "q1_ns": 656.875,
+            "q3_ns": 665.475,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_partialhit",
+          "size": 8,
+          "python": {
+            "median_ns": 559.2125,
+            "q1_ns": 555.2625,
+            "q3_ns": 569.4,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 397.7875,
+            "q1_ns": 394.6,
+            "q3_ns": 410.5,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_partialhit",
+          "size": 32,
+          "python": {
+            "median_ns": 393.18125,
+            "q1_ns": 390.5375,
+            "q3_ns": 395.80625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 192.621875,
+            "q1_ns": 191.9125,
+            "q3_ns": 195.08125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_partialhit",
+          "size": 128,
+          "python": {
+            "median_ns": 346.496875,
+            "q1_ns": 345.94140625,
+            "q3_ns": 355.80234375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 142.775,
+            "q1_ns": 142.1046875,
+            "q3_ns": 146.68828125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "touch",
+          "size": 1,
+          "python": {
+            "median_ns": 346.1,
+            "q1_ns": 337.1,
+            "q3_ns": 382.3,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 461.8,
+            "q1_ns": 460.8,
+            "q3_ns": 466.3,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "touch",
+          "size": 4,
+          "python": {
+            "median_ns": 200.15,
+            "q1_ns": 199.875,
+            "q3_ns": 200.375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 177.925,
+            "q1_ns": 177.675,
+            "q3_ns": 178.35,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "touch",
+          "size": 8,
+          "python": {
+            "median_ns": 179.8375,
+            "q1_ns": 179.6,
+            "q3_ns": 188.9,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 126.8875,
+            "q1_ns": 126.5125,
+            "q3_ns": 127.25,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "touch",
+          "size": 32,
+          "python": {
+            "median_ns": 165.515625,
+            "q1_ns": 164.884375,
+            "q3_ns": 169.659375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 89.640625,
+            "q1_ns": 88.86875,
+            "q3_ns": 90.571875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "touch",
+          "size": 128,
+          "python": {
+            "median_ns": 160.10859375,
+            "q1_ns": 159.58359375,
+            "q3_ns": 170.24296875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 78.33984375,
+            "q1_ns": 77.796875,
+            "q3_ns": 78.72265625,
+            "trials": 9
+          }
+        }
+      ]
+    },
+    {
+      "label": "v2-1",
+      "version": "v2",
+      "directory": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\benchmarks\\results\\rust-kv-cache-v2\\final-v2-pool-1",
+      "input_sha256": {
+        "environment.json": "94d7c8222918ed8dbac7164d0011369af3328a3e84672ea3e67fe6b3891e7705",
+        "summary.csv": "0d4c5051cfece40b1ee75a94d283b3aaf6b877d319f8688744b868f582e9c474",
+        "raw.csv": "725da09330e79b3c0d9e0b8903259c8b95be1bf5f400d3fc7964ee22aeb04d46"
+      },
+      "environment": {
+        "created_utc": "2026-12-08T18:44:52.988119+00:00",
+        "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 12, GenuineIntel",
+        "source_harness": true,
+        "scope": "CPU bookkeeping only; no GPU inference, normal-import validation, request hashing, or tensors",
+        "extension": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\.venv\\Lib\\site-packages\\_rust_kv_cache\\_rust_kv_cache.cp314-win_amd64.pyd",
+        "extension_module": "_rust_kv_cache._rust_kv_cache",
+        "extension_sha256": "b2e38b798f8fce32c7da42c0c4af23332a9bb98266629e120e406cedb8a287a5",
+        "build_profile": "release",
+        "native_api_version": 2,
+        "native_version": "0.2.0",
+        "wrapper": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\.venv\\Lib\\site-packages\\_rust_kv_cache\\__init__.py",
+        "wrapper_sha256": "be5cbf4880e8d17f7a764cae90319547724c3b9c65aa35c55423459451f1055a",
+        "parent_commit": "0fdc65bc43078a67e0b3f1ec1af0edfc86ce29bd",
+        "vllm_commit": "178b6a8c3e2c44659540e9a49d8ff6004fae2973",
+        "python_executable": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\.venv\\Scripts\\python.exe",
+        "revision_note": "Source hashes also identify uncommitted experimental edits",
+        "source_sha256": {
+          "rust_kv_cache/benchmark_pool.py": "22f53eae4e012dd200e516f16f0f6cddbe6994fed51348caac1b6daa0b7ab572",
+          "rust_kv_cache/test_support.py": "95057666a73aa83557f210f2a88f26cf8b5b0a497cae46515a8ce2a763890ce2",
+          "rust_kv_cache/Cargo.toml": "65867082f0822032b77d946269d965d4eb016f983c92081d9b19376b955df83a",
+          "rust_kv_cache/Cargo.lock": "db27786ae04ed72c168be2790f5628281b6c5f3e5642fef6c438b44a3002d8f6",
+          "rust_kv_cache/pyproject.toml": "9bd03d97467845dd97c2ceb2287b925ee0428bb4adc0c39781c080f378dc25d3",
+          "rust_kv_cache/src/lib.rs": "98e6cba8d85de197889e22b883fef917a94e536ff6ce008aef17eb47565eb13c",
+          "vllm/vllm/v1/core/block_pool.py": "de34694a565b33cf9beb1f432ddeaa151da3326bbf807ca91a7370619d2cce0f",
+          "vllm/vllm/v1/core/kv_cache_utils.py": "348765014da616ac1af34d2c8491ed338f5ea124ae5324a3969447e5afb76fdf",
+          "vllm/vllm/v1/core/kv_cache_coordinator.py": "951641c8ed7fcc477498f9ff05738bec1270cba9139fdeb4bfd8ad9471db8db6",
+          "vllm/vllm/v1/core/single_type_kv_cache_manager.py": "f37543a83ee86f60d26bcad2ebe30ed6535f59b96d286bc380b7da338fcff13a",
+          "vllm/vllm/v1/core/kv_cache_manager.py": "6d4c5e38a646567580cc902cc77e4a7ee3ecedf901d8c5eaefa986bc660fd998",
+          "vllm/vllm/v1/core/rust_block_pool.py": "54709488c4fe7d6185420ceab86792704192b72abfa5c5222b1dd0edb739b2e1",
+          "vllm/vllm/v1/core/rust_kv_attestation.py": "8b74bc89ecfa9cf31fc6a4e8cd3491621759c41fd28828f23035a17368d83e51",
+          "vllm/vllm/v1/kv_cache_interface.py": "dd0e73002885ad488c115f5a4e360877277e917aab17075bfe94e5e7fdc6ea7f",
+          "vllm/vllm/v1/core/sched/scheduler.py": "e8f7260a80ce96ada72ab6ceea33b48a73975f2ff3807abd4f0fef3cf69fbc5f",
+          "vllm/vllm/envs.py": "5ab0d9fd2cb4010b5619d693ad86d8133027b717b4344791a85760a5e5f6fa55"
+        },
+        "arguments": {
+          "source_harness": true,
+          "pool_blocks": 4097,
+          "batches": [
+            1,
+            4,
+            8,
+            32,
+            128
+          ],
+          "iterations": 1000,
+          "warmups": 2,
+          "trials": 9,
+          "seed": 263,
+          "output": "benchmarks\\results\\rust-kv-cache-v2\\final-v2-pool-1"
+        },
+        "correctness": "identical initial state, per-case preflight, and post-trial state comparisons passed",
+        "timing": "per-call intervals except compound (one interval around repeated allocate/cache/free cycles); includes Python/PyO3 conversions and output allocation",
+        "exclusions": "pool construction, prepared input hashes/lists, cleanup for isolated phases, validation, and final returned-list destruction",
+        "compound": "includes all repeated allocate/cache/free operations and intermediate list destruction; normalized per block cycle, not per individual sub-operation",
+        "fixture": "reused SHA-256 bytes prepared outside timing; one full-attention cache group; cached-store/compound reuse hash keys and can create duplicate cached IDs",
+        "normalization": "ns_per_block divides by iterations times configured batch. Prefix scans count input candidates, not only examined hashes; first-miss scans may stop after one lookup. Multiply by batch for time per complete scan.",
+        "gc": "cyclic collection disabled per sample and restored; reference counting remains active",
+        "empty_timer_median_ns": 100.0,
+        "timer_diagnostic_subtracted": false,
+        "uncertainty": "Q1-Q3 across measured trials; not confidence intervals"
+      },
+      "summaries": [
+        {
+          "operation": "allocate",
+          "size": 1,
+          "python": {
+            "median_ns": 562.4,
+            "q1_ns": 558.3,
+            "q3_ns": 570.6,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 219.1,
+            "q1_ns": 215.3,
+            "q3_ns": 221.3,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "allocate",
+          "size": 4,
+          "python": {
+            "median_ns": 255.3,
+            "q1_ns": 254.225,
+            "q3_ns": 290.175,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 129.025,
+            "q1_ns": 126.475,
+            "q3_ns": 130.25,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "allocate",
+          "size": 8,
+          "python": {
+            "median_ns": 211.85,
+            "q1_ns": 205.9,
+            "q3_ns": 227.8,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 97.7625,
+            "q1_ns": 96.8625,
+            "q3_ns": 100.0,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "allocate",
+          "size": 32,
+          "python": {
+            "median_ns": 178.16875,
+            "q1_ns": 175.621875,
+            "q3_ns": 192.971875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 63.825,
+            "q1_ns": 62.996875,
+            "q3_ns": 65.9625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "allocate",
+          "size": 128,
+          "python": {
+            "median_ns": 167.85234375,
+            "q1_ns": 163.8359375,
+            "q3_ns": 175.58046875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 56.6109375,
+            "q1_ns": 55.990625,
+            "q3_ns": 57.39296875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_hit",
+          "size": 1,
+          "python": {
+            "median_ns": 637.2,
+            "q1_ns": 634.6,
+            "q3_ns": 653.6,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 425.1,
+            "q1_ns": 423.2,
+            "q3_ns": 437.3,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_hit",
+          "size": 4,
+          "python": {
+            "median_ns": 526.65,
+            "q1_ns": 525.55,
+            "q3_ns": 532.025,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 313.525,
+            "q1_ns": 310.7,
+            "q3_ns": 313.7,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_hit",
+          "size": 8,
+          "python": {
+            "median_ns": 505.375,
+            "q1_ns": 501.3,
+            "q3_ns": 565.6625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 300.4,
+            "q1_ns": 298.575,
+            "q3_ns": 310.0625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_hit",
+          "size": 32,
+          "python": {
+            "median_ns": 504.0125,
+            "q1_ns": 499.490625,
+            "q3_ns": 510.69375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 287.071875,
+            "q1_ns": 286.15,
+            "q3_ns": 287.346875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_hit",
+          "size": 128,
+          "python": {
+            "median_ns": 519.0484375,
+            "q1_ns": 514.73359375,
+            "q3_ns": 532.903125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 297.0328125,
+            "q1_ns": 294.04375,
+            "q3_ns": 297.9859375,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_miss",
+          "size": 1,
+          "python": {
+            "median_ns": 547.6,
+            "q1_ns": 542.4,
+            "q3_ns": 555.4,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 381.2,
+            "q1_ns": 380.6,
+            "q3_ns": 385.2,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_miss",
+          "size": 4,
+          "python": {
+            "median_ns": 457.65,
+            "q1_ns": 454.4,
+            "q3_ns": 463.775,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 278.6,
+            "q1_ns": 277.1,
+            "q3_ns": 284.5,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_miss",
+          "size": 8,
+          "python": {
+            "median_ns": 446.95,
+            "q1_ns": 445.65,
+            "q3_ns": 485.2125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 262.4,
+            "q1_ns": 257.3625,
+            "q3_ns": 263.375,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_miss",
+          "size": 32,
+          "python": {
+            "median_ns": 464.41875,
+            "q1_ns": 458.675,
+            "q3_ns": 479.2375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 264.384375,
+            "q1_ns": 252.6625,
+            "q3_ns": 275.596875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_miss",
+          "size": 128,
+          "python": {
+            "median_ns": 441.1015625,
+            "q1_ns": 439.915625,
+            "q3_ns": 444.87578125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 246.2703125,
+            "q1_ns": 245.29609375,
+            "q3_ns": 249.17890625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_store",
+          "size": 1,
+          "python": {
+            "median_ns": 1257.6,
+            "q1_ns": 1247.2,
+            "q3_ns": 1276.1,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 677.5,
+            "q1_ns": 661.1,
+            "q3_ns": 689.4,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_store",
+          "size": 4,
+          "python": {
+            "median_ns": 767.625,
+            "q1_ns": 761.675,
+            "q3_ns": 794.825,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 587.6,
+            "q1_ns": 584.125,
+            "q3_ns": 594.5,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_store",
+          "size": 8,
+          "python": {
+            "median_ns": 704.3125,
+            "q1_ns": 695.2,
+            "q3_ns": 738.65,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 478.6125,
+            "q1_ns": 476.6875,
+            "q3_ns": 482.6,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_store",
+          "size": 32,
+          "python": {
+            "median_ns": 650.509375,
+            "q1_ns": 635.95625,
+            "q3_ns": 660.81875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 400.059375,
+            "q1_ns": 397.80625,
+            "q3_ns": 405.80625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_store",
+          "size": 128,
+          "python": {
+            "median_ns": 621.55234375,
+            "q1_ns": 618.6375,
+            "q3_ns": 624.78984375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 400.66015625,
+            "q1_ns": 399.99375,
+            "q3_ns": 402.00703125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "compound",
+          "size": 1,
+          "python": {
+            "median_ns": 2509.6,
+            "q1_ns": 2480.7,
+            "q3_ns": 2646.7,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 1103.6,
+            "q1_ns": 1072.3,
+            "q3_ns": 1130.5,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "compound",
+          "size": 4,
+          "python": {
+            "median_ns": 1579.175,
+            "q1_ns": 1563.25,
+            "q3_ns": 1587.625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 991.2,
+            "q1_ns": 973.95,
+            "q3_ns": 1002.8,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "compound",
+          "size": 8,
+          "python": {
+            "median_ns": 1406.4125,
+            "q1_ns": 1398.975,
+            "q3_ns": 1423.8,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 812.025,
+            "q1_ns": 805.7625,
+            "q3_ns": 814.225,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "compound",
+          "size": 32,
+          "python": {
+            "median_ns": 1274.365625,
+            "q1_ns": 1260.70625,
+            "q3_ns": 1287.08125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 672.03125,
+            "q1_ns": 670.60625,
+            "q3_ns": 674.71875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "compound",
+          "size": 128,
+          "python": {
+            "median_ns": 1276.02578125,
+            "q1_ns": 1253.27109375,
+            "q3_ns": 1286.00078125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 651.71796875,
+            "q1_ns": 638.24921875,
+            "q3_ns": 660.56328125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "evict",
+          "size": 1,
+          "python": {
+            "median_ns": 551.1,
+            "q1_ns": 543.0,
+            "q3_ns": 556.8,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 520.0,
+            "q1_ns": 509.9,
+            "q3_ns": 539.0,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "evict",
+          "size": 4,
+          "python": {
+            "median_ns": 374.825,
+            "q1_ns": 371.3,
+            "q3_ns": 403.8,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 225.25,
+            "q1_ns": 223.075,
+            "q3_ns": 228.05,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "evict",
+          "size": 8,
+          "python": {
+            "median_ns": 335.45,
+            "q1_ns": 334.1125,
+            "q3_ns": 339.6875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 177.4875,
+            "q1_ns": 176.5125,
+            "q3_ns": 178.175,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "evict",
+          "size": 32,
+          "python": {
+            "median_ns": 317.665625,
+            "q1_ns": 312.596875,
+            "q3_ns": 319.925,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 145.553125,
+            "q1_ns": 145.175,
+            "q3_ns": 146.2875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "evict",
+          "size": 128,
+          "python": {
+            "median_ns": 305.35546875,
+            "q1_ns": 301.26953125,
+            "q3_ns": 308.87890625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 135.015625,
+            "q1_ns": 134.31328125,
+            "q3_ns": 135.39140625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "free",
+          "size": 1,
+          "python": {
+            "median_ns": 487.0,
+            "q1_ns": 478.6,
+            "q3_ns": 492.0,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 303.1,
+            "q1_ns": 301.8,
+            "q3_ns": 304.5,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "free",
+          "size": 4,
+          "python": {
+            "median_ns": 197.975,
+            "q1_ns": 195.225,
+            "q3_ns": 199.4,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 190.275,
+            "q1_ns": 189.35,
+            "q3_ns": 191.85,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "free",
+          "size": 8,
+          "python": {
+            "median_ns": 144.1375,
+            "q1_ns": 143.5375,
+            "q3_ns": 152.8625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 134.2,
+            "q1_ns": 134.0,
+            "q3_ns": 134.9,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "free",
+          "size": 32,
+          "python": {
+            "median_ns": 102.675,
+            "q1_ns": 101.7375,
+            "q3_ns": 104.078125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 91.7125,
+            "q1_ns": 89.340625,
+            "q3_ns": 93.828125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "free",
+          "size": 128,
+          "python": {
+            "median_ns": 94.33671875,
+            "q1_ns": 94.13984375,
+            "q3_ns": 94.88359375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 81.9484375,
+            "q1_ns": 80.6734375,
+            "q3_ns": 84.48671875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan",
+          "size": 1,
+          "python": {
+            "median_ns": 2088.2,
+            "q1_ns": 2022.2,
+            "q3_ns": 2228.1,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 682.6,
+            "q1_ns": 670.4,
+            "q3_ns": 700.8,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan",
+          "size": 4,
+          "python": {
+            "median_ns": 1009.65,
+            "q1_ns": 1007.05,
+            "q3_ns": 1019.25,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 221.65,
+            "q1_ns": 220.9,
+            "q3_ns": 222.35,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan",
+          "size": 8,
+          "python": {
+            "median_ns": 890.675,
+            "q1_ns": 864.6125,
+            "q3_ns": 970.825,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 158.8,
+            "q1_ns": 155.125,
+            "q3_ns": 176.6125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan",
+          "size": 32,
+          "python": {
+            "median_ns": 736.775,
+            "q1_ns": 712.871875,
+            "q3_ns": 748.215625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 85.859375,
+            "q1_ns": 85.49375,
+            "q3_ns": 86.3625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan",
+          "size": 128,
+          "python": {
+            "median_ns": 695.22734375,
+            "q1_ns": 687.85390625,
+            "q3_ns": 706.55625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 72.2015625,
+            "q1_ns": 71.72578125,
+            "q3_ns": 72.33828125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_first_miss",
+          "size": 1,
+          "python": {
+            "median_ns": 1809.8,
+            "q1_ns": 1779.5,
+            "q3_ns": 1924.1,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 621.7,
+            "q1_ns": 618.1,
+            "q3_ns": 627.4,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_first_miss",
+          "size": 4,
+          "python": {
+            "median_ns": 492.275,
+            "q1_ns": 488.475,
+            "q3_ns": 496.8,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 146.0,
+            "q1_ns": 139.525,
+            "q3_ns": 174.65,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_first_miss",
+          "size": 8,
+          "python": {
+            "median_ns": 228.1,
+            "q1_ns": 217.4125,
+            "q3_ns": 238.1125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 74.4,
+            "q1_ns": 71.2625,
+            "q3_ns": 88.5875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_first_miss",
+          "size": 32,
+          "python": {
+            "median_ns": 56.6875,
+            "q1_ns": 55.096875,
+            "q3_ns": 56.884375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 17.859375,
+            "q1_ns": 17.434375,
+            "q3_ns": 17.965625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_first_miss",
+          "size": 128,
+          "python": {
+            "median_ns": 13.96953125,
+            "q1_ns": 13.86015625,
+            "q3_ns": 13.97421875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 4.38046875,
+            "q1_ns": 4.33515625,
+            "q3_ns": 4.47578125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_partialhit",
+          "size": 1,
+          "python": {
+            "median_ns": 1771.2,
+            "q1_ns": 1742.4,
+            "q3_ns": 1794.8,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 617.8,
+            "q1_ns": 614.6,
+            "q3_ns": 623.1,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_partialhit",
+          "size": 4,
+          "python": {
+            "median_ns": 823.375,
+            "q1_ns": 817.0,
+            "q3_ns": 1391.025,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 207.125,
+            "q1_ns": 205.5,
+            "q3_ns": 216.625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_partialhit",
+          "size": 8,
+          "python": {
+            "median_ns": 582.25,
+            "q1_ns": 568.35,
+            "q3_ns": 667.4625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 117.3875,
+            "q1_ns": 116.925,
+            "q3_ns": 118.1625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_partialhit",
+          "size": 32,
+          "python": {
+            "median_ns": 387.625,
+            "q1_ns": 385.809375,
+            "q3_ns": 389.00625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 56.06875,
+            "q1_ns": 54.875,
+            "q3_ns": 56.65,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_partialhit",
+          "size": 128,
+          "python": {
+            "median_ns": 351.890625,
+            "q1_ns": 347.9859375,
+            "q3_ns": 359.846875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 39.209375,
+            "q1_ns": 37.26953125,
+            "q3_ns": 40.021875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "touch",
+          "size": 1,
+          "python": {
+            "median_ns": 312.1,
+            "q1_ns": 307.4,
+            "q3_ns": 314.9,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 278.7,
+            "q1_ns": 277.1,
+            "q3_ns": 279.3,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "touch",
+          "size": 4,
+          "python": {
+            "median_ns": 201.025,
+            "q1_ns": 200.425,
+            "q3_ns": 201.6,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 178.1,
+            "q1_ns": 177.25,
+            "q3_ns": 182.025,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "touch",
+          "size": 8,
+          "python": {
+            "median_ns": 180.7875,
+            "q1_ns": 179.9875,
+            "q3_ns": 189.125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 128.9125,
+            "q1_ns": 127.7125,
+            "q3_ns": 133.9125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "touch",
+          "size": 32,
+          "python": {
+            "median_ns": 177.928125,
+            "q1_ns": 169.4875,
+            "q3_ns": 187.515625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 93.9875,
+            "q1_ns": 88.609375,
+            "q3_ns": 97.275,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "touch",
+          "size": 128,
+          "python": {
+            "median_ns": 161.228125,
+            "q1_ns": 160.87109375,
+            "q3_ns": 164.61171875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 80.29453125,
+            "q1_ns": 79.17421875,
+            "q3_ns": 83.79921875,
+            "trials": 9
+          }
+        }
+      ]
+    },
+    {
+      "label": "v2-2",
+      "version": "v2",
+      "directory": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\benchmarks\\results\\rust-kv-cache-v2\\final-v2-pool-2",
+      "input_sha256": {
+        "environment.json": "fd5aaff031d191ddd4b9eb59b0743a945ace9668ba27bd3373eb0a04f2dfea7b",
+        "summary.csv": "562109daea856db3061589c7f517e74c9e18c227f747fe345f3297a77a845103",
+        "raw.csv": "1b37d604f9d3f4fed4e6971526339eba84a08435a7eba18cb00e8b2e82a9ed6f"
+      },
+      "environment": {
+        "created_utc": "2026-12-08T18:46:03.490215+00:00",
+        "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 158 Stepping 12, GenuineIntel",
+        "source_harness": true,
+        "scope": "CPU bookkeeping only; no GPU inference, normal-import validation, request hashing, or tensors",
+        "extension": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\.venv\\Lib\\site-packages\\_rust_kv_cache\\_rust_kv_cache.cp314-win_amd64.pyd",
+        "extension_module": "_rust_kv_cache._rust_kv_cache",
+        "extension_sha256": "b2e38b798f8fce32c7da42c0c4af23332a9bb98266629e120e406cedb8a287a5",
+        "build_profile": "release",
+        "native_api_version": 2,
+        "native_version": "0.2.0",
+        "wrapper": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\.venv\\Lib\\site-packages\\_rust_kv_cache\\__init__.py",
+        "wrapper_sha256": "be5cbf4880e8d17f7a764cae90319547724c3b9c65aa35c55423459451f1055a",
+        "parent_commit": "0fdc65bc43078a67e0b3f1ec1af0edfc86ce29bd",
+        "vllm_commit": "178b6a8c3e2c44659540e9a49d8ff6004fae2973",
+        "python_executable": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\.venv\\Scripts\\python.exe",
+        "revision_note": "Source hashes also identify uncommitted experimental edits",
+        "source_sha256": {
+          "rust_kv_cache/benchmark_pool.py": "22f53eae4e012dd200e516f16f0f6cddbe6994fed51348caac1b6daa0b7ab572",
+          "rust_kv_cache/test_support.py": "95057666a73aa83557f210f2a88f26cf8b5b0a497cae46515a8ce2a763890ce2",
+          "rust_kv_cache/Cargo.toml": "65867082f0822032b77d946269d965d4eb016f983c92081d9b19376b955df83a",
+          "rust_kv_cache/Cargo.lock": "db27786ae04ed72c168be2790f5628281b6c5f3e5642fef6c438b44a3002d8f6",
+          "rust_kv_cache/pyproject.toml": "9bd03d97467845dd97c2ceb2287b925ee0428bb4adc0c39781c080f378dc25d3",
+          "rust_kv_cache/src/lib.rs": "98e6cba8d85de197889e22b883fef917a94e536ff6ce008aef17eb47565eb13c",
+          "vllm/vllm/v1/core/block_pool.py": "de34694a565b33cf9beb1f432ddeaa151da3326bbf807ca91a7370619d2cce0f",
+          "vllm/vllm/v1/core/kv_cache_utils.py": "348765014da616ac1af34d2c8491ed338f5ea124ae5324a3969447e5afb76fdf",
+          "vllm/vllm/v1/core/kv_cache_coordinator.py": "951641c8ed7fcc477498f9ff05738bec1270cba9139fdeb4bfd8ad9471db8db6",
+          "vllm/vllm/v1/core/single_type_kv_cache_manager.py": "f37543a83ee86f60d26bcad2ebe30ed6535f59b96d286bc380b7da338fcff13a",
+          "vllm/vllm/v1/core/kv_cache_manager.py": "6d4c5e38a646567580cc902cc77e4a7ee3ecedf901d8c5eaefa986bc660fd998",
+          "vllm/vllm/v1/core/rust_block_pool.py": "54709488c4fe7d6185420ceab86792704192b72abfa5c5222b1dd0edb739b2e1",
+          "vllm/vllm/v1/core/rust_kv_attestation.py": "8b74bc89ecfa9cf31fc6a4e8cd3491621759c41fd28828f23035a17368d83e51",
+          "vllm/vllm/v1/kv_cache_interface.py": "dd0e73002885ad488c115f5a4e360877277e917aab17075bfe94e5e7fdc6ea7f",
+          "vllm/vllm/v1/core/sched/scheduler.py": "e8f7260a80ce96ada72ab6ceea33b48a73975f2ff3807abd4f0fef3cf69fbc5f",
+          "vllm/vllm/envs.py": "5ab0d9fd2cb4010b5619d693ad86d8133027b717b4344791a85760a5e5f6fa55"
+        },
+        "arguments": {
+          "source_harness": true,
+          "pool_blocks": 4097,
+          "batches": [
+            1,
+            4,
+            8,
+            32,
+            128
+          ],
+          "iterations": 1000,
+          "warmups": 2,
+          "trials": 9,
+          "seed": 264,
+          "output": "benchmarks\\results\\rust-kv-cache-v2\\final-v2-pool-2"
+        },
+        "correctness": "identical initial state, per-case preflight, and post-trial state comparisons passed",
+        "timing": "per-call intervals except compound (one interval around repeated allocate/cache/free cycles); includes Python/PyO3 conversions and output allocation",
+        "exclusions": "pool construction, prepared input hashes/lists, cleanup for isolated phases, validation, and final returned-list destruction",
+        "compound": "includes all repeated allocate/cache/free operations and intermediate list destruction; normalized per block cycle, not per individual sub-operation",
+        "fixture": "reused SHA-256 bytes prepared outside timing; one full-attention cache group; cached-store/compound reuse hash keys and can create duplicate cached IDs",
+        "normalization": "ns_per_block divides by iterations times configured batch. Prefix scans count input candidates, not only examined hashes; first-miss scans may stop after one lookup. Multiply by batch for time per complete scan.",
+        "gc": "cyclic collection disabled per sample and restored; reference counting remains active",
+        "empty_timer_median_ns": 100.0,
+        "timer_diagnostic_subtracted": false,
+        "uncertainty": "Q1-Q3 across measured trials; not confidence intervals"
+      },
+      "summaries": [
+        {
+          "operation": "allocate",
+          "size": 1,
+          "python": {
+            "median_ns": 538.2,
+            "q1_ns": 536.4,
+            "q3_ns": 570.1,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 210.1,
+            "q1_ns": 208.9,
+            "q3_ns": 211.6,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "allocate",
+          "size": 4,
+          "python": {
+            "median_ns": 250.9,
+            "q1_ns": 248.275,
+            "q3_ns": 258.2,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 121.3,
+            "q1_ns": 121.0,
+            "q3_ns": 122.625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "allocate",
+          "size": 8,
+          "python": {
+            "median_ns": 204.125,
+            "q1_ns": 203.0875,
+            "q3_ns": 204.475,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 96.9125,
+            "q1_ns": 96.2375,
+            "q3_ns": 98.275,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "allocate",
+          "size": 32,
+          "python": {
+            "median_ns": 165.84375,
+            "q1_ns": 165.54375,
+            "q3_ns": 166.215625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 61.559375,
+            "q1_ns": 61.053125,
+            "q3_ns": 62.3125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "allocate",
+          "size": 128,
+          "python": {
+            "median_ns": 159.03515625,
+            "q1_ns": 157.0046875,
+            "q3_ns": 165.603125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 55.33984375,
+            "q1_ns": 55.27265625,
+            "q3_ns": 56.37890625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_hit",
+          "size": 1,
+          "python": {
+            "median_ns": 602.5,
+            "q1_ns": 601.6,
+            "q3_ns": 607.6,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 404.7,
+            "q1_ns": 402.7,
+            "q3_ns": 405.9,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_hit",
+          "size": 4,
+          "python": {
+            "median_ns": 531.075,
+            "q1_ns": 511.075,
+            "q3_ns": 537.6,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 314.775,
+            "q1_ns": 307.55,
+            "q3_ns": 332.95,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_hit",
+          "size": 8,
+          "python": {
+            "median_ns": 497.1875,
+            "q1_ns": 495.175,
+            "q3_ns": 516.425,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 300.6875,
+            "q1_ns": 300.1875,
+            "q3_ns": 304.175,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_hit",
+          "size": 32,
+          "python": {
+            "median_ns": 494.340625,
+            "q1_ns": 491.959375,
+            "q3_ns": 496.215625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 287.3125,
+            "q1_ns": 284.690625,
+            "q3_ns": 288.51875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_hit",
+          "size": 128,
+          "python": {
+            "median_ns": 506.771875,
+            "q1_ns": 504.50234375,
+            "q3_ns": 508.88828125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 295.11171875,
+            "q1_ns": 290.784375,
+            "q3_ns": 300.4125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_miss",
+          "size": 1,
+          "python": {
+            "median_ns": 537.4,
+            "q1_ns": 535.5,
+            "q3_ns": 550.4,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 376.8,
+            "q1_ns": 375.8,
+            "q3_ns": 388.0,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_miss",
+          "size": 4,
+          "python": {
+            "median_ns": 454.375,
+            "q1_ns": 453.3,
+            "q3_ns": 458.375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 274.2,
+            "q1_ns": 273.15,
+            "q3_ns": 274.45,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_miss",
+          "size": 8,
+          "python": {
+            "median_ns": 444.175,
+            "q1_ns": 442.4,
+            "q3_ns": 448.4625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 261.6125,
+            "q1_ns": 260.6,
+            "q3_ns": 263.8,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_miss",
+          "size": 32,
+          "python": {
+            "median_ns": 433.934375,
+            "q1_ns": 433.05,
+            "q3_ns": 454.26875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 250.884375,
+            "q1_ns": 250.553125,
+            "q3_ns": 255.496875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_lookup_miss",
+          "size": 128,
+          "python": {
+            "median_ns": 431.8890625,
+            "q1_ns": 428.96875,
+            "q3_ns": 436.66484375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 249.0953125,
+            "q1_ns": 245.14921875,
+            "q3_ns": 255.63046875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_store",
+          "size": 1,
+          "python": {
+            "median_ns": 1269.9,
+            "q1_ns": 1249.5,
+            "q3_ns": 1282.9,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 682.1,
+            "q1_ns": 678.9,
+            "q3_ns": 685.5,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_store",
+          "size": 4,
+          "python": {
+            "median_ns": 781.35,
+            "q1_ns": 778.55,
+            "q3_ns": 797.95,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 594.825,
+            "q1_ns": 592.275,
+            "q3_ns": 599.65,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_store",
+          "size": 8,
+          "python": {
+            "median_ns": 777.95,
+            "q1_ns": 761.2625,
+            "q3_ns": 781.45,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 506.525,
+            "q1_ns": 501.025,
+            "q3_ns": 515.275,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_store",
+          "size": 32,
+          "python": {
+            "median_ns": 655.75625,
+            "q1_ns": 642.525,
+            "q3_ns": 683.24375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 417.41875,
+            "q1_ns": 408.046875,
+            "q3_ns": 445.83125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "cache_store",
+          "size": 128,
+          "python": {
+            "median_ns": 628.11953125,
+            "q1_ns": 619.28671875,
+            "q3_ns": 633.38359375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 393.8140625,
+            "q1_ns": 390.51484375,
+            "q3_ns": 397.815625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "compound",
+          "size": 1,
+          "python": {
+            "median_ns": 2509.4,
+            "q1_ns": 2426.3,
+            "q3_ns": 2523.2,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 1129.9,
+            "q1_ns": 1116.3,
+            "q3_ns": 1172.2,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "compound",
+          "size": 4,
+          "python": {
+            "median_ns": 1689.175,
+            "q1_ns": 1556.4,
+            "q3_ns": 1728.45,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 994.925,
+            "q1_ns": 969.125,
+            "q3_ns": 1246.575,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "compound",
+          "size": 8,
+          "python": {
+            "median_ns": 1416.15,
+            "q1_ns": 1397.575,
+            "q3_ns": 1455.8125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 844.5,
+            "q1_ns": 818.1625,
+            "q3_ns": 864.5625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "compound",
+          "size": 32,
+          "python": {
+            "median_ns": 1324.69375,
+            "q1_ns": 1288.24375,
+            "q3_ns": 1358.21875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 702.740625,
+            "q1_ns": 687.775,
+            "q3_ns": 721.646875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "compound",
+          "size": 128,
+          "python": {
+            "median_ns": 1249.865625,
+            "q1_ns": 1224.62421875,
+            "q3_ns": 1268.76171875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 640.378125,
+            "q1_ns": 637.134375,
+            "q3_ns": 647.0890625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "evict",
+          "size": 1,
+          "python": {
+            "median_ns": 528.9,
+            "q1_ns": 520.7,
+            "q3_ns": 554.7,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 504.4,
+            "q1_ns": 498.6,
+            "q3_ns": 523.5,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "evict",
+          "size": 4,
+          "python": {
+            "median_ns": 364.025,
+            "q1_ns": 353.725,
+            "q3_ns": 376.375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 223.475,
+            "q1_ns": 215.55,
+            "q3_ns": 229.175,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "evict",
+          "size": 8,
+          "python": {
+            "median_ns": 331.975,
+            "q1_ns": 329.1,
+            "q3_ns": 333.375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 181.7125,
+            "q1_ns": 180.125,
+            "q3_ns": 183.15,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "evict",
+          "size": 32,
+          "python": {
+            "median_ns": 309.9125,
+            "q1_ns": 306.253125,
+            "q3_ns": 315.796875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 142.5375,
+            "q1_ns": 142.196875,
+            "q3_ns": 144.21875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "evict",
+          "size": 128,
+          "python": {
+            "median_ns": 306.403125,
+            "q1_ns": 304.35859375,
+            "q3_ns": 306.88203125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 136.4828125,
+            "q1_ns": 135.3265625,
+            "q3_ns": 140.53359375,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "free",
+          "size": 1,
+          "python": {
+            "median_ns": 480.6,
+            "q1_ns": 479.0,
+            "q3_ns": 482.1,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 303.4,
+            "q1_ns": 301.8,
+            "q3_ns": 305.2,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "free",
+          "size": 4,
+          "python": {
+            "median_ns": 208.75,
+            "q1_ns": 192.6,
+            "q3_ns": 230.35,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 186.3,
+            "q1_ns": 185.5,
+            "q3_ns": 189.15,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "free",
+          "size": 8,
+          "python": {
+            "median_ns": 143.1625,
+            "q1_ns": 142.0,
+            "q3_ns": 144.15,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 134.425,
+            "q1_ns": 134.1375,
+            "q3_ns": 135.6875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "free",
+          "size": 32,
+          "python": {
+            "median_ns": 104.1625,
+            "q1_ns": 103.615625,
+            "q3_ns": 105.03125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 90.290625,
+            "q1_ns": 89.69375,
+            "q3_ns": 90.709375,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "free",
+          "size": 128,
+          "python": {
+            "median_ns": 97.46171875,
+            "q1_ns": 95.9890625,
+            "q3_ns": 100.5421875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 80.31953125,
+            "q1_ns": 79.70078125,
+            "q3_ns": 82.4640625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan",
+          "size": 1,
+          "python": {
+            "median_ns": 2075.2,
+            "q1_ns": 2030.7,
+            "q3_ns": 2121.8,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 674.1,
+            "q1_ns": 665.7,
+            "q3_ns": 714.9,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan",
+          "size": 4,
+          "python": {
+            "median_ns": 1031.075,
+            "q1_ns": 1019.25,
+            "q3_ns": 1039.75,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 223.175,
+            "q1_ns": 220.6,
+            "q3_ns": 227.65,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan",
+          "size": 8,
+          "python": {
+            "median_ns": 844.625,
+            "q1_ns": 841.025,
+            "q3_ns": 854.6875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 153.75,
+            "q1_ns": 153.0125,
+            "q3_ns": 153.825,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan",
+          "size": 32,
+          "python": {
+            "median_ns": 707.621875,
+            "q1_ns": 699.709375,
+            "q3_ns": 714.828125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 86.875,
+            "q1_ns": 86.290625,
+            "q3_ns": 87.015625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan",
+          "size": 128,
+          "python": {
+            "median_ns": 691.9546875,
+            "q1_ns": 686.07265625,
+            "q3_ns": 705.0859375,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 71.346875,
+            "q1_ns": 71.08671875,
+            "q3_ns": 72.76484375,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_first_miss",
+          "size": 1,
+          "python": {
+            "median_ns": 1759.6,
+            "q1_ns": 1737.0,
+            "q3_ns": 1779.9,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 607.9,
+            "q1_ns": 601.8,
+            "q3_ns": 611.1,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_first_miss",
+          "size": 4,
+          "python": {
+            "median_ns": 446.7,
+            "q1_ns": 444.625,
+            "q3_ns": 452.0,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 141.075,
+            "q1_ns": 140.025,
+            "q3_ns": 141.975,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_first_miss",
+          "size": 8,
+          "python": {
+            "median_ns": 217.425,
+            "q1_ns": 216.2625,
+            "q3_ns": 217.95,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 69.0,
+            "q1_ns": 67.1375,
+            "q3_ns": 71.8875,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_first_miss",
+          "size": 32,
+          "python": {
+            "median_ns": 55.565625,
+            "q1_ns": 55.3625,
+            "q3_ns": 63.421875,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 17.18125,
+            "q1_ns": 17.0375,
+            "q3_ns": 18.078125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_first_miss",
+          "size": 128,
+          "python": {
+            "median_ns": 14.00390625,
+            "q1_ns": 13.859375,
+            "q3_ns": 14.12890625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 4.3921875,
+            "q1_ns": 4.3046875,
+            "q3_ns": 4.4578125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_partialhit",
+          "size": 1,
+          "python": {
+            "median_ns": 1737.4,
+            "q1_ns": 1723.4,
+            "q3_ns": 1788.6,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 602.5,
+            "q1_ns": 595.2,
+            "q3_ns": 605.8,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_partialhit",
+          "size": 4,
+          "python": {
+            "median_ns": 787.95,
+            "q1_ns": 784.525,
+            "q3_ns": 790.125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 197.9,
+            "q1_ns": 196.625,
+            "q3_ns": 198.9,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_partialhit",
+          "size": 8,
+          "python": {
+            "median_ns": 557.1375,
+            "q1_ns": 553.2625,
+            "q3_ns": 562.0625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 118.3,
+            "q1_ns": 116.3625,
+            "q3_ns": 120.3125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_partialhit",
+          "size": 32,
+          "python": {
+            "median_ns": 393.909375,
+            "q1_ns": 389.190625,
+            "q3_ns": 398.265625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 58.85625,
+            "q1_ns": 57.65,
+            "q3_ns": 59.75625,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "prefix_scan_partialhit",
+          "size": 128,
+          "python": {
+            "median_ns": 346.84765625,
+            "q1_ns": 345.834375,
+            "q3_ns": 349.540625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 40.9234375,
+            "q1_ns": 40.73984375,
+            "q3_ns": 41.15234375,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "touch",
+          "size": 1,
+          "python": {
+            "median_ns": 302.6,
+            "q1_ns": 301.9,
+            "q3_ns": 304.1,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 278.5,
+            "q1_ns": 277.6,
+            "q3_ns": 279.2,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "touch",
+          "size": 4,
+          "python": {
+            "median_ns": 193.925,
+            "q1_ns": 193.075,
+            "q3_ns": 197.425,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 169.3,
+            "q1_ns": 168.475,
+            "q3_ns": 177.4,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "touch",
+          "size": 8,
+          "python": {
+            "median_ns": 179.1875,
+            "q1_ns": 178.4375,
+            "q3_ns": 180.3,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 128.025,
+            "q1_ns": 126.1125,
+            "q3_ns": 130.9,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "touch",
+          "size": 32,
+          "python": {
+            "median_ns": 165.428125,
+            "q1_ns": 164.765625,
+            "q3_ns": 166.378125,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 88.334375,
+            "q1_ns": 87.828125,
+            "q3_ns": 88.428125,
+            "trials": 9
+          }
+        },
+        {
+          "operation": "touch",
+          "size": 128,
+          "python": {
+            "median_ns": 161.59921875,
+            "q1_ns": 161.525,
+            "q3_ns": 171.5640625,
+            "trials": 9
+          },
+          "rust": {
+            "median_ns": 80.275,
+            "q1_ns": 79.23203125,
+            "q3_ns": 93.38203125,
+            "trials": 9
+          }
+        }
+      ]
+    }
+  ],
+  "comparison": [
+    {
+      "operation": "allocate",
+      "size": 1,
+      "unit": "ns per configured block",
+      "python_v1_ns": 556.4000000000001,
+      "python_v1_run_min_ns": 549.6,
+      "python_v1_run_max_ns": 563.2,
+      "rust_v1_ns": 340.5,
+      "rust_v1_run_min_ns": 338.9,
+      "rust_v1_run_max_ns": 342.1,
+      "python_v2_ns": 550.3,
+      "python_v2_run_min_ns": 538.2,
+      "python_v2_run_max_ns": 562.4,
+      "rust_v2_ns": 214.6,
+      "rust_v2_run_min_ns": 210.1,
+      "rust_v2_run_max_ns": 219.1,
+      "python_v1_over_rust_v1": 1.6340675477239357,
+      "python_v1_over_rust_v1_run_min": 1.6217173207435824,
+      "python_v1_over_rust_v1_run_max": 1.6463022508038585,
+      "python_v2_over_rust_v2": 2.56430568499534,
+      "python_v2_over_rust_v2_run_min": 2.5616373155640173,
+      "python_v2_over_rust_v2_run_max": 2.5668644454586946,
+      "rust_v1_over_rust_v2": 1.586672879776328,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.5467822911912368,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.6282722513089007
+    },
+    {
+      "operation": "allocate",
+      "size": 4,
+      "unit": "ns per configured block",
+      "python_v1_ns": 261.1875,
+      "python_v1_run_min_ns": 256.75,
+      "python_v1_run_max_ns": 265.625,
+      "rust_v1_ns": 118.6625,
+      "rust_v1_run_min_ns": 117.7,
+      "rust_v1_run_max_ns": 119.625,
+      "python_v2_ns": 253.10000000000002,
+      "python_v2_run_min_ns": 250.9,
+      "python_v2_run_max_ns": 255.3,
+      "rust_v2_ns": 125.1625,
+      "rust_v2_run_min_ns": 121.3,
+      "rust_v2_run_max_ns": 129.025,
+      "python_v1_over_rust_v1": 2.2010955440851157,
+      "python_v1_over_rust_v1_run_min": 2.181393372982158,
+      "python_v1_over_rust_v1_run_max": 2.220480668756531,
+      "python_v2_over_rust_v2": 2.02217117746929,
+      "python_v2_over_rust_v2_run_min": 1.978686301104437,
+      "python_v2_over_rust_v2_run_max": 2.0684253915910964,
+      "rust_v1_over_rust_v2": 0.9480675122340957,
+      "rust_v1_over_rust_v2_all_pairs_min": 0.912226312730091,
+      "rust_v1_over_rust_v2_all_pairs_max": 0.9861912613355318
+    },
+    {
+      "operation": "allocate",
+      "size": 8,
+      "unit": "ns per configured block",
+      "python_v1_ns": 208.00625000000002,
+      "python_v1_run_min_ns": 200.9,
+      "python_v1_run_max_ns": 215.1125,
+      "rust_v1_ns": 88.59375,
+      "rust_v1_run_min_ns": 88.35,
+      "rust_v1_run_max_ns": 88.8375,
+      "python_v2_ns": 207.9875,
+      "python_v2_run_min_ns": 204.125,
+      "python_v2_run_max_ns": 211.85,
+      "rust_v2_ns": 97.3375,
+      "rust_v2_run_min_ns": 96.9125,
+      "rust_v2_run_max_ns": 97.7625,
+      "python_v1_over_rust_v1": 2.347865961199295,
+      "python_v1_over_rust_v1_run_min": 2.2739105829088855,
+      "python_v1_over_rust_v1_run_max": 2.421415505839313,
+      "python_v2_over_rust_v2": 2.1367664055477076,
+      "python_v2_over_rust_v2_run_min": 2.1062814394427964,
+      "python_v2_over_rust_v2_run_max": 2.166986318885053,
+      "rust_v1_over_rust_v2": 0.9101707974829845,
+      "rust_v1_over_rust_v2_all_pairs_min": 0.9037207518220176,
+      "rust_v1_over_rust_v2_all_pairs_max": 0.9166774151941185
+    },
+    {
+      "operation": "allocate",
+      "size": 32,
+      "unit": "ns per configured block",
+      "python_v1_ns": 171.35312499999998,
+      "python_v1_run_min_ns": 166.146875,
+      "python_v1_run_max_ns": 176.559375,
+      "rust_v1_ns": 57.353125000000006,
+      "rust_v1_run_min_ns": 56.8875,
+      "rust_v1_run_max_ns": 57.81875,
+      "python_v2_ns": 172.00625,
+      "python_v2_run_min_ns": 165.84375,
+      "python_v2_run_max_ns": 178.16875,
+      "rust_v2_ns": 62.6921875,
+      "rust_v2_run_min_ns": 61.559375,
+      "rust_v2_run_max_ns": 63.825,
+      "python_v1_over_rust_v1": 2.9876859369040476,
+      "python_v1_over_rust_v1_run_min": 2.9206218413535483,
+      "python_v1_over_rust_v1_run_max": 3.053669873527186,
+      "python_v2_over_rust_v2": 2.7436632355506814,
+      "python_v2_over_rust_v2_run_min": 2.694045383014366,
+      "python_v2_over_rust_v2_run_max": 2.791519780650215,
+      "rust_v1_over_rust_v2": 0.9148368766044414,
+      "rust_v1_over_rust_v2_all_pairs_min": 0.8913043478260869,
+      "rust_v1_over_rust_v2_all_pairs_max": 0.9392354941875222
+    },
+    {
+      "operation": "allocate",
+      "size": 128,
+      "unit": "ns per configured block",
+      "python_v1_ns": 160.217578125,
+      "python_v1_run_min_ns": 158.52890625,
+      "python_v1_run_max_ns": 161.90625,
+      "rust_v1_ns": 51.299609375,
+      "rust_v1_run_min_ns": 50.9828125,
+      "rust_v1_run_max_ns": 51.61640625,
+      "python_v2_ns": 163.44375,
+      "python_v2_run_min_ns": 159.03515625,
+      "python_v2_run_max_ns": 167.85234375,
+      "rust_v2_ns": 55.975390625,
+      "rust_v2_run_min_ns": 55.33984375,
+      "rust_v2_run_max_ns": 56.6109375,
+      "python_v1_over_rust_v1": 3.123173452526898,
+      "python_v1_over_rust_v1_run_min": 3.0712891068428463,
+      "python_v1_over_rust_v1_run_max": 3.1757025958503173,
+      "python_v2_over_rust_v2": 2.919921561512104,
+      "python_v2_over_rust_v2_run_min": 2.8737912049128256,
+      "python_v2_over_rust_v2_run_max": 2.965016146393972,
+      "rust_v1_over_rust_v2": 0.9164671974989009,
+      "rust_v1_over_rust_v2_all_pairs_min": 0.9005823742099308,
+      "rust_v1_over_rust_v2_all_pairs_max": 0.932716877249947
+    },
+    {
+      "operation": "cache_lookup_hit",
+      "size": 1,
+      "unit": "ns per configured block",
+      "python_v1_ns": 629.95,
+      "python_v1_run_min_ns": 617.5,
+      "python_v1_run_max_ns": 642.4,
+      "rust_v1_ns": 629.85,
+      "rust_v1_run_min_ns": 621.5,
+      "rust_v1_run_max_ns": 638.2,
+      "python_v2_ns": 619.85,
+      "python_v2_run_min_ns": 602.5,
+      "python_v2_run_max_ns": 637.2,
+      "rust_v2_ns": 414.9,
+      "rust_v2_run_min_ns": 404.7,
+      "rust_v2_run_max_ns": 425.1,
+      "python_v1_over_rust_v1": 1.0001587679606256,
+      "python_v1_over_rust_v1_run_min": 0.9935639581657281,
+      "python_v1_over_rust_v1_run_max": 1.00658100908806,
+      "python_v2_over_rust_v2": 1.4939744516751026,
+      "python_v2_over_rust_v2_run_min": 1.4887571040276748,
+      "python_v2_over_rust_v2_run_max": 1.4989414255469302,
+      "rust_v1_over_rust_v2": 1.5180766449746927,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.4620089390731592,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.5769705955028417
+    },
+    {
+      "operation": "cache_lookup_hit",
+      "size": 4,
+      "unit": "ns per configured block",
+      "python_v1_ns": 564.7375,
+      "python_v1_run_min_ns": 536.375,
+      "python_v1_run_max_ns": 593.1,
+      "rust_v1_ns": 533.15,
+      "rust_v1_run_min_ns": 531.675,
+      "rust_v1_run_max_ns": 534.625,
+      "python_v2_ns": 528.8625,
+      "python_v2_run_min_ns": 526.65,
+      "python_v2_run_max_ns": 531.075,
+      "rust_v2_ns": 314.15,
+      "rust_v2_run_min_ns": 313.525,
+      "rust_v2_run_max_ns": 314.775,
+      "python_v1_over_rust_v1": 1.0592469286317172,
+      "python_v1_over_rust_v1_run_min": 1.0088399868340623,
+      "python_v1_over_rust_v1_run_max": 1.1093757306523264,
+      "python_v2_over_rust_v2": 1.6834712716855005,
+      "python_v2_over_rust_v2_run_min": 1.6797703532413684,
+      "python_v2_over_rust_v2_run_max": 1.687157493447701,
+      "rust_v1_over_rust_v2": 1.6971192105682,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.6890636168691922,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.7052069212981422
+    },
+    {
+      "operation": "cache_lookup_hit",
+      "size": 8,
+      "unit": "ns per configured block",
+      "python_v1_ns": 506.56875,
+      "python_v1_run_min_ns": 502.9,
+      "python_v1_run_max_ns": 510.2375,
+      "rust_v1_ns": 513.6125,
+      "rust_v1_run_min_ns": 511.4625,
+      "rust_v1_run_max_ns": 515.7625,
+      "python_v2_ns": 501.28125,
+      "python_v2_run_min_ns": 497.1875,
+      "python_v2_run_max_ns": 505.375,
+      "rust_v2_ns": 300.54375,
+      "rust_v2_run_min_ns": 300.4,
+      "rust_v2_run_max_ns": 300.6875,
+      "python_v1_over_rust_v1": 0.9862858672637447,
+      "python_v1_over_rust_v1_run_min": 0.9750611958023314,
+      "python_v1_over_rust_v1_run_max": 0.997604907495662,
+      "python_v2_over_rust_v2": 1.6679144051406827,
+      "python_v2_over_rust_v2_run_min": 1.6535023903554356,
+      "python_v2_over_rust_v2_run_max": 1.6823402130492677,
+      "rust_v1_over_rust_v2": 1.7089442052945703,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.7009769278736229,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.716919107856192
+    },
+    {
+      "operation": "cache_lookup_hit",
+      "size": 32,
+      "unit": "ns per configured block",
+      "python_v1_ns": 503.2875,
+      "python_v1_run_min_ns": 500.2,
+      "python_v1_run_max_ns": 506.375,
+      "rust_v1_ns": 510.25625,
+      "rust_v1_run_min_ns": 506.465625,
+      "rust_v1_run_max_ns": 514.046875,
+      "python_v2_ns": 499.1765625,
+      "python_v2_run_min_ns": 494.340625,
+      "python_v2_run_max_ns": 504.0125,
+      "rust_v2_ns": 287.1921875,
+      "rust_v2_run_min_ns": 287.071875,
+      "rust_v2_run_max_ns": 287.3125,
+      "python_v1_over_rust_v1": 0.9863426464643991,
+      "python_v1_over_rust_v1_run_min": 0.9850755342107663,
+      "python_v1_over_rust_v1_run_max": 0.9876287260364413,
+      "python_v2_over_rust_v2": 1.7381272340494986,
+      "python_v2_over_rust_v2_run_min": 1.7205677615836414,
+      "python_v2_over_rust_v2_run_max": 1.7557014249480205,
+      "rust_v1_over_rust_v2": 1.776706582591144,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.7627691973025885,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.790655650261803
+    },
+    {
+      "operation": "cache_lookup_hit",
+      "size": 128,
+      "unit": "ns per configured block",
+      "python_v1_ns": 505.35234375,
+      "python_v1_run_min_ns": 497.77734375,
+      "python_v1_run_max_ns": 512.92734375,
+      "rust_v1_ns": 513.697265625,
+      "rust_v1_run_min_ns": 511.83359375,
+      "rust_v1_run_max_ns": 515.5609375,
+      "python_v2_ns": 512.91015625,
+      "python_v2_run_min_ns": 506.771875,
+      "python_v2_run_max_ns": 519.0484375,
+      "rust_v2_ns": 296.072265625,
+      "rust_v2_run_min_ns": 295.11171875,
+      "rust_v2_run_max_ns": 297.0328125,
+      "python_v1_over_rust_v1": 0.9837551755996852,
+      "python_v1_over_rust_v1_run_min": 0.9725374610583579,
+      "python_v1_over_rust_v1_run_max": 0.9948917895859788,
+      "python_v2_over_rust_v2": 1.7323816371900336,
+      "python_v2_over_rust_v2_run_min": 1.717220438234461,
+      "python_v2_over_rust_v2_run_max": 1.7474447793541328,
+      "rust_v1_over_rust_v2": 1.7350401414350645,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.7231550596788023,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.7470025917091778
+    },
+    {
+      "operation": "cache_lookup_miss",
+      "size": 1,
+      "unit": "ns per configured block",
+      "python_v1_ns": 541.6,
+      "python_v1_run_min_ns": 537.1,
+      "python_v1_run_max_ns": 546.1,
+      "rust_v1_ns": 517.25,
+      "rust_v1_run_min_ns": 512.9,
+      "rust_v1_run_max_ns": 521.6,
+      "python_v2_ns": 542.5,
+      "python_v2_run_min_ns": 537.4,
+      "python_v2_run_max_ns": 547.6,
+      "rust_v2_ns": 379.0,
+      "rust_v2_run_min_ns": 376.8,
+      "rust_v2_run_max_ns": 381.2,
+      "python_v1_over_rust_v1": 1.0470758820686323,
+      "python_v1_over_rust_v1_run_min": 1.0297162576687116,
+      "python_v1_over_rust_v1_run_max": 1.0647299668551375,
+      "python_v2_over_rust_v2": 1.4313984168865435,
+      "python_v2_over_rust_v2_run_min": 1.4262208067940552,
+      "python_v2_over_rust_v2_run_max": 1.4365162644281217,
+      "rust_v1_over_rust_v2": 1.3647757255936674,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.3454879328436515,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.384288747346072
+    },
+    {
+      "operation": "cache_lookup_miss",
+      "size": 4,
+      "unit": "ns per configured block",
+      "python_v1_ns": 441.775,
+      "python_v1_run_min_ns": 437.725,
+      "python_v1_run_max_ns": 445.825,
+      "rust_v1_ns": 416.8375,
+      "rust_v1_run_min_ns": 413.325,
+      "rust_v1_run_max_ns": 420.35,
+      "python_v2_ns": 456.0125,
+      "python_v2_run_min_ns": 454.375,
+      "python_v2_run_max_ns": 457.65,
+      "rust_v2_ns": 276.4,
+      "rust_v2_run_min_ns": 274.2,
+      "rust_v2_run_max_ns": 278.6,
+      "python_v1_over_rust_v1": 1.0598254715566617,
+      "python_v1_over_rust_v1_run_min": 1.0413346021172831,
+      "python_v1_over_rust_v1_run_max": 1.0786306175527733,
+      "python_v2_over_rust_v2": 1.6498281476121563,
+      "python_v2_over_rust_v2_run_min": 1.642677674084709,
+      "python_v2_over_rust_v2_run_max": 1.6570933625091175,
+      "rust_v1_over_rust_v2": 1.5080951519536903,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.4835786073223258,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.5330051057622176
+    },
+    {
+      "operation": "cache_lookup_miss",
+      "size": 8,
+      "unit": "ns per configured block",
+      "python_v1_ns": 447.8,
+      "python_v1_run_min_ns": 442.0625,
+      "python_v1_run_max_ns": 453.5375,
+      "rust_v1_ns": 404.88750000000005,
+      "rust_v1_run_min_ns": 402.8625,
+      "rust_v1_run_max_ns": 406.9125,
+      "python_v2_ns": 445.5625,
+      "python_v2_run_min_ns": 444.175,
+      "python_v2_run_max_ns": 446.95,
+      "rust_v2_ns": 262.00625,
+      "rust_v2_run_min_ns": 261.6125,
+      "rust_v2_run_max_ns": 262.4,
+      "python_v1_over_rust_v1": 1.1059862307431076,
+      "python_v1_over_rust_v1_run_min": 1.0863822074770373,
+      "python_v1_over_rust_v1_run_max": 1.1257873343882838,
+      "python_v2_over_rust_v2": 1.7005796617447102,
+      "python_v2_over_rust_v2_run_min": 1.6978355392039752,
+      "python_v2_over_rust_v2_run_max": 1.7033155487804879,
+      "rust_v1_over_rust_v2": 1.5453352734906134,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.535299161585366,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.5554015958717569
+    },
+    {
+      "operation": "cache_lookup_miss",
+      "size": 32,
+      "unit": "ns per configured block",
+      "python_v1_ns": 443.7296875,
+      "python_v1_run_min_ns": 437.7375,
+      "python_v1_run_max_ns": 449.721875,
+      "rust_v1_ns": 401.7703125,
+      "rust_v1_run_min_ns": 400.68125,
+      "rust_v1_run_max_ns": 402.859375,
+      "python_v2_ns": 449.1765625,
+      "python_v2_run_min_ns": 433.934375,
+      "python_v2_run_max_ns": 464.41875,
+      "rust_v2_ns": 257.634375,
+      "rust_v2_run_min_ns": 250.884375,
+      "rust_v2_run_max_ns": 264.384375,
+      "python_v1_over_rust_v1": 1.1044362256108706,
+      "python_v1_over_rust_v1_run_min": 1.0865764263274251,
+      "python_v1_over_rust_v1_run_max": 1.1223931117315822,
+      "python_v2_over_rust_v2": 1.7434651820045366,
+      "python_v2_over_rust_v2_run_min": 1.7296189728834248,
+      "python_v2_over_rust_v2_run_max": 1.7566043757313572,
+      "rust_v1_over_rust_v2": 1.5594592627633639,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.5155254541801118,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.6057571341379868
+    },
+    {
+      "operation": "cache_lookup_miss",
+      "size": 128,
+      "unit": "ns per configured block",
+      "python_v1_ns": 435.656640625,
+      "python_v1_run_min_ns": 429.5140625,
+      "python_v1_run_max_ns": 441.79921875,
+      "rust_v1_ns": 387.32734374999995,
+      "rust_v1_run_min_ns": 386.35625,
+      "rust_v1_run_max_ns": 388.2984375,
+      "python_v2_ns": 436.4953125,
+      "python_v2_run_min_ns": 431.8890625,
+      "python_v2_run_max_ns": 441.1015625,
+      "rust_v2_ns": 247.6828125,
+      "rust_v2_run_min_ns": 246.2703125,
+      "rust_v2_run_max_ns": 249.0953125,
+      "python_v1_over_rust_v1": 1.1247763620484128,
+      "python_v1_over_rust_v1_run_min": 1.1117047090606145,
+      "python_v1_over_rust_v1_run_max": 1.137782633364318,
+      "python_v2_over_rust_v2": 1.7623157137720245,
+      "python_v2_over_rust_v2_run_min": 1.7338305493002804,
+      "python_v2_over_rust_v2_run_max": 1.7911276354107848,
+      "rust_v1_over_rust_v2": 1.563803882233451,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.5510378181042648,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.5767163876076211
+    },
+    {
+      "operation": "cache_store",
+      "size": 1,
+      "unit": "ns per configured block",
+      "python_v1_ns": 1282.8,
+      "python_v1_run_min_ns": 1255.1,
+      "python_v1_run_max_ns": 1310.5,
+      "rust_v1_ns": 1213.4,
+      "rust_v1_run_min_ns": 1195.0,
+      "rust_v1_run_max_ns": 1231.8,
+      "python_v2_ns": 1263.75,
+      "python_v2_run_min_ns": 1257.6,
+      "python_v2_run_max_ns": 1269.9,
+      "rust_v2_ns": 679.8,
+      "rust_v2_run_min_ns": 677.5,
+      "rust_v2_run_max_ns": 682.1,
+      "python_v1_over_rust_v1": 1.057194659634086,
+      "python_v1_over_rust_v1_run_min": 1.0502928870292887,
+      "python_v1_over_rust_v1_run_max": 1.0638902419223901,
+      "python_v2_over_rust_v2": 1.8590026478375994,
+      "python_v2_over_rust_v2_run_min": 1.8562361623616235,
+      "python_v2_over_rust_v2_run_max": 1.861750476469726,
+      "rust_v1_over_rust_v2": 1.7849367461017949,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.7519425304207594,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.8181549815498155
+    },
+    {
+      "operation": "cache_store",
+      "size": 4,
+      "unit": "ns per configured block",
+      "python_v1_ns": 854.2875,
+      "python_v1_run_min_ns": 803.5,
+      "python_v1_run_max_ns": 905.075,
+      "rust_v1_ns": 611.075,
+      "rust_v1_run_min_ns": 605.4,
+      "rust_v1_run_max_ns": 616.75,
+      "python_v2_ns": 774.4875,
+      "python_v2_run_min_ns": 767.625,
+      "python_v2_run_max_ns": 781.35,
+      "rust_v2_ns": 591.2125000000001,
+      "rust_v2_run_min_ns": 587.6,
+      "rust_v2_run_max_ns": 594.825,
+      "python_v1_over_rust_v1": 1.3980076095405638,
+      "python_v1_over_rust_v1_run_min": 1.3272216716220682,
+      "python_v1_over_rust_v1_run_max": 1.4674908796108634,
+      "python_v2_over_rust_v2": 1.3099985199906967,
+      "python_v2_over_rust_v2_run_min": 1.3063733832539142,
+      "python_v2_over_rust_v2_run_max": 1.313579624259236,
+      "rust_v1_over_rust_v2": 1.0335962111761845,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.0177783381666876,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.0496085772634445
+    },
+    {
+      "operation": "cache_store",
+      "size": 8,
+      "unit": "ns per configured block",
+      "python_v1_ns": 741.4,
+      "python_v1_run_min_ns": 736.2375,
+      "python_v1_run_max_ns": 746.5625,
+      "rust_v1_ns": 494.53125,
+      "rust_v1_run_min_ns": 491.1375,
+      "rust_v1_run_max_ns": 497.925,
+      "python_v2_ns": 741.13125,
+      "python_v2_run_min_ns": 704.3125,
+      "python_v2_run_max_ns": 777.95,
+      "rust_v2_ns": 492.56875,
+      "rust_v2_run_min_ns": 478.6125,
+      "rust_v2_run_max_ns": 506.525,
+      "python_v1_over_rust_v1": 1.4991974723538704,
+      "python_v1_over_rust_v1_run_min": 1.4990455829579292,
+      "python_v1_over_rust_v1_run_max": 1.4993472912587236,
+      "python_v2_over_rust_v2": 1.504624988897489,
+      "python_v2_over_rust_v2_run_min": 1.4715714696126825,
+      "python_v2_over_rust_v2_run_max": 1.5358570652978631,
+      "rust_v1_over_rust_v2": 1.0039842154014034,
+      "rust_v1_over_rust_v2_all_pairs_min": 0.9696214402053206,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.0403510146517276
+    },
+    {
+      "operation": "cache_store",
+      "size": 32,
+      "unit": "ns per configured block",
+      "python_v1_ns": 636.396875,
+      "python_v1_run_min_ns": 627.990625,
+      "python_v1_run_max_ns": 644.803125,
+      "rust_v1_ns": 402.49375,
+      "rust_v1_run_min_ns": 400.1375,
+      "rust_v1_run_max_ns": 404.85,
+      "python_v2_ns": 653.1328125,
+      "python_v2_run_min_ns": 650.509375,
+      "python_v2_run_max_ns": 655.75625,
+      "rust_v2_ns": 408.7390625,
+      "rust_v2_run_min_ns": 400.059375,
+      "rust_v2_run_max_ns": 417.41875,
+      "python_v1_over_rust_v1": 1.5811348002298173,
+      "python_v1_over_rust_v1_run_min": 1.5694370685077006,
+      "python_v1_over_rust_v1_run_max": 1.5926963690255649,
+      "python_v2_over_rust_v2": 1.5979211981971995,
+      "python_v2_over_rust_v2_run_min": 1.570979382215102,
+      "python_v2_over_rust_v2_run_max": 1.62603207336411,
+      "rust_v1_over_rust_v2": 0.9847205391581578,
+      "rust_v1_over_rust_v2_all_pairs_min": 0.9585997274918772,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.0119747849928526
+    },
+    {
+      "operation": "cache_store",
+      "size": 128,
+      "unit": "ns per configured block",
+      "python_v1_ns": 621.8597656249999,
+      "python_v1_run_min_ns": 619.77265625,
+      "python_v1_run_max_ns": 623.946875,
+      "rust_v1_ns": 404.667578125,
+      "rust_v1_run_min_ns": 394.89453125,
+      "rust_v1_run_max_ns": 414.440625,
+      "python_v2_ns": 624.8359375,
+      "python_v2_run_min_ns": 621.55234375,
+      "python_v2_run_max_ns": 628.11953125,
+      "rust_v2_ns": 397.237109375,
+      "rust_v2_run_min_ns": 393.8140625,
+      "rust_v2_run_max_ns": 400.66015625,
+      "python_v1_over_rust_v1": 1.5367175411144756,
+      "python_v1_over_rust_v1_run_min": 1.5055157177219294,
+      "python_v1_over_rust_v1_run_max": 1.5694637610912723,
+      "python_v2_over_rust_v2": 1.5729545975276495,
+      "python_v2_over_rust_v2_run_min": 1.5513205744425702,
+      "python_v2_over_rust_v2_run_max": 1.5949647081228848,
+      "rust_v1_over_rust_v2": 1.0187053741320664,
+      "rust_v1_over_rust_v2_all_pairs_min": 0.9856096871374392,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.0523763990779278
+    },
+    {
+      "operation": "compound",
+      "size": 1,
+      "unit": "ns per configured block",
+      "python_v1_ns": 2562.75,
+      "python_v1_run_min_ns": 2536.6,
+      "python_v1_run_max_ns": 2588.9,
+      "rust_v1_ns": 2016.4,
+      "rust_v1_run_min_ns": 1993.5,
+      "rust_v1_run_max_ns": 2039.3,
+      "python_v2_ns": 2509.5,
+      "python_v2_run_min_ns": 2509.4,
+      "python_v2_run_max_ns": 2509.6,
+      "rust_v2_ns": 1116.75,
+      "rust_v2_run_min_ns": 1103.6,
+      "rust_v2_run_max_ns": 1129.9,
+      "python_v1_over_rust_v1": 1.270953183892085,
+      "python_v1_over_rust_v1_run_min": 1.2695042416515472,
+      "python_v1_over_rust_v1_run_max": 1.272435415099072,
+      "python_v2_over_rust_v2": 2.247145735392881,
+      "python_v2_over_rust_v2_run_min": 2.2209045048234355,
+      "python_v2_over_rust_v2_run_max": 2.274012323305546,
+      "rust_v1_over_rust_v2": 1.8055965972688606,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.7643154261439065,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.8478615440376949
+    },
+    {
+      "operation": "compound",
+      "size": 4,
+      "unit": "ns per configured block",
+      "python_v1_ns": 1595.725,
+      "python_v1_run_min_ns": 1549.15,
+      "python_v1_run_max_ns": 1642.3,
+      "rust_v1_ns": 971.2,
+      "rust_v1_run_min_ns": 960.425,
+      "rust_v1_run_max_ns": 981.975,
+      "python_v2_ns": 1634.175,
+      "python_v2_run_min_ns": 1579.175,
+      "python_v2_run_max_ns": 1689.175,
+      "rust_v2_ns": 993.0625,
+      "rust_v2_run_min_ns": 991.2,
+      "rust_v2_run_max_ns": 994.925,
+      "python_v1_over_rust_v1": 1.643044686985173,
+      "python_v1_over_rust_v1_run_min": 1.6129838352812558,
+      "python_v1_over_rust_v1_run_max": 1.672445836197459,
+      "python_v2_over_rust_v2": 1.6455912895714015,
+      "python_v2_over_rust_v2_run_min": 1.5931951170298626,
+      "python_v2_over_rust_v2_run_max": 1.6977912908008141,
+      "rust_v1_over_rust_v2": 0.9779847693372774,
+      "rust_v1_over_rust_v2_all_pairs_min": 0.9653240193984471,
+      "rust_v1_over_rust_v2_all_pairs_max": 0.9906930992736077
+    },
+    {
+      "operation": "compound",
+      "size": 8,
+      "unit": "ns per configured block",
+      "python_v1_ns": 1451.4125,
+      "python_v1_run_min_ns": 1446.975,
+      "python_v1_run_max_ns": 1455.85,
+      "rust_v1_ns": 851.425,
+      "rust_v1_run_min_ns": 851.0,
+      "rust_v1_run_max_ns": 851.85,
+      "python_v2_ns": 1411.28125,
+      "python_v2_run_min_ns": 1406.4125,
+      "python_v2_run_max_ns": 1416.15,
+      "rust_v2_ns": 828.2625,
+      "rust_v2_run_min_ns": 812.025,
+      "rust_v2_run_max_ns": 844.5,
+      "python_v1_over_rust_v1": 1.7046862612678744,
+      "python_v1_over_rust_v1_run_min": 1.6986265187533014,
+      "python_v1_over_rust_v1_run_max": 1.7107520564042302,
+      "python_v2_over_rust_v2": 1.7039057665896982,
+      "python_v2_over_rust_v2_run_min": 1.6769094138543519,
+      "python_v2_over_rust_v2_run_max": 1.7319817739601613,
+      "rust_v1_over_rust_v2": 1.0279651680475694,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.0076968620485494,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.0490440565253534
+    },
+    {
+      "operation": "compound",
+      "size": 32,
+      "unit": "ns per configured block",
+      "python_v1_ns": 1282.8109375,
+      "python_v1_run_min_ns": 1250.9125,
+      "python_v1_run_max_ns": 1314.709375,
+      "rust_v1_ns": 701.4578125,
+      "rust_v1_run_min_ns": 682.959375,
+      "rust_v1_run_max_ns": 719.95625,
+      "python_v2_ns": 1299.5296875,
+      "python_v2_run_min_ns": 1274.365625,
+      "python_v2_run_max_ns": 1324.69375,
+      "rust_v2_ns": 687.3859375,
+      "rust_v2_run_min_ns": 672.03125,
+      "rust_v2_run_max_ns": 702.740625,
+      "python_v1_over_rust_v1": 1.8287784591464649,
+      "python_v1_over_rust_v1_run_min": 1.8260962037623814,
+      "python_v1_over_rust_v1_run_max": 1.8316060160972238,
+      "python_v2_over_rust_v2": 1.8905386575500025,
+      "python_v2_over_rust_v2_run_min": 1.8850393770816933,
+      "python_v2_over_rust_v2_run_max": 1.8962892350616134,
+      "rust_v1_over_rust_v2": 1.0204715782391172,
+      "rust_v1_over_rust_v2_all_pairs_min": 0.9718512786990221,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.0713136479888397
+    },
+    {
+      "operation": "compound",
+      "size": 128,
+      "unit": "ns per configured block",
+      "python_v1_ns": 1259.73203125,
+      "python_v1_run_min_ns": 1238.37578125,
+      "python_v1_run_max_ns": 1281.08828125,
+      "rust_v1_ns": 689.9828124999999,
+      "rust_v1_run_min_ns": 675.72421875,
+      "rust_v1_run_max_ns": 704.24140625,
+      "python_v2_ns": 1262.945703125,
+      "python_v2_run_min_ns": 1249.865625,
+      "python_v2_run_max_ns": 1276.02578125,
+      "rust_v2_ns": 646.048046875,
+      "rust_v2_run_min_ns": 640.378125,
+      "rust_v2_run_max_ns": 651.71796875,
+      "python_v1_over_rust_v1": 1.82574407424098,
+      "python_v1_over_rust_v1_run_min": 1.8191038894910192,
+      "python_v1_over_rust_v1_run_max": 1.832664490760492,
+      "python_v2_over_rust_v2": 1.9548789122326065,
+      "python_v2_over_rust_v2_run_min": 1.9517618984877099,
+      "python_v2_over_rust_v2_run_max": 1.957941690172249,
+      "rust_v1_over_rust_v2": 1.0680054151351697,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.036835335453531,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.0997274559464378
+    },
+    {
+      "operation": "free",
+      "size": 1,
+      "unit": "ns per configured block",
+      "python_v1_ns": 491.5,
+      "python_v1_run_min_ns": 487.0,
+      "python_v1_run_max_ns": 496.0,
+      "rust_v1_ns": 431.75,
+      "rust_v1_run_min_ns": 425.2,
+      "rust_v1_run_max_ns": 438.3,
+      "python_v2_ns": 483.8,
+      "python_v2_run_min_ns": 480.6,
+      "python_v2_run_max_ns": 487.0,
+      "rust_v2_ns": 303.25,
+      "rust_v2_run_min_ns": 303.1,
+      "rust_v2_run_max_ns": 303.4,
+      "python_v1_over_rust_v1": 1.138390272148234,
+      "python_v1_over_rust_v1_run_min": 1.131644992014602,
+      "python_v1_over_rust_v1_run_max": 1.145343367826905,
+      "python_v2_over_rust_v2": 1.5953833470733718,
+      "python_v2_over_rust_v2_run_min": 1.5840474620962428,
+      "python_v2_over_rust_v2_run_max": 1.6067304519960408,
+      "rust_v1_over_rust_v2": 1.4237427864798022,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.4014502307185235,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.4460574067964367
+    },
+    {
+      "operation": "free",
+      "size": 4,
+      "unit": "ns per configured block",
+      "python_v1_ns": 197.1125,
+      "python_v1_run_min_ns": 197.1,
+      "python_v1_run_max_ns": 197.125,
+      "rust_v1_ns": 166.45,
+      "rust_v1_run_min_ns": 166.025,
+      "rust_v1_run_max_ns": 166.875,
+      "python_v2_ns": 203.3625,
+      "python_v2_run_min_ns": 197.975,
+      "python_v2_run_max_ns": 208.75,
+      "rust_v2_ns": 188.28750000000002,
+      "rust_v2_run_min_ns": 186.3,
+      "rust_v2_run_max_ns": 190.275,
+      "python_v1_over_rust_v1": 1.1842144788224693,
+      "python_v1_over_rust_v1_run_min": 1.1812734082397003,
+      "python_v1_over_rust_v1_run_max": 1.1871706068363197,
+      "python_v2_over_rust_v2": 1.0800637323242381,
+      "python_v2_over_rust_v2_run_min": 1.0404677440546577,
+      "python_v2_over_rust_v2_run_max": 1.120504562533548,
+      "rust_v1_over_rust_v2": 0.8840204474540263,
+      "rust_v1_over_rust_v2_all_pairs_min": 0.8725528839837078,
+      "rust_v1_over_rust_v2_all_pairs_max": 0.8957326892109501
+    },
+    {
+      "operation": "free",
+      "size": 8,
+      "unit": "ns per configured block",
+      "python_v1_ns": 144.425,
+      "python_v1_run_min_ns": 144.2125,
+      "python_v1_run_max_ns": 144.6375,
+      "rust_v1_ns": 124.76875000000001,
+      "rust_v1_run_min_ns": 124.7,
+      "rust_v1_run_max_ns": 124.8375,
+      "python_v2_ns": 143.64999999999998,
+      "python_v2_run_min_ns": 143.1625,
+      "python_v2_run_max_ns": 144.1375,
+      "rust_v2_ns": 134.3125,
+      "rust_v2_run_min_ns": 134.2,
+      "rust_v2_run_max_ns": 134.425,
+      "python_v1_over_rust_v1": 1.1575414516856184,
+      "python_v1_over_rust_v1_run_min": 1.1552017622909783,
+      "python_v1_over_rust_v1_run_max": 1.1598837209302324,
+      "python_v2_over_rust_v2": 1.0695207073057234,
+      "python_v2_over_rust_v2_run_min": 1.064999070113446,
+      "python_v2_over_rust_v2_run_max": 1.0740499254843516,
+      "rust_v1_over_rust_v2": 0.9289436947417404,
+      "rust_v1_over_rust_v2_all_pairs_min": 0.9276548261112144,
+      "rust_v1_over_rust_v2_all_pairs_max": 0.9302347242921014
+    },
+    {
+      "operation": "free",
+      "size": 32,
+      "unit": "ns per configured block",
+      "python_v1_ns": 103.51249999999999,
+      "python_v1_run_min_ns": 102.878125,
+      "python_v1_run_max_ns": 104.146875,
+      "rust_v1_ns": 85.1734375,
+      "rust_v1_run_min_ns": 84.23125,
+      "rust_v1_run_max_ns": 86.115625,
+      "python_v2_ns": 103.41874999999999,
+      "python_v2_run_min_ns": 102.675,
+      "python_v2_run_max_ns": 104.1625,
+      "rust_v2_ns": 91.0015625,
+      "rust_v2_run_min_ns": 90.290625,
+      "rust_v2_run_max_ns": 91.7125,
+      "python_v1_over_rust_v1": 1.2153143402249085,
+      "python_v1_over_rust_v1_run_min": 1.1946510868381899,
+      "python_v1_over_rust_v1_run_max": 1.2364398605030793,
+      "python_v2_over_rust_v2": 1.1364502669940417,
+      "python_v2_over_rust_v2_run_min": 1.1195311435191495,
+      "python_v2_over_rust_v2_run_max": 1.1536358287474473,
+      "rust_v1_over_rust_v2": 0.9359557699902131,
+      "rust_v1_over_rust_v2_all_pairs_min": 0.9184271500613329,
+      "rust_v1_over_rust_v2_all_pairs_max": 0.9537604264008582
+    },
+    {
+      "operation": "free",
+      "size": 128,
+      "unit": "ns per configured block",
+      "python_v1_ns": 97.210546875,
+      "python_v1_run_min_ns": 97.184375,
+      "python_v1_run_max_ns": 97.23671875,
+      "rust_v1_ns": 79.46953124999999,
+      "rust_v1_run_min_ns": 79.396875,
+      "rust_v1_run_max_ns": 79.5421875,
+      "python_v2_ns": 95.89921875,
+      "python_v2_run_min_ns": 94.33671875,
+      "python_v2_run_max_ns": 97.46171875,
+      "rust_v2_ns": 81.133984375,
+      "rust_v2_run_min_ns": 80.31953125,
+      "rust_v2_run_max_ns": 81.9484375,
+      "python_v1_over_rust_v1": 1.2232429881735338,
+      "python_v1_over_rust_v1_run_min": 1.2224546722454672,
+      "python_v1_over_rust_v1_run_max": 1.224032746880781,
+      "python_v2_over_rust_v2": 1.1819858162857542,
+      "python_v2_over_rust_v2_run_min": 1.1511716590081416,
+      "python_v2_over_rust_v2_run_max": 1.2134248947076618,
+      "rust_v1_over_rust_v2": 0.9794851302099632,
+      "rust_v1_over_rust_v2_all_pairs_min": 0.9688638053654165,
+      "rust_v1_over_rust_v2_all_pairs_max": 0.9903218589812176
+    },
+    {
+      "operation": "prefix_scan",
+      "size": 1,
+      "unit": "ns per configured block",
+      "python_v1_ns": 2120.3500000000004,
+      "python_v1_run_min_ns": 2109.4,
+      "python_v1_run_max_ns": 2131.3,
+      "rust_v1_ns": 1453.0,
+      "rust_v1_run_min_ns": 1439.5,
+      "rust_v1_run_max_ns": 1466.5,
+      "python_v2_ns": 2081.7,
+      "python_v2_run_min_ns": 2075.2,
+      "python_v2_run_max_ns": 2088.2,
+      "rust_v2_ns": 678.35,
+      "rust_v2_run_min_ns": 674.1,
+      "rust_v2_run_max_ns": 682.6,
+      "python_v1_over_rust_v1": 1.4592911218169307,
+      "python_v1_over_rust_v1_run_min": 1.4533242413910672,
+      "python_v1_over_rust_v1_run_max": 1.4653699201111499,
+      "python_v2_over_rust_v2": 3.068769809095599,
+      "python_v2_over_rust_v2_run_min": 3.0591854673307934,
+      "python_v2_over_rust_v2_run_max": 3.078475003708648,
+      "rust_v1_over_rust_v2": 2.141962113952974,
+      "rust_v1_over_rust_v2_all_pairs_min": 2.1088485203633165,
+      "rust_v1_over_rust_v2_all_pairs_max": 2.1754932502596054
+    },
+    {
+      "operation": "prefix_scan",
+      "size": 4,
+      "unit": "ns per configured block",
+      "python_v1_ns": 1041.1,
+      "python_v1_run_min_ns": 1035.225,
+      "python_v1_run_max_ns": 1046.975,
+      "rust_v1_ns": 737.175,
+      "rust_v1_run_min_ns": 718.4,
+      "rust_v1_run_max_ns": 755.95,
+      "python_v2_ns": 1020.3625,
+      "python_v2_run_min_ns": 1009.65,
+      "python_v2_run_max_ns": 1031.075,
+      "rust_v2_ns": 222.41250000000002,
+      "rust_v2_run_min_ns": 221.65,
+      "rust_v2_run_max_ns": 223.175,
+      "python_v1_over_rust_v1": 1.4122833791162206,
+      "python_v1_over_rust_v1_run_min": 1.3849791652887093,
+      "python_v1_over_rust_v1_run_max": 1.4410147550111359,
+      "python_v2_over_rust_v2": 4.587703029281177,
+      "python_v2_over_rust_v2_run_min": 4.5551545228964585,
+      "python_v2_over_rust_v2_run_max": 4.620029125126022,
+      "rust_v1_over_rust_v2": 3.3144495026133867,
+      "rust_v1_over_rust_v2_all_pairs_min": 3.2189985437436985,
+      "rust_v1_over_rust_v2_all_pairs_max": 3.410557184750733
+    },
+    {
+      "operation": "prefix_scan",
+      "size": 8,
+      "unit": "ns per configured block",
+      "python_v1_ns": 854.6625,
+      "python_v1_run_min_ns": 846.0125,
+      "python_v1_run_max_ns": 863.3125,
+      "rust_v1_ns": 471.42499999999995,
+      "rust_v1_run_min_ns": 467.45,
+      "rust_v1_run_max_ns": 475.4,
+      "python_v2_ns": 867.65,
+      "python_v2_run_min_ns": 844.625,
+      "python_v2_run_max_ns": 890.675,
+      "rust_v2_ns": 156.275,
+      "rust_v2_run_min_ns": 153.75,
+      "rust_v2_run_max_ns": 158.8,
+      "python_v1_over_rust_v1": 1.8129341888953707,
+      "python_v1_over_rust_v1_run_min": 1.779580353386622,
+      "python_v1_over_rust_v1_run_max": 1.8468552786394268,
+      "python_v2_over_rust_v2": 5.552071668533034,
+      "python_v2_over_rust_v2_run_min": 5.493495934959349,
+      "python_v2_over_rust_v2_run_max": 5.608784634760704,
+      "rust_v1_over_rust_v2": 3.0166373380259155,
+      "rust_v1_over_rust_v2_all_pairs_min": 2.9436397984886646,
+      "rust_v1_over_rust_v2_all_pairs_max": 3.092032520325203
+    },
+    {
+      "operation": "prefix_scan",
+      "size": 32,
+      "unit": "ns per configured block",
+      "python_v1_ns": 734.7921875,
+      "python_v1_run_min_ns": 725.240625,
+      "python_v1_run_max_ns": 744.34375,
+      "rust_v1_ns": 268.69062499999995,
+      "rust_v1_run_min_ns": 264.684375,
+      "rust_v1_run_max_ns": 272.696875,
+      "python_v2_ns": 722.1984375,
+      "python_v2_run_min_ns": 707.621875,
+      "python_v2_run_max_ns": 736.775,
+      "rust_v2_ns": 86.3671875,
+      "rust_v2_run_min_ns": 85.859375,
+      "rust_v2_run_max_ns": 86.875,
+      "python_v1_over_rust_v1": 2.7347146462590577,
+      "python_v1_over_rust_v1_run_min": 2.7295646493932137,
+      "python_v1_over_rust_v1_run_max": 2.7400205433358127,
+      "python_v2_over_rust_v2": 8.361953867028493,
+      "python_v2_over_rust_v2_run_min": 8.145287769784174,
+      "python_v2_over_rust_v2_run_max": 8.581182893539582,
+      "rust_v1_over_rust_v2": 3.1110266847580275,
+      "rust_v1_over_rust_v2_all_pairs_min": 3.0467266187050357,
+      "rust_v1_over_rust_v2_all_pairs_max": 3.1760873521383073
+    },
+    {
+      "operation": "prefix_scan",
+      "size": 128,
+      "unit": "ns per configured block",
+      "python_v1_ns": 692.915625,
+      "python_v1_run_min_ns": 690.3125,
+      "python_v1_run_max_ns": 695.51875,
+      "rust_v1_ns": 215.6640625,
+      "rust_v1_run_min_ns": 215.35390625,
+      "rust_v1_run_max_ns": 215.97421875,
+      "python_v2_ns": 693.591015625,
+      "python_v2_run_min_ns": 691.9546875,
+      "python_v2_run_max_ns": 695.22734375,
+      "rust_v2_ns": 71.77421874999999,
+      "rust_v2_run_min_ns": 71.346875,
+      "rust_v2_run_max_ns": 72.2015625,
+      "python_v1_over_rust_v1": 3.2129396848397027,
+      "python_v1_over_rust_v1_run_min": 3.2054793526644008,
+      "python_v1_over_rust_v1_run_max": 3.2203785897477633,
+      "python_v2_over_rust_v2": 9.663511880789368,
+      "python_v2_over_rust_v2_run_min": 9.628979203185528,
+      "python_v2_over_rust_v2_run_max": 9.69845823660812,
+      "rust_v1_over_rust_v2": 3.004756669678136,
+      "rust_v1_over_rust_v2_all_pairs_min": 2.982676534874159,
+      "rust_v1_over_rust_v2_all_pairs_max": 3.027101309622881
+    },
+    {
+      "operation": "prefix_scan_first_miss",
+      "size": 1,
+      "unit": "ns per configured block",
+      "python_v1_ns": 1773.95,
+      "python_v1_run_min_ns": 1713.5,
+      "python_v1_run_max_ns": 1834.4,
+      "rust_v1_ns": 1344.2,
+      "rust_v1_run_min_ns": 1315.2,
+      "rust_v1_run_max_ns": 1373.2,
+      "python_v2_ns": 1784.6999999999998,
+      "python_v2_run_min_ns": 1759.6,
+      "python_v2_run_max_ns": 1809.8,
+      "rust_v2_ns": 614.8,
+      "rust_v2_run_min_ns": 607.9,
+      "rust_v2_run_max_ns": 621.7,
+      "python_v1_over_rust_v1": 1.319706888855825,
+      "python_v1_over_rust_v1_run_min": 1.3028436739659366,
+      "python_v1_over_rust_v1_run_max": 1.335857850276726,
+      "python_v2_over_rust_v2": 2.9028952504879633,
+      "python_v2_over_rust_v2_run_min": 2.8945550254976147,
+      "python_v2_over_rust_v2_run_max": 2.9110503458259607,
+      "rust_v1_over_rust_v2": 2.1864020819778793,
+      "rust_v1_over_rust_v2_all_pairs_min": 2.115489786070452,
+      "rust_v1_over_rust_v2_all_pairs_max": 2.2589241651587435
+    },
+    {
+      "operation": "prefix_scan_first_miss",
+      "size": 4,
+      "unit": "ns per configured block",
+      "python_v1_ns": 445.54999999999995,
+      "python_v1_run_min_ns": 440.575,
+      "python_v1_run_max_ns": 450.525,
+      "rust_v1_ns": 347.875,
+      "rust_v1_run_min_ns": 347.4,
+      "rust_v1_run_max_ns": 348.35,
+      "python_v2_ns": 469.48749999999995,
+      "python_v2_run_min_ns": 446.7,
+      "python_v2_run_max_ns": 492.275,
+      "rust_v2_ns": 143.5375,
+      "rust_v2_run_min_ns": 141.075,
+      "rust_v2_run_max_ns": 146.0,
+      "python_v1_over_rust_v1": 1.280776140855192,
+      "python_v1_over_rust_v1_run_min": 1.2647480981771206,
+      "python_v1_over_rust_v1_run_max": 1.2968480138169258,
+      "python_v2_over_rust_v2": 3.2708351476095094,
+      "python_v2_over_rust_v2_run_min": 3.166400850611377,
+      "python_v2_over_rust_v2_run_max": 3.3717465753424656,
+      "rust_v1_over_rust_v2": 2.4235826874510145,
+      "rust_v1_over_rust_v2_all_pairs_min": 2.3794520547945206,
+      "rust_v1_over_rust_v2_all_pairs_max": 2.469253942938154
+    },
+    {
+      "operation": "prefix_scan_first_miss",
+      "size": 8,
+      "unit": "ns per configured block",
+      "python_v1_ns": 232.65625,
+      "python_v1_run_min_ns": 224.1,
+      "python_v1_run_max_ns": 241.2125,
+      "rust_v1_ns": 178.775,
+      "rust_v1_run_min_ns": 171.65,
+      "rust_v1_run_max_ns": 185.9,
+      "python_v2_ns": 222.7625,
+      "python_v2_run_min_ns": 217.425,
+      "python_v2_run_max_ns": 228.1,
+      "rust_v2_ns": 71.7,
+      "rust_v2_run_min_ns": 69.0,
+      "rust_v2_run_max_ns": 74.4,
+      "python_v1_over_rust_v1": 1.3013914137882814,
+      "python_v1_over_rust_v1_run_min": 1.2975389994620763,
+      "python_v1_over_rust_v1_run_max": 1.305563646956015,
+      "python_v2_over_rust_v2": 3.1068688981868897,
+      "python_v2_over_rust_v2_run_min": 3.065860215053763,
+      "python_v2_over_rust_v2_run_max": 3.1510869565217394,
+      "rust_v1_over_rust_v2": 2.493375174337517,
+      "rust_v1_over_rust_v2_all_pairs_min": 2.3071236559139785,
+      "rust_v1_over_rust_v2_all_pairs_max": 2.6942028985507247
+    },
+    {
+      "operation": "prefix_scan_first_miss",
+      "size": 32,
+      "unit": "ns per configured block",
+      "python_v1_ns": 58.015625,
+      "python_v1_run_min_ns": 56.371875,
+      "python_v1_run_max_ns": 59.659375,
+      "rust_v1_ns": 44.1515625,
+      "rust_v1_run_min_ns": 43.5,
+      "rust_v1_run_max_ns": 44.803125,
+      "python_v2_ns": 56.1265625,
+      "python_v2_run_min_ns": 55.565625,
+      "python_v2_run_max_ns": 56.6875,
+      "rust_v2_ns": 17.5203125,
+      "rust_v2_run_min_ns": 17.18125,
+      "rust_v2_run_max_ns": 17.859375,
+      "python_v1_over_rust_v1": 1.3140106876172277,
+      "python_v1_over_rust_v1_run_min": 1.295905172413793,
+      "python_v1_over_rust_v1_run_max": 1.331589593359838,
+      "python_v2_over_rust_v2": 3.2035137786497816,
+      "python_v2_over_rust_v2_run_min": 3.174103237095363,
+      "python_v2_over_rust_v2_run_max": 3.2340851218624955,
+      "rust_v1_over_rust_v2": 2.520021403727816,
+      "rust_v1_over_rust_v2_all_pairs_min": 2.4356955380577427,
+      "rust_v1_over_rust_v2_all_pairs_max": 2.607675518370317
+    },
+    {
+      "operation": "prefix_scan_first_miss",
+      "size": 128,
+      "unit": "ns per configured block",
+      "python_v1_ns": 14.1140625,
+      "python_v1_run_min_ns": 13.75859375,
+      "python_v1_run_max_ns": 14.46953125,
+      "rust_v1_ns": 10.608203125,
+      "rust_v1_run_min_ns": 10.284375,
+      "rust_v1_run_max_ns": 10.93203125,
+      "python_v2_ns": 13.98671875,
+      "python_v2_run_min_ns": 13.96953125,
+      "python_v2_run_max_ns": 14.00390625,
+      "rust_v2_ns": 4.386328125,
+      "rust_v2_run_min_ns": 4.38046875,
+      "rust_v2_run_max_ns": 4.3921875,
+      "python_v1_over_rust_v1": 1.3304856942961298,
+      "python_v1_over_rust_v1_run_min": 1.3235903666118773,
+      "python_v1_over_rust_v1_run_max": 1.3378152537222727,
+      "python_v2_over_rust_v2": 3.188707810134473,
+      "python_v2_over_rust_v2_run_min": 3.1883671291355387,
+      "python_v2_over_rust_v2_run_max": 3.189049402532548,
+      "rust_v1_over_rust_v2": 2.418470032950396,
+      "rust_v1_over_rust_v2_all_pairs_min": 2.3415154749199574,
+      "rust_v1_over_rust_v2_all_pairs_max": 2.4956304619225964
+    },
+    {
+      "operation": "prefix_scan_partialhit",
+      "size": 1,
+      "unit": "ns per configured block",
+      "python_v1_ns": 1780.45,
+      "python_v1_run_min_ns": 1762.9,
+      "python_v1_run_max_ns": 1798.0,
+      "rust_v1_ns": 1344.5500000000002,
+      "rust_v1_run_min_ns": 1341.2,
+      "rust_v1_run_max_ns": 1347.9,
+      "python_v2_ns": 1754.3000000000002,
+      "python_v2_run_min_ns": 1737.4,
+      "python_v2_run_max_ns": 1771.2,
+      "rust_v2_ns": 610.15,
+      "rust_v2_run_min_ns": 602.5,
+      "rust_v2_run_max_ns": 617.8,
+      "python_v1_over_rust_v1": 1.3241976869584617,
+      "python_v1_over_rust_v1_run_min": 1.3144199224575008,
+      "python_v1_over_rust_v1_run_max": 1.3339268491727871,
+      "python_v2_over_rust_v2": 2.87519462427272,
+      "python_v2_over_rust_v2_run_min": 2.866947232113953,
+      "python_v2_over_rust_v2_run_max": 2.883651452282158,
+      "rust_v1_over_rust_v2": 2.2036384495615837,
+      "rust_v1_over_rust_v2_all_pairs_min": 2.1709291032696667,
+      "rust_v1_over_rust_v2_all_pairs_max": 2.237178423236515
+    },
+    {
+      "operation": "prefix_scan_partialhit",
+      "size": 4,
+      "unit": "ns per configured block",
+      "python_v1_ns": 797.5625,
+      "python_v1_run_min_ns": 791.25,
+      "python_v1_run_max_ns": 803.875,
+      "rust_v1_ns": 665.575,
+      "rust_v1_run_min_ns": 663.125,
+      "rust_v1_run_max_ns": 668.025,
+      "python_v2_ns": 805.6625,
+      "python_v2_run_min_ns": 787.95,
+      "python_v2_run_max_ns": 823.375,
+      "rust_v2_ns": 202.5125,
+      "rust_v2_run_min_ns": 197.9,
+      "rust_v2_run_max_ns": 207.125,
+      "python_v1_over_rust_v1": 1.1983059760357584,
+      "python_v1_over_rust_v1_run_min": 1.1932139491046183,
+      "python_v1_over_rust_v1_run_max": 1.2033606526701845,
+      "python_v2_over_rust_v2": 3.97833467069934,
+      "python_v2_over_rust_v2_run_min": 3.975256487628244,
+      "python_v2_over_rust_v2_run_max": 3.98155634158666,
+      "rust_v1_over_rust_v2": 3.28658724770076,
+      "rust_v1_over_rust_v2_all_pairs_min": 3.2015691007845506,
+      "rust_v1_over_rust_v2_all_pairs_max": 3.3755684689236984
+    },
+    {
+      "operation": "prefix_scan_partialhit",
+      "size": 8,
+      "unit": "ns per configured block",
+      "python_v1_ns": 565.0374999999999,
+      "python_v1_run_min_ns": 559.2125,
+      "python_v1_run_max_ns": 570.8625,
+      "rust_v1_ns": 397.1875,
+      "rust_v1_run_min_ns": 396.5875,
+      "rust_v1_run_max_ns": 397.7875,
+      "python_v2_ns": 569.69375,
+      "python_v2_run_min_ns": 557.1375,
+      "python_v2_run_max_ns": 582.25,
+      "rust_v2_ns": 117.84375,
+      "rust_v2_run_min_ns": 117.3875,
+      "rust_v2_run_max_ns": 118.3,
+      "python_v1_over_rust_v1": 1.4225963808025175,
+      "python_v1_over_rust_v1_run_min": 1.4058071206360179,
+      "python_v1_over_rust_v1_run_max": 1.4394364421470671,
+      "python_v2_over_rust_v2": 4.834314505436224,
+      "python_v2_over_rust_v2_run_min": 4.709530853761623,
+      "python_v2_over_rust_v2_run_max": 4.960068150356724,
+      "rust_v1_over_rust_v2": 3.3704587642535135,
+      "rust_v1_over_rust_v2_all_pairs_min": 3.3523879966187655,
+      "rust_v1_over_rust_v2_all_pairs_max": 3.388670003194548
+    },
+    {
+      "operation": "prefix_scan_partialhit",
+      "size": 32,
+      "unit": "ns per configured block",
+      "python_v1_ns": 396.71875,
+      "python_v1_run_min_ns": 393.18125,
+      "python_v1_run_max_ns": 400.25625,
+      "rust_v1_ns": 195.8953125,
+      "rust_v1_run_min_ns": 192.621875,
+      "rust_v1_run_max_ns": 199.16875,
+      "python_v2_ns": 390.7671875,
+      "python_v2_run_min_ns": 387.625,
+      "python_v2_run_max_ns": 393.909375,
+      "rust_v2_ns": 57.462500000000006,
+      "rust_v2_run_min_ns": 56.06875,
+      "rust_v2_run_max_ns": 58.85625,
+      "python_v1_over_rust_v1": 2.0251569317157605,
+      "python_v1_over_rust_v1_run_min": 2.009633790441523,
+      "python_v1_over_rust_v1_run_max": 2.0412076769577703,
+      "python_v2_over_rust_v2": 6.80038612138351,
+      "python_v2_over_rust_v2_run_min": 6.6927365402994585,
+      "python_v2_over_rust_v2_run_max": 6.913387582209341,
+      "rust_v1_over_rust_v2": 3.4090983249945612,
+      "rust_v1_over_rust_v2_all_pairs_min": 3.272751407029839,
+      "rust_v1_over_rust_v2_all_pairs_max": 3.552223832348679
+    },
+    {
+      "operation": "prefix_scan_partialhit",
+      "size": 128,
+      "unit": "ns per configured block",
+      "python_v1_ns": 350.8203125,
+      "python_v1_run_min_ns": 346.496875,
+      "python_v1_run_max_ns": 355.14375,
+      "rust_v1_ns": 141.96796875,
+      "rust_v1_run_min_ns": 141.1609375,
+      "rust_v1_run_max_ns": 142.775,
+      "python_v2_ns": 349.369140625,
+      "python_v2_run_min_ns": 346.84765625,
+      "python_v2_run_max_ns": 351.890625,
+      "rust_v2_ns": 40.06640625,
+      "rust_v2_run_min_ns": 39.209375,
+      "rust_v2_run_max_ns": 40.9234375,
+      "python_v1_over_rust_v1": 2.471122997595188,
+      "python_v1_over_rust_v1_run_min": 2.426873577306951,
+      "python_v1_over_rust_v1_run_max": 2.5158783746388766,
+      "python_v2_over_rust_v2": 8.719752364239056,
+      "python_v2_over_rust_v2_run_min": 8.475525944026574,
+      "python_v2_over_rust_v2_run_max": 8.974655296086713,
+      "rust_v1_over_rust_v2": 3.5433167592863413,
+      "rust_v1_over_rust_v2_all_pairs_min": 3.449391012179756,
+      "rust_v1_over_rust_v2_all_pairs_max": 3.641348529528971
+    },
+    {
+      "operation": "touch",
+      "size": 1,
+      "unit": "ns per configured block",
+      "python_v1_ns": 331.70000000000005,
+      "python_v1_run_min_ns": 317.3,
+      "python_v1_run_max_ns": 346.1,
+      "rust_v1_ns": 466.95000000000005,
+      "rust_v1_run_min_ns": 461.8,
+      "rust_v1_run_max_ns": 472.1,
+      "python_v2_ns": 307.35,
+      "python_v2_run_min_ns": 302.6,
+      "python_v2_run_max_ns": 312.1,
+      "rust_v2_ns": 278.6,
+      "rust_v2_run_min_ns": 278.5,
+      "rust_v2_run_max_ns": 278.7,
+      "python_v1_over_rust_v1": 0.7103544276689153,
+      "python_v1_over_rust_v1_run_min": 0.6721033679305232,
+      "python_v1_over_rust_v1_run_max": 0.7494586401039411,
+      "python_v2_over_rust_v2": 1.103194544149318,
+      "python_v2_over_rust_v2_run_min": 1.0865350089766608,
+      "python_v2_over_rust_v2_run_max": 1.1198421241478294,
+      "rust_v1_over_rust_v2": 1.6760588657573583,
+      "rust_v1_over_rust_v2_all_pairs_min": 1.656978830283459,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.695152603231598
+    },
+    {
+      "operation": "touch",
+      "size": 4,
+      "unit": "ns per configured block",
+      "python_v1_ns": 205.1125,
+      "python_v1_run_min_ns": 200.15,
+      "python_v1_run_max_ns": 210.075,
+      "rust_v1_ns": 181.6375,
+      "rust_v1_run_min_ns": 177.925,
+      "rust_v1_run_max_ns": 185.35,
+      "python_v2_ns": 197.47500000000002,
+      "python_v2_run_min_ns": 193.925,
+      "python_v2_run_max_ns": 201.025,
+      "rust_v2_ns": 173.7,
+      "rust_v2_run_min_ns": 169.3,
+      "rust_v2_run_max_ns": 178.1,
+      "python_v1_over_rust_v1": 1.1292409331773452,
+      "python_v1_over_rust_v1_run_min": 1.124912182099199,
+      "python_v1_over_rust_v1_run_max": 1.1333962773131911,
+      "python_v2_over_rust_v2": 1.1368739205526772,
+      "python_v2_over_rust_v2_run_min": 1.1287198203256599,
+      "python_v2_over_rust_v2_run_max": 1.1454518606024808,
+      "rust_v1_over_rust_v2": 1.0456966033390904,
+      "rust_v1_over_rust_v2_all_pairs_min": 0.9990174059517126,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.0948021264028351
+    },
+    {
+      "operation": "touch",
+      "size": 8,
+      "unit": "ns per configured block",
+      "python_v1_ns": 180.03750000000002,
+      "python_v1_run_min_ns": 179.8375,
+      "python_v1_run_max_ns": 180.2375,
+      "rust_v1_ns": 127.4,
+      "rust_v1_run_min_ns": 126.8875,
+      "rust_v1_run_max_ns": 127.9125,
+      "python_v2_ns": 179.9875,
+      "python_v2_run_min_ns": 179.1875,
+      "python_v2_run_max_ns": 180.7875,
+      "rust_v2_ns": 128.46875,
+      "rust_v2_run_min_ns": 128.025,
+      "rust_v2_run_max_ns": 128.9125,
+      "python_v1_over_rust_v1": 1.4131671899529044,
+      "python_v1_over_rust_v1_run_min": 1.4090686993061665,
+      "python_v1_over_rust_v1_run_max": 1.4172987882967196,
+      "python_v2_over_rust_v2": 1.4010216492337633,
+      "python_v2_over_rust_v2_run_min": 1.3996289787150946,
+      "python_v2_over_rust_v2_run_max": 1.4024047318917872,
+      "rust_v1_over_rust_v2": 0.9916808562393579,
+      "rust_v1_over_rust_v2_all_pairs_min": 0.9842916707068748,
+      "rust_v1_over_rust_v2_all_pairs_max": 0.9991212653778558
+    },
+    {
+      "operation": "touch",
+      "size": 32,
+      "unit": "ns per configured block",
+      "python_v1_ns": 171.015625,
+      "python_v1_run_min_ns": 165.515625,
+      "python_v1_run_max_ns": 176.515625,
+      "rust_v1_ns": 90.6046875,
+      "rust_v1_run_min_ns": 89.640625,
+      "rust_v1_run_max_ns": 91.56875,
+      "python_v2_ns": 171.678125,
+      "python_v2_run_min_ns": 165.428125,
+      "python_v2_run_max_ns": 177.928125,
+      "rust_v2_ns": 91.16093749999999,
+      "rust_v2_run_min_ns": 88.334375,
+      "rust_v2_run_max_ns": 93.9875,
+      "python_v1_over_rust_v1": 1.8874920240743616,
+      "python_v1_over_rust_v1_run_min": 1.8464354192086456,
+      "python_v1_over_rust_v1_run_max": 1.9276841171251111,
+      "python_v2_over_rust_v2": 1.8832422055773617,
+      "python_v2_over_rust_v2_run_min": 1.8727491421091733,
+      "python_v2_over_rust_v2_run_max": 1.893104136188323,
+      "rust_v1_over_rust_v2": 0.993898154020191,
+      "rust_v1_over_rust_v2_all_pairs_min": 0.9537504987365342,
+      "rust_v1_over_rust_v2_all_pairs_max": 1.0366151342554923
+    },
+    {
+      "operation": "touch",
+      "size": 128,
+      "unit": "ns per configured block",
+      "python_v1_ns": 160.85625,
+      "python_v1_run_min_ns": 160.10859375,
+      "python_v1_run_max_ns": 161.60390625,
+      "rust_v1_ns": 79.140625,
+      "rust_v1_run_min_ns": 78.33984375,
+      "rust_v1_run_max_ns": 79.94140625,
+      "python_v2_ns": 161.413671875,
+      "python_v2_run_min_ns": 161.228125,
+      "python_v2_run_max_ns": 161.59921875,
+      "rust_v2_ns": 80.284765625,
+      "rust_v2_run_min_ns": 80.275,
+      "rust_v2_run_max_ns": 80.29453125,
+      "python_v1_over_rust_v1": 2.0325370187561695,
+      "python_v1_over_rust_v1_run_min": 2.0215294405081847,
+      "python_v1_over_rust_v1_run_max": 2.0437696335078535,
+      "python_v2_over_rust_v2": 2.01051433131091,
+      "python_v2_over_rust_v2_run_min": 2.0079589791490315,
+      "python_v2_over_rust_v2_run_max": 2.013070305200872,
+      "rust_v1_over_rust_v2": 0.9857489697317653,
+      "rust_v1_over_rust_v2_all_pairs_min": 0.9756560319915933,
+      "rust_v1_over_rust_v2_all_pairs_max": 0.9958443631267517
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "scope": "CPU correctness and synthetic prehashed source workflows; no normal-vLLM or GPU inference pass",
+  "tests": {
+    "native_rust": {
+      "passed": 15,
+      "command": "cargo test --offline --locked --manifest-path rust_kv_cache/Cargo.toml"
+    },
+    "source_harness": {
+      "passed": 46,
+      "command": "python -B -m unittest discover -s rust_kv_cache/tests -v"
+    },
+    "legacy_rust_library": {
+      "passed": 6,
+      "command": "cargo test --offline --locked --manifest-path rust_scheduler/Cargo.toml"
+    },
+    "legacy_native_example": {
+      "passed": 2,
+      "command": "cargo test --offline --locked --manifest-path rust_scheduler/Cargo.toml --example benchmark_native"
+    },
+    "legacy_python_extension": {
+      "passed": 23,
+      "command": "python -B -m unittest discover -s ffi_probe/tests -v"
+    },
+    "legacy_benchmark_code": {
+      "passed": 13,
+      "command": "python -B -m unittest discover -s benchmarks/tests -v"
+    },
+    "normal_vllm": {
+      "authored_cases": 10,
+      "tests_run": 0,
+      "status": "collection blocked bygguf; also unsupported host Python/platform"
+    },
+    "gpu_inference": {
+      "tests_run": 0,
+      "status": "target supported environment not available"
+    }
+  },
+  "passing_checks_total": 105,
+  "lint": [
+    "Ruff 0.14.0 check passed",
+    "14 Python files format check passed",
+    "cargo fmt --check passed",
+    "cargo clippy --offline --locked --all-targets -- -D warnings completed"
+  ],
+  "toolchain": {
+    "rustc": "1.99.1",
+    "cargo": "1.99.1",
+    "maturin": "1.16.0",
+    "pyo3": "0.29.3",
+    "python": "3.14.3",
+    "host": "Windows",
+    "torch": "2.11.0+cpu"
+  },
+  "limits": [
+    "Pinned vLLM requires Python >=3.10,<3.14",
+    "Pinned vLLM build requires Torch 2.10.0",
+    "No V100 execution",
+    "Normal imports and full upstream hook/mypy suite not verified",
+    "Local commits use installed-tool offline Ruff hook; standard hooks remain installed"
+  ],
+  "assistance": "OpenAI Codex",
+  "final_validation_commands": [
+    {
+      "name": "native-rust",
+      "expected_passing_tests": 15,
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "rust_kv_cache/Cargo.toml"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "source-harness",
+      "expected_passing_tests": 46,
+      "command": [
+        "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-implementation-2026-12-07\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "rust_kv_cache/tests",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "legacy-rust",
+      "expected_passing_tests": 6,
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "rust_scheduler/Cargo.toml"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "legacy-native",
+      "expected_passing_tests": 2,
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "rust_scheduler/Cargo.toml",
+        "--example",
+        "benchmark_native"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "legacy-ffi",
+      "expected_passing_tests": 23,
+      "command": [
+        "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-implementation-2026-12-07\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "ffi_probe/tests",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "legacy-benchmarks",
+      "expected_passing_tests": 13,
+      "command": [
+        "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-implementation-2026-12-07\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "benchmarks/tests",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "clippy",
+      "expected_passing_tests": null,
+      "command": [
+        "cargo",
+        "clippy",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "rust_kv_cache/Cargo.toml",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "native_library_sha256": "98aacf1c95edc8ad6dd17a27ac305a30feb51900bdb6addcf21b01387eca51ac",
+  "final_validation": "all commands exited zero after final native and adapter changes"
+}

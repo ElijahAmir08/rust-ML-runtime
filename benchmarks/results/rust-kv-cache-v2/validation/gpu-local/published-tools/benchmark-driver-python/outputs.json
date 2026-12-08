@@ -1,0 +1,72 @@
+{
+  "backend": "python",
+  "configuration": {
+    "model": "/home/mitch/codex-rust-kv-v2-20261208/gpu/tiny-random-qwen2",
+    "dtype": "float16",
+    "attention_backend": "TRITON_ATTN",
+    "num_gpu_blocks_override": 64,
+    "actual_pool_blocks": 64,
+    "seed": 263,
+    "tensor_parallel_size": 1,
+    "gpu_memory_utilization": 0.2,
+    "max_model_len": 128,
+    "requests": 2,
+    "output_tokens": 8,
+    "prefix_caching": true,
+    "temperature": 0,
+    "ignore_eos": true,
+    "warmups": 1,
+    "trials": 3,
+    "cache_state": "cold",
+    "enforce_eager": true,
+    "engine_multiprocessing": false,
+    "input_sha256": "f42774e61f8acef82ac90cb71b63d3d008287ead713d8186543bb10e78896145"
+  },
+  "token_ids_by_prompt_length": {
+    "16": [
+      [
+        116,
+        176,
+        225,
+        176,
+        225,
+        176,
+        225,
+        176
+      ],
+      [
+        116,
+        176,
+        225,
+        176,
+        225,
+        176,
+        225,
+        176
+      ]
+    ],
+    "48": [
+      [
+        116,
+        176,
+        225,
+        176,
+        225,
+        176,
+        225,
+        176
+      ],
+      [
+        116,
+        176,
+        225,
+        176,
+        225,
+        176,
+        225,
+        176
+      ]
+    ]
+  },
+  "cross_backend_equivalence": "not checked; use --compare-to in the other backend run"
+}

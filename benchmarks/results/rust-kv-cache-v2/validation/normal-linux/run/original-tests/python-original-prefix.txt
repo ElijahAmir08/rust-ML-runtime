@@ -1,0 +1,63 @@
+COMMAND: ["/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/bin/python", "-B", "-m", "pytest", "-s", "--noconftest", "-p", "no:cacheprovider", "-q", "-rA", "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py", "--junitxml", "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T190422Z-74322e/original-tests/python-original-prefix.xml"]
+.WARNING 12-08 11:05:48 [kv_cache_utils.py:96] PYTHONHASHSEED is not set. This will lead to non-reproducible block-hashes when using CBOR-based hash functions such as sha256_cbor or xxhash_cbor. Consider setting PYTHONHASHSEED to a fixed value for reproducibility.
+...........................WARNING 12-08 11:05:48 [kv_cache_utils.py:96] PYTHONHASHSEED is not set. This will lead to non-reproducible block-hashes when using CBOR-based hash functions such as sha256_cbor or xxhash_cbor. Consider setting PYTHONHASHSEED to a fixed value for reproducibility.
+.....WARNING 12-08 11:05:48 [block_pool.py:455] Failed to reset prefix cache because some blocks (5) are not freed yet
+INFO 12-08 11:05:48 [block_pool.py:472] Successfully reset prefix cache
+.WARNING 12-08 11:05:48 [block_pool.py:455] Failed to reset prefix cache because some blocks (1) are not freed yet
+..INFO 12-08 11:05:48 [block_pool.py:472] Successfully reset prefix cache
+.INFO 12-08 11:05:48 [block_pool.py:472] Successfully reset prefix cache
+.INFO 12-08 11:05:48 [block_pool.py:472] Successfully reset prefix cache
+...........
+==================================== PASSES ====================================
+- generated xml file: /mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T190422Z-74322e/original-tests/python-original-prefix.xml -
+=========================== short test summary info ============================
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill[sha256]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill[sha256_cbor]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill_hybrid_model
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill_hybrid_model_eagle
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill_hybrid_model_combinations[2g-full+sw]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill_hybrid_model_combinations[2g-full+mamba]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill_hybrid_model_combinations[2g-sw+mamba]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill_hybrid_model_combinations[2g-sw+sw_large]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill_hybrid_model_combinations[3g-full+2sw]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill_hybrid_model_combinations[3g-full+2mamba]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill_hybrid_model_combinations[3g-full+sw+mamba]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill_hybrid_model_combinations[3g-full+sw+sw_large]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill_hybrid_model_combinations[3g-2full+sw]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill_hybrid_model_combinations[3g-2full+mamba]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill_hybrid_model_combinations[4g-interleaved-full+sw+sw_large]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill_hybrid_model_combinations[4g-interleaved-full+mamba]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill_hybrid_model_combinations[4g-interleaved-full+sw_mixed]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill_hybrid_model_combinations[4g-sw+mamba+sw_large+mamba]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill_hybrid_model_combinations[4g-2full+sw+mamba]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill_hybrid_model_combinations_eagle[2g-full+sw]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill_hybrid_model_mamba_align
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill_plp
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_decode
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_evict
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_hash_block_correct_reuse
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_computed_blocks_not_evicted
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_basic_prefix_caching_disabled
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_cache_blocks[sha256]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_cache_blocks[sha256_cbor]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_cache_blocks_multi_group
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_mm_prefix_caching
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_cache_key_salting
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill_not_enough_free_blocks_with_computed_blocks
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_reset_prefix_cache
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefix_cache_stats_disabled
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_maybe_evict_cached_block
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_kv_cache_events[2]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_kv_cache_events[3]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_kv_cache_events[10]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_null_parent_block_hash
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_kv_cache_events_with_lora[2]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_kv_cache_events_with_lora[3]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_kv_cache_events_with_lora[10]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_eagle_enabled_removes_last_block
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_eagle_with_partial_blocks
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_eagle_with_sliding_window
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_different_block_size
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_block_lookup_cache_single_block_per_key
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_block_lookup_cache_multi_blocks_per_key
+49 passed in 16.15s

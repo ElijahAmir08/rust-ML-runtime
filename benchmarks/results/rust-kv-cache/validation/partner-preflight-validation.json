@@ -1,0 +1,13 @@
+{
+  "script": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-implementation-2026-12-07\\rust_kv_cache\\check_backend.py",
+  "checks": {
+    "correct_source_path_accepted": true,
+    "old_installed_copy_rejected": true,
+    "help_works": true,
+    "unsupported_python_rejected_before_import_or_output": true
+  },
+  "positive_normal_vllm_flow": "not run; requires supported target environment",
+  "scope": "local helper validation only, no inference/Grafana run",
+  "source_file": "rust_kv_cache/check_backend.py",
+  "source_sha256": "3186e74a31cde429029e850f122a875259ff2bc4df6ff90d85de0353b8f6a34c"
+}

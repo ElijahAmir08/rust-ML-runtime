@@ -1,0 +1,122 @@
+{
+  "run_id": "20261208T190422Z-74322e",
+  "source_root": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08",
+  "external_dependency_root": "/home/mitch/codex-rust-kv-v2-20261208/gpu",
+  "scope": "Actual normal vLLM imports and optional tiny RANDOM Qwen2 CUDA correctness; no pretrained download, V100, 7B, or inference-speedup claim",
+  "source_base_commit": "a26e8dc7ff2111a005144d775ecf9cebf56c45b2",
+  "wheel_url": "https://wheels.vllm.ai/a26e8dc7ff2111a005144d775ecf9cebf56c45b2/vllm-0.18.1.dev13%2Bga26e8dc7f-cp38-abi3-manylinux_2_31_x86_64.whl",
+  "exit_code": 1,
+  "error": "RuntimeError('tiny-random-inference-python failed; see /mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T190422Z-74322e/tiny-random-inference-python.txt')",
+  "commands": [
+    {
+      "label": "build-gpu-python-rust-extension",
+      "exit_code": 0,
+      "seconds": 36.67679571300005,
+      "command": [
+        "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/bin/python",
+        "-m",
+        "maturin",
+        "develop",
+        "--uv",
+        "--release",
+        "--locked",
+        "--manifest-path",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/rust_kv_cache/Cargo.toml",
+        "--features",
+        "pyo3/extension-module"
+      ],
+      "log": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T190422Z-74322e/build-gpu-python-rust-extension.txt"
+    },
+    {
+      "label": "gpu-source-import-proof",
+      "exit_code": 0,
+      "seconds": 15.253161293000062,
+      "command": [
+        "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/bin/python",
+        "-B",
+        "-c",
+        "import vllm, torch, _rust_kv_cache as n; import vllm._C as c; from vllm.v1.core.kv_cache_manager import KVCacheManager; print(vllm.__file__, vllm.__version__, c.__file__, n.__file__, n.API_VERSION, n.BUILD_PROFILE); assert n.API_VERSION==2 and n.BUILD_PROFILE=='release'"
+      ],
+      "log": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T190422Z-74322e/gpu-source-import-proof.txt"
+    },
+    {
+      "label": "gpu-env-freeze",
+      "exit_code": 0,
+      "seconds": 0.1568910999999389,
+      "command": [
+        "/home/mitch/codex-rust-kv-v2-20261208/normal/tools/uv",
+        "pip",
+        "freeze",
+        "--python",
+        "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/bin/python"
+      ],
+      "log": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T190422Z-74322e/gpu-env-freeze.txt"
+    },
+    {
+      "label": "normal-vllm-backend-tests-gpu-env",
+      "exit_code": 0,
+      "seconds": 17.707912437999994,
+      "command": [
+        "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-s",
+        "--noconftest",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "-rA",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_rust_block_pool.py",
+        "--junitxml",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T190422Z-74322e/normal-tests.xml"
+      ],
+      "log": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T190422Z-74322e/normal-vllm-backend-tests-gpu-env.txt"
+    },
+    {
+      "label": "original-model-free-vllm-tests",
+      "exit_code": 0,
+      "seconds": 54.288892887999964,
+      "command": [
+        "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/bin/python",
+        "-B",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/original_tests.py",
+        "--output",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T190422Z-74322e/original-tests"
+      ],
+      "log": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T190422Z-74322e/original-model-free-vllm-tests.txt"
+    },
+    {
+      "label": "create-random-model-fixture",
+      "exit_code": 0,
+      "seconds": 8.903448228999991,
+      "command": [
+        "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/bin/python",
+        "-B",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/tiny_gpu_smoke.py",
+        "--create-model",
+        "--model",
+        "/home/mitch/codex-rust-kv-v2-20261208/gpu/tiny-random-qwen2"
+      ],
+      "log": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T190422Z-74322e/create-random-model-fixture.txt"
+    },
+    {
+      "label": "tiny-random-inference-python",
+      "exit_code": 1,
+      "seconds": 61.72663477800006,
+      "command": [
+        "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/bin/python",
+        "-B",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/tiny_gpu_smoke.py",
+        "--backend",
+        "python",
+        "--model",
+        "/home/mitch/codex-rust-kv-v2-20261208/gpu/tiny-random-qwen2",
+        "--output",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T190422Z-74322e/python-tokens.json"
+      ],
+      "log": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T190422Z-74322e/tiny-random-inference-python.txt"
+    }
+  ],
+  "artifacts": []
+}

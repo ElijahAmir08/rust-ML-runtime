@@ -1,0 +1,9 @@
+{
+  "parent_base": "d9687e858536e351a2c4a55aa7b0d9f8ecc4989c",
+  "vllm_base": "5fa5d20152deb8ef97cb066e54ed74348eba9d0a",
+  "vllm_commit": "85f3b5fc47f9ce5248afda95e41b36ac0c1366cc",
+  "parent_branch": "codex/rust-kv-cache-manager-v2",
+  "vllm_branch": "codex/vllm-rust-kv-cache-manager-v2",
+  "native_api_version": 2,
+  "native_version": "0.2.0"
+}

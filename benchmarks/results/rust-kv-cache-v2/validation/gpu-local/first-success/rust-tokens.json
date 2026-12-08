@@ -1,0 +1,99 @@
+{
+  "scope": "Actual tiny RANDOM Qwen2 prefill/decode correctness; no performance claim",
+  "backend": "rust",
+  "model": "/home/mitch/codex-rust-kv-v2-20261208/gpu/tiny-random-qwen2",
+  "vllm_source": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/__init__.py",
+  "vllm_version": "0.18.1.dev13+ga26e8dc7f",
+  "torch_version": "2.10.0+cu129",
+  "cuda_version": "12.9",
+  "gpu": "NVIDIA GeForce RTX 2080 Ti",
+  "compute_capability": [
+    7,
+    5
+  ],
+  "attention_backend": "TRITON_ATTN",
+  "dtype": "float16",
+  "enforce_eager": true,
+  "token_ids": [
+    [
+      203,
+      62,
+      255,
+      70,
+      4,
+      81,
+      157,
+      158
+    ],
+    [
+      53,
+      157,
+      158,
+      158,
+      158,
+      158,
+      158,
+      214
+    ],
+    [
+      203,
+      62,
+      255,
+      70,
+      4,
+      81,
+      157,
+      158
+    ],
+    [
+      53,
+      157,
+      158,
+      158,
+      158,
+      158,
+      158,
+      214
+    ]
+  ],
+  "num_cached_tokens": [
+    0,
+    32,
+    32,
+    32
+  ],
+  "pool": {
+    "attestation_format": 1,
+    "backend": "rust",
+    "pool_class": "vllm.v1.core.rust_block_pool.RustBlockPool",
+    "pid": 710,
+    "python_executable": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/bin/python",
+    "vllm_source": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/__init__.py",
+    "parent_commit": "c8802209fdd6dcfe8d77a1a07ff81b36dcbcb4be",
+    "vllm_commit": "85f3b5fc47f9ce5248afda95e41b36ac0c1366cc",
+    "runtime_source_sha256": {
+      "vllm/vllm/envs.py": "5ab0d9fd2cb4010b5619d693ad86d8133027b717b4344791a85760a5e5f6fa55",
+      "vllm/vllm/v1/kv_cache_interface.py": "dd0e73002885ad488c115f5a4e360877277e917aab17075bfe94e5e7fdc6ea7f",
+      "vllm/vllm/v1/core/block_pool.py": "de34694a565b33cf9beb1f432ddeaa151da3326bbf807ca91a7370619d2cce0f",
+      "vllm/vllm/v1/core/kv_cache_manager.py": "6d4c5e38a646567580cc902cc77e4a7ee3ecedf901d8c5eaefa986bc660fd998",
+      "vllm/vllm/v1/core/kv_cache_utils.py": "348765014da616ac1af34d2c8491ed338f5ea124ae5324a3969447e5afb76fdf",
+      "vllm/vllm/v1/core/kv_cache_coordinator.py": "951641c8ed7fcc477498f9ff05738bec1270cba9139fdeb4bfd8ad9471db8db6",
+      "vllm/vllm/v1/core/single_type_kv_cache_manager.py": "f37543a83ee86f60d26bcad2ebe30ed6535f59b96d286bc380b7da338fcff13a",
+      "vllm/vllm/v1/core/rust_block_pool.py": "54709488c4fe7d6185420ceab86792704192b72abfa5c5222b1dd0edb739b2e1",
+      "vllm/vllm/v1/core/rust_kv_attestation.py": "27e827fc1b6b5b1462fb612b5e4b7a09c60e93116d8a78d71b12bb24230d6693",
+      "vllm/vllm/v1/core/sched/scheduler.py": "e8f7260a80ce96ada72ab6ceea33b48a73975f2ff3807abd4f0fef3cf69fbc5f"
+    },
+    "configuration": {
+      "num_gpu_blocks": 64,
+      "enable_caching": true,
+      "hash_block_size": 16
+    },
+    "native_owner_class": "_rust_kv_cache.NativeBlockPool",
+    "extension": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/_rust_kv_cache/_rust_kv_cache.cpython-312-x86_64-linux-gnu.so",
+    "extension_sha256": "14d67088d93387a3d6cd429d75e03d598369a7c6b05bccb8a5a0a0a182211a2e",
+    "build_profile": "release",
+    "native_api_version": 2,
+    "native_version": "0.2.0"
+  },
+  "final_free_blocks": 63
+}

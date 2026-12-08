@@ -1,0 +1,4 @@
+    Checking pyo3-ffi v0.29.3
+    Checking pyo3 v0.29.3
+    Checking rust_kv_cache v0.2.0 (C:\Users\mitch\Documents\ChatGPT\Rust-ML-Project\rust-kv-cache-v2-2026-12-08\rust_kv_cache)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.39s

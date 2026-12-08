@@ -1,0 +1,52 @@
+{
+  "bash_blocks": [
+    {
+      "block": 1,
+      "bash_syntax_exit": 0
+    },
+    {
+      "block": 2,
+      "bash_syntax_exit": 0
+    },
+    {
+      "block": 3,
+      "bash_syntax_exit": 0
+    },
+    {
+      "block": 4,
+      "bash_syntax_exit": 0
+    },
+    {
+      "block": 5,
+      "bash_syntax_exit": 0
+    },
+    {
+      "block": 6,
+      "bash_syntax_exit": 0
+    },
+    {
+      "block": 7,
+      "bash_syntax_exit": 0
+    },
+    {
+      "block": 8,
+      "bash_syntax_exit": 0
+    },
+    {
+      "block": 9,
+      "bash_syntax_exit": 0
+    },
+    {
+      "block": 10,
+      "bash_syntax_exit": 0
+    }
+  ],
+  "embedded_python_syntax": "passed",
+  "experiment_scheduler_names": [
+    "smoke",
+    "baseline_v1"
+  ],
+  "scope": "syntax/configuration validation only; no Slurm jobs, GPU inference, Docker, downloads, or services executed",
+  "source_file": "docs/victor-rust-kv-quickstart.md",
+  "source_sha256": "1ed299a9aaff892fb63f371f14bc6a648e6bc37ec0ffe2ecf592002b8fcbd761"
+}
