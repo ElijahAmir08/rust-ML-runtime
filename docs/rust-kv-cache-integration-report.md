@@ -16,18 +16,38 @@ report are CPU component and manager-workflow results, not inference speedups.
 
 ## Starting point and isolation
 
-The parent feature branch is `feature/rust-kv-cache-manager`, based on `main`
-commit `edb037312f9e828a958ba0eb111db4f90ec62ef4`. A read-only remote check on
-December 7 confirmed that GitHub's `main` matched that commit. The vLLM feature
-branch has the same name and starts at
+The implementation was developed on local branch
+`feature/rust-kv-cache-manager`, based on parent `main` commit
+`edb037312f9e828a958ba0eb111db4f90ec62ef4`. A read-only remote check on
+December 7 confirmed that GitHub's `main` matched that commit. The original
+vLLM feature branch used the same name and started at
 `a26e8dc7ff2111a005144d775ecf9cebf56c45b2`.
 
 Both original working trees were clean. Separate checkouts were created in the
 ChatGPT workspace, sharing existing local Git objects rather than downloading
 another vLLM history. The Desktop working trees, `main`, and `finalizing-report`
-were not switched or edited. No remote commits, pushes, merges, or pull requests
-were created. Previous FIFO implementations, tests, figures, logs, and saved
-results remain unchanged.
+were not switched or edited. During the initial December 7 implementation,
+no remote branches were pushed and no pull requests were created. Previous FIFO
+implementations, tests, figures, logs, and saved results remain unchanged.
+
+On December 8, the review publication was prepared on parent branch
+`codex/rust-kv-cache-manager`, starting from `finalizing-report` at `7384c64`
+and merging the complete Rust feature history through `85b00a0`. The vLLM
+companion branch, `codex/vllm-rust-kv-cache-manager`, uses merge commit
+`5fa5d20152deb8ef97cb066e54ed74348eba9d0a`, combining the original Rust commit
+`374fdcd41cd38ff73b3406ee3305cc189bc4f075` with Victor's newer metrics work at
+`6257033`. The review setup uses `ElijahAmir08/rust-ML-runtime` for both histories,
+with separate root directory trees. The companion vLLM branch was pushed there
+on December 8. The feature's submodule URL points to that repository and remains
+pinned by its recorded vLLM commit.
+
+The December 7 CPU datasets retain their original source and binary hashes;
+they were not retimed or rewritten for this publication merge. Merging newer
+source and making it available for review do not establish an inference
+improvement. After the publication merge, the 15 Rust tests and 46 limited CPU
+source-harness checks were rerun and passed; Ruff also passed. Normal vLLM
+package tests and GPU inference remain unverified. The current checkout
+instructions are in the [partner quickstart](victor-rust-kv-quickstart.md).
 
 ## Why replace the pool together
 

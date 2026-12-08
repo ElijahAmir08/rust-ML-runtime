@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-08",
+  "parent_branch": "codex/rust-kv-cache-manager",
+  "parent_base": "7384c649ece317bdb60336626ede4a26db09215c",
+  "vllm_branch": "codex/vllm-rust-kv-cache-manager",
+  "vllm_commit": "5fa5d20152deb8ef97cb066e54ed74348eba9d0a",
+  "vllm_victor_base": "6257033af479391c6e5f60f25d8f5c5e31b161d1",
+  "tests_rerun": {
+    "native_rust": 15,
+    "limited_cpu_source_harness": 46
+  },
+  "lint": "Ruff check and format passed on the 15 Python implementation/test files",
+  "runbook_bash_blocks_syntax_checked": 12,
+  "embedded_python_blocks_parsed": 1,
+  "normal_vllm_and_gpu_inference": "not verified",
+  "source_of_saved_benchmarks": "December 7 source and binary hashes are retained; not remeasured for the publication merge"
+}

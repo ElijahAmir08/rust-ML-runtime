@@ -5,8 +5,11 @@ checkout. It replaces the pool inside vLLM's existing Python cache manager when
 `VLLM_KV_CACHE_BACKEND=rust`. Python is the default.
 
 For Victor's existing GPU and Grafana workflow, start with the
-[partner quickstart](../docs/victor-rust-kv-quickstart.md). It includes bundle
-import, environment checks, tests, matched workload runs, and dashboard commands.
+[partner quickstart](../docs/victor-rust-kv-quickstart.md). It includes the GitHub
+review checkout, historical offline bundle import, environment checks, tests,
+matched workload runs, and dashboard commands. The parent review branch is
+`codex/rust-kv-cache-manager`; its pinned vLLM history is hosted on the same
+repository's separate `codex/vllm-rust-kv-cache-manager` companion branch.
 
 Rust owns free-block order, reference counts, cached hashes, and duplicate-hash
 lookup order. Python keeps request mappings and scheduling decisions. Canonical

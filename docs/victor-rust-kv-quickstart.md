@@ -11,7 +11,78 @@ passed in the target environment yet. Run the gates below before a long job.
 The CPU measurements do not guarantee an inference improvement; the warm
 one-block manager case was slightly slower with Rust.
 
-## 1. Keep the existing working installation
+## 1. Get the published branch in the working installation
+
+The project branch is `codex/rust-kv-cache-manager`. It includes the current
+`finalizing-report` history and the completed Rust feature. The vLLM source is
+on `codex/vllm-rust-kv-cache-manager` in the same GitHub repository, since the
+existing `vcnardi524/vllm` fork denied write access. These branches have different
+root trees: use the project branch at the project root and let the submodule
+checkout select the vLLM commit. Do not switch the project root to the companion
+vLLM branch. No new repository or fork is needed.
+
+For the existing GPU installation, replace these paths and use a fresh local
+review-branch name. Run this procedure **or** the offline bundle procedure in
+section 2, then continue at section 3.
+
+```bash
+export REPO=/ABSOLUTE/PATH/TO/rust-ML-runtime
+export MODEL=/ABSOLUTE/PATH/TO/local/Qwen2.5-7B-Instruct
+export REVIEW_BRANCH=review/rust-kv-cache-victor-20261208
+(
+    set -euo pipefail
+    test -d "$REPO/vllm/vllm"
+    if [ -n "$(git -C "$REPO" status --porcelain --untracked-files=normal)" ] ||
+       [ -n "$(git -C "$REPO/vllm" status --porcelain --untracked-files=normal)" ]; then
+        echo "STOP: preserve and review the existing working-tree changes first."
+        exit 1
+    fi
+    if git -C "$REPO" show-ref --verify --quiet "refs/heads/$REVIEW_BRANCH"; then
+        echo "STOP: choose a fresh REVIEW_BRANCH or inspect the existing branch."
+        exit 1
+    fi
+    BACKUP="backup/before-rust-kv-$(date -u +%Y%m%dT%H%M%SZ)"
+    git -C "$REPO" branch "$BACKUP" HEAD
+    git -C "$REPO/vllm" branch "$BACKUP" HEAD
+    printf 'Starting commits preserved on %s in both repositories.\n' "$BACKUP"
+    git -C "$REPO" fetch --no-tags --no-recurse-submodules \
+        https://github.com/ElijahAmir08/rust-ML-runtime.git \
+        refs/heads/codex/rust-kv-cache-manager:refs/remotes/kv-review/project
+    git -C "$REPO" -c submodule.recurse=false switch -c "$REVIEW_BRANCH" \
+        refs/remotes/kv-review/project
+    git -C "$REPO" submodule sync -- vllm
+    git -C "$REPO" submodule update --init --recursive -- vllm
+    test "$(git -C "$REPO" rev-parse HEAD:vllm)" = \
+         "$(git -C "$REPO/vllm" rev-parse HEAD)"
+    git -C "$REPO" log -1 --oneline
+    git -C "$REPO/vllm" log -1 --oneline
+    git -C "$REPO" status --short
+)
+```
+
+`submodule sync` changes this checkout's vLLM `origin` URL to the class
+repository's companion history. `submodule update` checks out the exact commit
+recorded by the project, usually with a detached HEAD; that is expected. Do not
+use `submodule update --remote`, which would follow a moving branch instead.
+The original branches and ignored GPU build artifacts are preserved. If a
+command fails, inspect the checkout before continuing; do not force it.
+
+For a separate source-only checkout, a shallow recursive clone is sufficient:
+
+```bash
+git clone --depth 1 --single-branch --branch codex/rust-kv-cache-manager \
+    --recurse-submodules --shallow-submodules \
+    https://github.com/ElijahAmir08/rust-ML-runtime.git rust-ML-runtime-rust-kv
+cd rust-ML-runtime-rust-kv
+git submodule status
+```
+
+This clone contains source, tests, documentation, and saved CPU results. It
+still needs a supported Linux GPU environment, compiled vLLM libraries, cached
+model, Rust toolchain, and the release extension built in section 3. For GPU
+tests, the existing working installation is usually easier.
+
+## 2. Alternative: import the December 7 offline package
 
 Use the existing class repository, its initialized `vllm/` submodule, and the
 existing working Linux CUDA/PyTorch environment. Do not create a fresh checkout
@@ -60,7 +131,7 @@ packaging-only commit stores this ZIP in the feature branch. Keeping that later
 commit out of its own bundle avoids a self-reference; it does not omit runtime
 code or test instructions. `manifest.json` records the exact payload commits.
 
-## 2. Import the two local feature histories safely
+### Import the two local feature histories safely
 
 The bundles need the existing parent history and initialized vLLM history. The
 parent base is `edb037312f9e828a958ba0eb111db4f90ec62ef4`; the vLLM base is
@@ -120,8 +191,10 @@ Both repositories should now be on the new review branch, with the parent
 pointing to the imported vLLM commit. `main` and any earlier feature branches are
 not modified. If a command failed partway
 through, stop and inspect the branches; do not force the remaining commands.
-Publishing either branch remains a separate team decision. The bundles are not
-evidence that the submodule commit has been published remotely.
+These bundles are the original December 7 snapshot. They do not include the
+December 8 merge of `finalizing-report`, Victor's added metrics, or the GitHub
+checkout instructions above. Use section 1 for the current published branch;
+the bundle procedure remains available for reproducing the original CPU study.
 
 ## 3. Build the Linux extension in the server's environment
 

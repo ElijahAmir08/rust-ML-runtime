@@ -1,4 +1,4 @@
 [submodule "vllm"]
 	path = vllm
-	url = https://github.com/vcnardi524/vllm.git
-	branch = v0181-v100
+	url = https://github.com/ElijahAmir08/rust-ML-runtime.git
+	branch = codex/vllm-rust-kv-cache-manager

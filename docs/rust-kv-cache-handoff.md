@@ -1,98 +1,96 @@
-# Local Rust KV-cache feature handoff
+# Rust KV-cache review handoff
 
-Both repositories use `feature/rust-kv-cache-manager`. The implementation is
-local only. No branch has been pushed, merged, or submitted as a pull request.
+Use parent review branch `codex/rust-kv-cache-manager`. Its `vllm/` submodule
+records commit `5fa5d20152deb8ef97cb066e54ed74348eba9d0a` from companion branch
+`codex/vllm-rust-kv-cache-manager` in the same GitHub repository:
+
+```text
+https://github.com/ElijahAmir08/rust-ML-runtime.git
+```
+
+These are two independent Git histories with different root directory trees.
+The parent branch contains the class project; the companion branch contains
+the vLLM tree. Do not merge the companion branch into the parent project.
+Publishing rights to Victor's fork were unavailable, so the existing class
+repository hosts the companion history without creating another repository
+or fork. The companion commit was pushed there on December 8.
 
 Victor should follow the [partner quickstart](victor-rust-kv-quickstart.md) for
-the exact build, test, Slurm, local GPU, and Grafana commands.
+the safe existing-checkout procedure, Linux build, tests, Slurm, local GPU, and
+Grafana commands. Keep the working CUDA/PyTorch installation and its ignored
+vLLM build artifacts. A fresh source clone does not supply those artifacts.
 
-The isolated checkout is under the ChatGPT workspace. It shares original local
-Git objects; keep the source repositories until transferring the portable
-bundles. The bundles are independent transfer artifacts containing the new
-commits, with the existing base revisions as prerequisites.
+## Source history
 
-## Revisions
-
-| Repository | Base | Implementation commit |
+| Stage | Parent project | vLLM |
 | --- | --- | --- |
-| Parent project | `edb037312f9e828a958ba0eb111db4f90ec62ef4` | `97922ced770782bd1d9afbf35c192e3a6dee0ce2` |
-| vLLM submodule | `a26e8dc7ff2111a005144d775ecf9cebf56c45b2` | `374fdcd41cd38ff73b3406ee3305cc189bc4f075` |
+| Original development base | `edb037312f9e828a958ba0eb111db4f90ec62ef4` | `a26e8dc7ff2111a005144d775ecf9cebf56c45b2` |
+| First Rust implementation | `97922ced770782bd1d9afbf35c192e3a6dee0ce2` | `374fdcd41cd38ff73b3406ee3305cc189bc4f075` |
+| December 8 review preparation | Started at `finalizing-report` commit `7384c64`, merging the complete feature through `85b00a0` | `5fa5d20152deb8ef97cb066e54ed74348eba9d0a`, merging Rust work and Victor's metrics commit `6257033` |
 
-A subsequent parent commit contains this report and measured results. The
-archive's manifest records the final parent tip, full changed-file list, hashes,
-and bundle contents without requiring a document to contain its own commit ID.
+The review changes are on separate branches; `main` and `finalizing-report`
+were not reset or merged into. The December 7 measured datasets and their
+source/binary hashes remain unchanged. They describe the recorded implementation
+versions, rather than a new performance measurement of the publication merge.
 
-The parent feature records the vLLM implementation commit above. That commit is
-not yet available to an instructor from GitHub. Do not publish or submit the
-parent feature as reproducible until its submodule commit has been published
-and its retrieval verified. Main still records the previous submodule revision.
+## Retrieve the review source
 
-## Review and local validation
+For a separate source-only review checkout, choose a new destination directory:
+
+```bash
+git clone --single-branch --branch codex/rust-kv-cache-manager \
+    --recurse-submodules https://github.com/ElijahAmir08/rust-ML-runtime.git \
+    rust-ML-runtime-rust-kv-review
+cd rust-ML-runtime-rust-kv-review
+git submodule status
+git -C vllm rev-parse HEAD
+git ls-tree HEAD vllm
+```
+
+The submodule HEAD and parent gitlink must both identify
+`5fa5d20152deb8ef97cb066e54ed74348eba9d0a`. The companion branch carries vLLM's
+history, so retrieval is larger than the small parent project alone. The
+quickstart provides a shallow source-clone alternative and the safer workflow
+for Victor's existing GPU installation.
+
+Use `submodule update --init --recursive` for the recorded pin. Avoid
+`submodule update --remote`, which follows a tracking branch instead of the
+parent's recorded commit. Source retrieval does not establish that normal
+imports, CUDA artifacts, tests, or inference work on the receiving machine.
+
+## Validation and remaining work
 
 Start with the [integration report](rust-kv-cache-integration-report.md) and
 [build/test guide](../rust_kv_cache/README.md). The six primary CPU datasets and
 test records are under
 [`benchmarks/results/rust-kv-cache`](../benchmarks/results/rust-kv-cache/).
 
-Completed checks: 15 Rust tests, 46 limited CPU source-harness checks, and 44
-legacy FIFO checks. Normal vLLM test collection and GPU inference have not
-passed. The source harness is not a replacement for those checks.
+Recorded December 7 checks passed: 15 Rust tests, 46 limited CPU source-harness
+checks, and 44 legacy FIFO checks. After the December 8 vLLM merge, the 15 Rust
+tests and 46 limited CPU checks were rerun and passed, and Ruff passed. These
+reruns are not additional distinct test groups. Normal vLLM package tests and
+V100 inference remain unverified; the source harness does not replace them.
 
-Standard pre-commit hooks are installed in the isolated repositories. Local
-commits used an installed-tool offline hook running Ruff checks and formatting;
-the full upstream hook/mypy suite was not run. Rust formatting and Clippy checks
-were run separately. Commit messages retain AI-assistance attribution and use
-the configured Git identity. Team review is still required before publication.
+Local commits retain AI-assistance attribution. Installed-tool offline hooks ran
+Ruff checks and formatting; the full upstream pre-commit/mypy suite was not run.
+Rust formatting and Clippy were checked separately. Team review and target
+environment validation are still needed before merge or submission claims.
 
-## Transfer the commits without publishing
+Normal vLLM collection on the Windows/Python 3.14 host stopped at missing `gguf`.
+Its network-backed installation was blocked by automatic approval review during
+the earlier local session. No workaround was attempted. A supported platform,
+Python version, existing CUDA/PyTorch environment, and V100 testing remain
+necessary; installing one dependency alone would not establish compatibility.
 
-The handoff contains `parent-feature.bundle` and `vllm-feature.bundle`. On a
-machine already containing the class repository and its initialized vLLM base,
-verify each bundle before importing. Substitute the actual bundle paths:
+## Historical offline package
 
-```bash
-git bundle verify /path/to/parent-feature.bundle
-git -C vllm bundle verify /path/to/vllm-feature.bundle
-git fetch /path/to/parent-feature.bundle feature/rust-kv-cache-manager:feature/rust-kv-cache-manager
-git -C vllm fetch /path/to/vllm-feature.bundle feature/rust-kv-cache-manager:feature/rust-kv-cache-manager
-```
+The [December 7 ZIP](../handoff/rust-kv-cache/README.md) is preserved unchanged.
+Its parent payload is `382c1b5a1ac831f01a865ea4621b556ae9f4d919` and its vLLM
+payload is `374fdcd41cd38ff73b3406ee3305cc189bc4f075`. Its manifest records those
+creation-time commits, not the latest review branch tip.
 
-These commands create local feature refs and do not switch the current working
-tree. If a feature branch already exists, inspect it before importing; do not
-force-update it. Once the working trees are clean and reviewed, switch to the
-feature branches in the parent and submodule. Avoid `submodule update --remote`,
-which follows the configured tracking branch rather than the recorded feature
-commit. No main branch or uncommitted work needs to be reset.
-
-Build the Rust extension inside the target supported Linux vLLM environment.
-Keep the working CUDA/PyTorch installation and verify that imports resolve to
-the modified vLLM source. Do not copy the local Windows `.pyd` to Linux.
-
-## Publication order, only after approval
-
-1. Review the code and run the normal-import tests and inference smoke test in
-   the target environment. Record actual outcomes and remaining limitations.
-2. Have a maintainer with write access publish the vLLM feature branch to the
-   existing `vcnardi524/vllm` fork. Do not create another repository or fork.
-3. Verify that the published branch points to
-   `374fdcd41cd38ff73b3406ee3305cc189bc4f075`, and that an instructor can fetch
-   that commit without relying on the local object store.
-4. Verify the parent gitlink with `git ls-tree HEAD vllm`. It must identify the
-   published submodule commit. The feature's `.gitmodules` fetch URL uses HTTPS
-   so reading a public fork does not require SSH credentials.
-5. Only then publish the parent feature branch. Test a fresh recursive checkout
-   before treating the handoff as externally reproducible. Merging remains a
-   separate review decision.
-
-No commands in this section were executed against remote repositories during
-this implementation effort.
-
-## Remaining environment approval
-
-Normal vLLM collection stopped at missing `gguf`. Automatic approval review
-rejected its network-backed installation, citing the earlier local-only scope,
-including after the current task's installation permission was supplied. No
-installation workaround was attempted. Further downloads require explicit
-approval if local setup is to continue. A supported Python/platform and the
-target V100 environment are also needed; installing that package alone does
-not establish inference compatibility.
+The bundles remain useful for reproducing that earlier snapshot. They do not
+contain the December 8 merge with Victor's newer metrics work or the later
+GitHub checkout instructions. Follow the current quickstart for the review
+branches. Do not overwrite the old ZIP or measured results to make their
+metadata appear current.

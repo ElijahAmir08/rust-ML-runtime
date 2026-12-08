@@ -18,8 +18,15 @@ Python remains the default. The implementation has local CPU correctness and
 benchmark coverage; normal vLLM tests and V100 inference remain unverified.
 See the [integration report](docs/rust-kv-cache-integration-report.md) and
 [build/test guide](rust_kv_cache/README.md) for scope, results, and reproduction.
-The [Victor quickstart](docs/victor-rust-kv-quickstart.md) gives the exact transfer,
-GPU validation, workload, and Grafana steps.
-The [complete partner package](handoff/rust-kv-cache/README.md) contains the
-downloadable ZIP and both local feature histories.
+For GitHub review, use the parent branch
+[`codex/rust-kv-cache-manager`](https://github.com/ElijahAmir08/rust-ML-runtime/tree/codex/rust-kv-cache-manager).
+Its pinned vLLM submodule uses the independent vLLM history on the same
+repository's [`codex/vllm-rust-kv-cache-manager`](https://github.com/ElijahAmir08/rust-ML-runtime/tree/codex/vllm-rust-kv-cache-manager)
+companion branch. The two branches have different root directory trees; do not
+merge the companion branch into the parent project.
+
+The [Victor quickstart](docs/victor-rust-kv-quickstart.md) gives the checkout,
+GPU validation, workload, and Grafana steps. The
+[December 7 partner package](handoff/rust-kv-cache/README.md) remains available
+as a historical offline snapshot; it predates the December 8 publication merge.
 
