@@ -193,6 +193,10 @@ class RustBlockPool(BlockPool):
             ) from error
         if API_VERSION != 2:
             raise RuntimeError("Rust KV V2 requires a rebuilt API_VERSION=2 extension")
+        if not callable(getattr(NativeBlockPool, "cached_prefix_bytes", None)):
+            raise RuntimeError(
+                "Rebuild the V2 extension to include cached_prefix_bytes"
+            )
         self.num_gpu_blocks = num_gpu_blocks
         self.enable_caching = enable_caching
         self.hash_block_size = hash_block_size
@@ -257,6 +261,11 @@ class RustBlockPool(BlockPool):
         limit = min(max_blocks, len(block_hashes))
         if limit <= 0:
             return tuple([] for _ in group_ids)
+        if type(block_hashes) is list and len(group_ids) == 1 and limit > 1:
+            # Borrow the Python bytes inside one native scan. A first miss
+            # stops before copying or inspecting the rest of a cold prefix.
+            ids = self._native.cached_prefix_bytes(block_hashes, limit, group_ids[0])
+            return ([self.blocks[i] for i in ids],)
         if len(group_ids) == 1:
             first = self._native.first_cached(block_hashes[0], group_ids[0])
             if first is None:

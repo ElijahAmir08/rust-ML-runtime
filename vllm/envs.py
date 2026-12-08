@@ -119,6 +119,7 @@ if TYPE_CHECKING:
     VLLM_ROCM_SHUFFLE_KV_CACHE_LAYOUT: bool = False
     VLLM_ENABLE_V1_MULTIPROCESSING: bool = True
     VLLM_KV_CACHE_BACKEND: str = "python"
+    VLLM_KV_CACHE_ATTESTATION_DIR: str | None = None
     VLLM_LOG_BATCHSIZE_INTERVAL: float = -1
     VLLM_DISABLE_COMPILE_CACHE: bool = False
     Q_SCALE_CONSTANT: int = 200
@@ -483,6 +484,7 @@ def _get_kv_cache_backend() -> str:
 environment_variables: dict[str, Callable[[], Any]] = {
     # Experimental CPU bookkeeping only; GPU tensors and kernels are unchanged.
     "VLLM_KV_CACHE_BACKEND": _get_kv_cache_backend,
+    "VLLM_KV_CACHE_ATTESTATION_DIR": lambda: os.getenv("VLLM_KV_CACHE_ATTESTATION_DIR"),
     # ================== Installation Time Env Vars ==================
     # Target device of vLLM, supporting [cuda (by default),
     # rocm, cpu]
@@ -1783,6 +1785,7 @@ def compile_factors() -> dict[str, object]:
         "VLLM_WORKER_MULTIPROC_METHOD",
         "VLLM_ENABLE_V1_MULTIPROCESSING",
         "VLLM_KV_CACHE_BACKEND",
+        "VLLM_KV_CACHE_ATTESTATION_DIR",
         "VLLM_V1_OUTPUT_PROC_CHUNK_SIZE",
         "VLLM_CPU_KVCACHE_SPACE",
         "VLLM_CPU_MOE_PREPACK",

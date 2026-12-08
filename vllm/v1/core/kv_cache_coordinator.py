@@ -70,6 +70,11 @@ class KVCacheCoordinator(ABC):
         else:
             raise ValueError("VLLM_KV_CACHE_BACKEND must be python or rust")
 
+        if os.environ.get("VLLM_KV_CACHE_ATTESTATION_DIR"):
+            from vllm.v1.core.rust_kv_attestation import write_backend_attestation
+
+            write_backend_attestation(self.block_pool, backend)
+
         # Needs special handling for find_longest_cache_hit if eagle is enabled
         self.use_eagle = use_eagle
         self.single_type_managers = tuple(
