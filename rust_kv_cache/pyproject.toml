@@ -1,0 +1,12 @@
+[build-system]
+requires = ["maturin>=1.16,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "rust-kv-cache"
+requires-python = ">=3.10"
+dynamic = ["version"]
+description = "Experimental persistent block bookkeeping for the CMPSC 263 vLLM study"
+
+[tool.maturin]
+module-name = "_rust_kv_cache"

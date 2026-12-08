@@ -1,0 +1,21 @@
+{
+  "final_runs": [
+    "pool-final-1",
+    "pool-final-2",
+    "manager-final-1",
+    "manager-final-2",
+    "manager-short-1",
+    "manager-short-2"
+  ],
+  "raw_rows": 2112,
+  "summary_rows": 192,
+  "native_binary": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-implementation-2026-12-07\\.venv\\Lib\\site-packages\\_rust_kv_cache\\_rust_kv_cache.cp314-win_amd64.pyd",
+  "native_sha256": "98aacf1c95edc8ad6dd17a27ac305a30feb51900bdb6addcf21b01387eca51ac",
+  "source_hashes_verified": true,
+  "statistics_recomputed": "nine measured trials, medians and inclusive Q1/Q3 agree",
+  "manager_ratio_min": 0.9819077355019847,
+  "manager_ratio_max": 1.3138998311761396,
+  "manager_comparisons": 16,
+  "rust_lower_median_count": 14,
+  "scope": "limited CPU source harness, not inference"
+}
