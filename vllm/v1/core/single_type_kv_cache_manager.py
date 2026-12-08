@@ -468,6 +468,9 @@ class FullAttentionManager(SingleTypeKVCacheManager):
 
     def get_num_common_prefix_blocks(self, running_request_id: str) -> int:
         blocks = self.req_to_blocks[running_request_id]
+        native_count = getattr(self.block_pool, "common_prefix_count", None)
+        if native_count is not None:
+            return native_count(blocks, len(self.req_to_blocks))
         num_common_blocks = 0
         for block in blocks:
             if block.ref_cnt == len(self.req_to_blocks):
