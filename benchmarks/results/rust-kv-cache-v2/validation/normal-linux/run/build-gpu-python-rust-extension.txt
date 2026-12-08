@@ -1,0 +1,28 @@
+COMMAND: ["/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/bin/python", "-m", "maturin", "develop", "--uv", "--release", "--locked", "--manifest-path", "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/rust_kv_cache/Cargo.toml", "--features", "pyo3/extension-module"]
+🐍 Found CPython 3.12 at /home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/bin/python
+🔗 Found pyo3 bindings
+   Compiling target-lexicon v0.13.6
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling heck v0.5.0
+   Compiling once_cell v1.21.4
+   Compiling pyo3-build-config v0.29.3
+   Compiling pyo3-ffi v0.29.3
+   Compiling pyo3 v0.29.3
+   Compiling syn v2.0.119
+   Compiling pyo3-macros-backend v0.29.3
+   Compiling pyo3-macros v0.29.3
+   Compiling rust_kv_cache v0.2.0 (/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/rust_kv_cache)
+warning: linker stderr: ignoring deprecated linker optimization setting '1'
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+warning: `rust_kv_cache` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 32.27s
+📦 Built wheel for CPython 3.12 to /home/mitch/codex-rust-kv-v2-20261208/gpu/tmp/.tmpbOr8dU/rust_kv_cache-0.2.0-cp312-cp312-linux_x86_64.whl
+✏️ Setting installed package as editable
+🛠 Installed rust-kv-cache-0.2.0
+
+EXIT CODE: 0

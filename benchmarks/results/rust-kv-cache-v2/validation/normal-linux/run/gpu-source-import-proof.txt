@@ -1,0 +1,4 @@
+COMMAND: ["/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/bin/python", "-B", "-c", "import vllm, torch, _rust_kv_cache as n; import vllm._C as c; from vllm.v1.core.kv_cache_manager import KVCacheManager; print(vllm.__file__, vllm.__version__, c.__file__, n.__file__, n.API_VERSION, n.BUILD_PROFILE); assert n.API_VERSION==2 and n.BUILD_PROFILE=='release'"]
+/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/__init__.py 0.18.1.dev13+ga26e8dc7f /mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/_C.abi3.so /home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/_rust_kv_cache/__init__.py 2 release
+
+EXIT CODE: 0

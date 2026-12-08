@@ -1,0 +1,38 @@
+COMMAND: ["/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/bin/python", "-B", "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/rust_kv_cache/benchmark_inference.py", "--backend", "rust", "--model", "/home/mitch/codex-rust-kv-v2-20261208/gpu/tiny-random-qwen2", "--prompt-lengths", "16", "48", "--requests", "2", "--output-tokens", "8", "--max-model-len", "128", "--gpu-memory-utilization", "0.2", "--num-gpu-blocks-override", "64", "--attention-backend", "TRITON_ATTN", "--warmups", "1", "--trials", "3", "--output", "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T193044Z-90496c/benchmark-driver-rust", "--compare-to", "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T193044Z-90496c/benchmark-driver-python/outputs.json"]
+INFO 12-08 11:33:37 [utils.py:233] non-default args: {'dtype': 'float16', 'seed': 263, 'max_model_len': 128, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.2, 'max_num_seqs': 2, 'disable_log_stats': True, 'enforce_eager': True, 'num_gpu_blocks_override': 64, 'attention_backend': 'TRITON_ATTN', 'model': '/home/mitch/codex-rust-kv-v2-20261208/gpu/tiny-random-qwen2'}
+WARNING 12-08 11:33:37 [arg_utils.py:1352] The global random seed is set to 263. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+INFO 12-08 11:33:37 [model.py:533] Resolved architecture: Qwen2ForCausalLM
+INFO 12-08 11:33:37 [model.py:1917] Downcasting torch.float32 to torch.float16.
+INFO 12-08 11:33:37 [model.py:1582] Using max model len 128
+INFO 12-08 11:33:37 [scheduler.py:231] Chunked prefill is enabled with max_num_batched_tokens=256.
+INFO 12-08 11:33:37 [vllm.py:775] Asynchronous scheduling is enabled.
+WARNING 12-08 11:33:37 [vllm.py:809] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+WARNING 12-08 11:33:37 [vllm.py:820] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+INFO 12-08 11:33:43 [vllm.py:985] Cudagraph is disabled under eager mode
+INFO 12-08 11:33:43 [compilation.py:289] Enabled custom fusions: norm_quant, act_quant
+INFO 12-08 11:33:43 [core.py:103] Initializing a V1 LLM engine (v0.18.1.dev13+ga26e8dc7f) with config: model='/home/mitch/codex-rust-kv-v2-20261208/gpu/tiny-random-qwen2', speculative_config=None, tokenizer='/home/mitch/codex-rust-kv-v2-20261208/gpu/tiny-random-qwen2', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=128, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=263, served_model_name=/home/mitch/codex-rust-kv-v2-20261208/gpu/tiny-random-qwen2, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'splitting_ops': [], 'compile_mm_encoder': False, 'compile_sizes': [], 'compile_ranges_endpoints': [256], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+WARNING 12-08 11:33:51 [interface.py:525] Using 'pin_memory=False' as WSL is detected. This may slow down the performance.
+INFO 12-08 11:33:51 [parallel_state.py:1395] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://172.18.67.238:55395 backend=nccl
+INFO 12-08 11:33:51 [parallel_state.py:1717] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+INFO 12-08 11:33:53 [gpu_model_runner.py:4481] Starting to load model /home/mitch/codex-rust-kv-v2-20261208/gpu/tiny-random-qwen2...
+INFO 12-08 11:33:53 [cuda.py:257] Using AttentionBackendEnum.TRITON_ATTN backend.
+
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00, 190.04it/s]
+
+INFO 12-08 11:33:53 [default_loader.py:384] Loading weights took 0.01 seconds
+INFO 12-08 11:33:54 [gpu_model_runner.py:4566] Model loading took 0.0 GiB memory and 0.158248 seconds
+INFO 12-08 11:33:55 [gpu_worker.py:456] Available KV cache memory: 2.14 GiB
+INFO 12-08 11:33:55 [kv_cache_utils.py:826] Overriding num_gpu_blocks=280868 with num_gpu_blocks_override=64
+INFO 12-08 11:33:55 [kv_cache_utils.py:1316] GPU KV cache size: 1,024 tokens
+INFO 12-08 11:33:55 [kv_cache_utils.py:1321] Maximum concurrency for 128 tokens per request: 8.00x
+INFO 12-08 11:33:56 [core.py:281] init engine (profile, create kv cache, warmup model) took 1.82 seconds
+INFO 12-08 11:33:56 [llm.py:391] Supported tasks: ('generate',)
+Verified pool: vllm.v1.core.rust_block_pool.RustBlockPool
+passed exact token-ID comparison
+Saved real inference results to /mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T193044Z-90496c/benchmark-driver-rust
+No TTFT, inter-token latency, or GPU idle percentage is inferred from batch timings.
+[rank0]:[W1208 11:33:56.453421955 ProcessGroupNCCL.cpp:1553] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+
+EXIT CODE: 0

@@ -1,5 +1,8 @@
 # Rust-backed KV-cache bookkeeping for vLLM
 
+This report records V1. See the [V2 report](rust-kv-cache-v2-report.md) and
+[V2 morning guide](VICTOR-RUST-KV-V2-MORNING.md) for the current V2 work.
+
 **Project:** Analyzing Rust and vLLM for Inference Optimization  
 **Team:** Elijah-Amir Hodges and Victor Nardi  
 **Course:** UCSB CMPSC 263 — Runtime Systems  

@@ -1,0 +1,42 @@
+{
+  "scope": "V2 validation; local CUDA random-model correctness, no V100/7B serving speedup",
+  "native_rust": {
+    "windows_passed": 20,
+    "linux_passed": 20
+  },
+  "windows_python": {
+    "run": 87,
+    "passed": 86,
+    "skipped": 1,
+    "skip": "Linux-only Bash runner check"
+  },
+  "linux_orchestration": {
+    "passed": 29,
+    "skipped": 0
+  },
+  "normal_vllm": {
+    "new_backend_tests": 18,
+    "original_python_prefix": 49,
+    "original_python_blocks_free_queue": 7,
+    "supported_original_rust_manager": 12,
+    "test_executions_passed": 86,
+    "skipped": 0
+  },
+  "gpu_local": {
+    "status": "passed",
+    "gpu": "RTX 2080 Ti",
+    "model": "tiny RANDOM Qwen2",
+    "python_rust_token_ids": "exact match",
+    "repeat_cached_tokens": [
+      32,
+      32
+    ],
+    "final_free_blocks": 63,
+    "pool_capacity": 64,
+    "published_helper": "passed",
+    "actual_benchmark_inference_driver": "passed Python/Rust CLI comparison"
+  },
+  "target_v100_qwen7b_http_grafana": "not run",
+  "lint": "Rust fmt/Clippy and Ruff checks passed",
+  "initial_environment_failures": "Preserved; resolved missing Python headers, Python shared-library discovery, Zig exact CUDA library linking, and CRLF shell-script checkout"
+}

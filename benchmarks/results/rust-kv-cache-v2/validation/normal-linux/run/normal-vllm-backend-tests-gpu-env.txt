@@ -1,0 +1,28 @@
+COMMAND: ["/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/bin/python", "-B", "-m", "pytest", "-s", "--noconftest", "-p", "no:cacheprovider", "-q", "-rA", "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_rust_block_pool.py", "--junitxml", "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T190422Z-74322e/normal-tests.xml"]
+...............WARNING 12-08 11:05:31 [block_pool.py:455] Failed to reset prefix cache because some blocks (3) are not freed yet
+INFO 12-08 11:05:31 [block_pool.py:472] Successfully reset prefix cache
+...
+==================================== PASSES ====================================
+- generated xml file: /mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T190422Z-74322e/normal-tests.xml -
+=========================== short test summary info ============================
+PASSED vllm/tests/v1/core/test_rust_block_pool.py::test_manager_allocate_free_matches_python[False]
+PASSED vllm/tests/v1/core/test_rust_block_pool.py::test_manager_allocate_free_matches_python[True]
+PASSED vllm/tests/v1/core/test_rust_block_pool.py::test_prefix_sharing_and_recomputation_match_python
+PASSED vllm/tests/v1/core/test_rust_block_pool.py::test_compound_prefix_lookup_stops_at_missing_hash
+PASSED vllm/tests/v1/core/test_rust_block_pool.py::test_unsupported_rust_settings_fail_before_use[flags0]
+PASSED vllm/tests/v1/core/test_rust_block_pool.py::test_unsupported_rust_settings_fail_before_use[flags1]
+PASSED vllm/tests/v1/core/test_rust_block_pool.py::test_unsupported_rust_settings_fail_before_use[flags2]
+PASSED vllm/tests/v1/core/test_rust_block_pool.py::test_unsupported_rust_settings_fail_before_use[flags3]
+PASSED vllm/tests/v1/core/test_rust_block_pool.py::test_default_backend_is_original_python
+PASSED vllm/tests/v1/core/test_rust_block_pool.py::test_backend_flag_is_registered_and_validated
+PASSED vllm/tests/v1/core/test_rust_block_pool.py::test_real_request_decode_hashes_cross_block_boundaries[False]
+PASSED vllm/tests/v1/core/test_rust_block_pool.py::test_real_request_decode_hashes_cross_block_boundaries[True]
+PASSED vllm/tests/v1/core/test_rust_block_pool.py::test_free_cached_prefix_hits_are_reserved_before_new_allocation
+PASSED vllm/tests/v1/core/test_rust_block_pool.py::test_prompt_logprobs_request_skips_existing_prefix_cache
+PASSED vllm/tests/v1/core/test_rust_block_pool.py::test_lookahead_slots_are_not_cached_as_finalized_tokens
+PASSED vllm/tests/v1/core/test_rust_block_pool.py::test_reset_only_succeeds_after_actual_requests_are_freed
+PASSED vllm/tests/v1/core/test_rust_block_pool.py::test_actual_manager_records_selected_pool_attestation[python]
+PASSED vllm/tests/v1/core/test_rust_block_pool.py::test_actual_manager_records_selected_pool_attestation[rust]
+18 passed in 16.41s
+
+EXIT CODE: 0

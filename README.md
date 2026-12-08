@@ -13,6 +13,18 @@ including Python/Rust conversion costs?
 
 ## Rust KV-cache prototype
 
+The V2 review branch is
+[`codex/rust-kv-cache-manager-v2`](https://github.com/ElijahAmir08/rust-ML-runtime/tree/codex/rust-kv-cache-manager-v2).
+Start with [Victor's V2 morning guide](docs/VICTOR-RUST-KV-V2-MORNING.md) for
+the release build, correctness gates, matching serving runs, and Grafana.
+The [V2 report](docs/rust-kv-cache-v2-report.md) explains the optimizations,
+measured CPU comparisons, and remaining inference validation.
+Its pinned vLLM source is on the same repository's
+`codex/vllm-rust-kv-cache-manager-v2` companion branch. Python is the default;
+Rust is selected with `VLLM_KV_CACHE_BACKEND=rust`.
+
+### V1 history
+
 An optional Rust-backed block pool is integrated into the pinned vLLM source.
 Python remains the default. The implementation has local CPU correctness and
 benchmark coverage; normal vLLM tests and V100 inference remain unverified.

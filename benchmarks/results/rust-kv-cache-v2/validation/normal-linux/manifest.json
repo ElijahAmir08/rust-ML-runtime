@@ -1,0 +1,282 @@
+{
+  "scope": "Model-free normal vLLM imports and real Request/KVCacheManager tests; not the optional source-import harness",
+  "test_executions_passed": 86,
+  "suites": [
+    {
+      "scope": "new_normal_integration",
+      "junit": "run/normal-tests.xml",
+      "tests": 18,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "scope": "original_python_prefix",
+      "junit": "run/original-tests/python-original-prefix.xml",
+      "tests": 49,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "scope": "original_python_blocks_free_list",
+      "junit": "run/original-tests/python-original-free-queue.xml",
+      "tests": 7,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "scope": "original_supported_rust_managers",
+      "junit": "run/original-tests/rust-original-supported-manager.xml",
+      "tests": 12,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "original_overall_run_exit_code": 1,
+  "original_overall_failure": "RuntimeError('tiny-random-inference-python failed; see /mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T190422Z-74322e/tiny-random-inference-python.txt')",
+  "gpu_model_inference_success_claimed_by_this_record": false,
+  "failure_detail": "The subsequent tiny random-model Python CUDA forward reached TRITON_ATTN then failed compiling a Triton launcher because Python.h was missing. A later retry separately encountered a Zig libcuda linker flag issue. These environment failures do not change the passing model-free test outcomes.",
+  "source_run": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\target\\normal-env\\gpu-logs\\20261208T190422Z-74322e",
+  "setup_run": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\target\\normal-env\\gpu-logs\\20261208T185905Z-d28e71",
+  "setup_overall_exit_code": 1,
+  "setup_completed_components": [
+    "Pinned CUDA Torch and runtime dependencies installed",
+    "Exact source-commit official vLLM wheel installed",
+    "Actual CUDA tensor execution passed on RTX2080Ti CC7.5",
+    "Generated wheel artifact provenance recorded"
+  ],
+  "setup_failure_detail": "Initial native build selected an incomplete migrated Rust toolchain. The run/ directory contains the subsequent successful release native build and real source import proof.",
+  "environment": {
+    "python": "CPython3.12.3",
+    "platform": "Ubuntu WSL2",
+    "torch": "2.10.0+cu129",
+    "cuda": "12.9",
+    "gpu": "NVIDIA GeForce RTX2080Ti",
+    "compute_capability": [
+      7,
+      5
+    ]
+  },
+  "compiled_vllm_source_base": "a26e8dc7ff2111a005144d775ecf9cebf56c45b2",
+  "wheel": {
+    "url": "https://wheels.vllm.ai/a26e8dc7ff2111a005144d775ecf9cebf56c45b2/vllm-0.18.1.dev13%2Bga26e8dc7f-cp38-abi3-manylinux_2_31_x86_64.whl",
+    "path": "/home/mitch/codex-rust-kv-v2-20261208/gpu/artifacts/vllm-0.18.1.dev13+ga26e8dc7f-cp38-abi3-manylinux_2_31_x86_64.whl",
+    "sha256": "66a8f69a91c05291aa5655e945010aa34c810b79dcbe6753b79320b9873bd61e",
+    "source_commit": "a26e8dc7ff2111a005144d775ecf9cebf56c45b2",
+    "bytes": 433216611
+  },
+  "actual_rust_manager_pool_records": 12,
+  "rust_selected_test_nodes": [
+    "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_prefill",
+    "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_decode",
+    "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_evict",
+    "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_hash_block_correct_reuse",
+    "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_computed_blocks_not_evicted",
+    "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_basic_prefix_caching_disabled",
+    "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_mm_prefix_caching",
+    "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_cache_key_salting",
+    "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_prefill_not_enough_free_blocks_with_computed_blocks",
+    "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_reset_prefix_cache",
+    "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_prefix_cache_stats_disabled"
+  ],
+  "rust_exclusions": [
+    "Direct Python BlockPool/map fixtures",
+    "Foreign noncanonical block fixtures",
+    "Hybrid/multigroup/sliding/Mamba",
+    "EAGLE/context parallelism",
+    "KV events/metrics collector",
+    "Different hash/attention block sizes"
+  ],
+  "recorded_runtime_source_hash_differences_from_current_checkout": {},
+  "source_helper_note": "Unchanged original-test selection helper and normal integration test source are copied for review. The bootstrap changed during subsequent environment debugging, so no current bootstrap is represented as an exact historical executed snapshot.",
+  "copied_files": [
+    {
+      "path": "run/build-gpu-python-rust-extension.txt",
+      "bytes": 1441,
+      "sha256": "67942dc794c251e67f32ee120c9e204b73130fa545de7fc0ecce1770bbeee5af"
+    },
+    {
+      "path": "run/create-random-model-fixture.txt",
+      "bytes": 307,
+      "sha256": "f3c7327c3429695ef52883f267eb150959ce88dc32e68d05e9851758ebb970f4"
+    },
+    {
+      "path": "run/gpu-env-freeze.txt",
+      "bytes": 4317,
+      "sha256": "b3e0420f2fbe675500ce7fb11472caee01e4f036d258789561021f4f592fa36f"
+    },
+    {
+      "path": "run/gpu-source-import-proof.txt",
+      "bytes": 721,
+      "sha256": "98d6ea66ec5d8212971dfe0603a3c4d5e3d580620ef5d959ab73833a4056afc3"
+    },
+    {
+      "path": "run/normal-tests.xml",
+      "bytes": 2638,
+      "sha256": "d460ba9410006adb42c1330c1acc70b046ec83bcba3effb24be5409bd77d0a47"
+    },
+    {
+      "path": "run/normal-vllm-backend-tests-gpu-env.txt",
+      "bytes": 2926,
+      "sha256": "37c4318996ee4da7321340f4f2188e27d5cedde6f4820b1a69aff695aa0df286"
+    },
+    {
+      "path": "run/original-model-free-vllm-tests.txt",
+      "bytes": 8817,
+      "sha256": "99edcfcafc42e39c800743b1a56cee976f125b560ea5879e844bf0a734f3dff8"
+    },
+    {
+      "path": "run/original-tests/python-original-free-queue.txt",
+      "bytes": 2525,
+      "sha256": "e1da7cc23ac7ae5521db2963df0a25485364d1f7773d23c5b14c9c6d7d9b7a06"
+    },
+    {
+      "path": "run/original-tests/python-original-free-queue.xml",
+      "bytes": 1049,
+      "sha256": "3ee747ce71fbcdb3b81ce81aeff917a112e18097e692f0b6c088e9e585c765ff"
+    },
+    {
+      "path": "run/original-tests/python-original-prefix.txt",
+      "bytes": 6309,
+      "sha256": "ae287488b55bbfe937ed7471a4b4dce137e0664b77bb47b25630b9678a10a0b8"
+    },
+    {
+      "path": "run/original-tests/python-original-prefix.xml",
+      "bytes": 5965,
+      "sha256": "cc7c2716cc8776f55234a8101341373806b86ef2ba0b04d9ffb7e6592f7679e0"
+    },
+    {
+      "path": "run/original-tests/result.json",
+      "bytes": 4663,
+      "sha256": "3769bb28b9545ff8c02c95d4053bb1e4578375fc9159514364cd1aad1a245918"
+    },
+    {
+      "path": "run/original-tests/rust-original-supported-manager-pool-evidence/pool-1615-14124b19c7f740609f7f45e80099fef2.json",
+      "bytes": 2112,
+      "sha256": "49ed21904a95a62eccf00ae1ba4a57026039ab6a98acb2d5cc437085666d74b7"
+    },
+    {
+      "path": "run/original-tests/rust-original-supported-manager-pool-evidence/pool-1615-4857bff61a6a4937831ab3f937397643.json",
+      "bytes": 2112,
+      "sha256": "49ed21904a95a62eccf00ae1ba4a57026039ab6a98acb2d5cc437085666d74b7"
+    },
+    {
+      "path": "run/original-tests/rust-original-supported-manager-pool-evidence/pool-1615-4f8fae4716e2404db72ef137c7962829.json",
+      "bytes": 2112,
+      "sha256": "49ed21904a95a62eccf00ae1ba4a57026039ab6a98acb2d5cc437085666d74b7"
+    },
+    {
+      "path": "run/original-tests/rust-original-supported-manager-pool-evidence/pool-1615-7815761086354db6b21ccd58d8260618.json",
+      "bytes": 2111,
+      "sha256": "9e24235372d95c7b22621d7963b2b5ca0a607e9fc571660377026915370bd455"
+    },
+    {
+      "path": "run/original-tests/rust-original-supported-manager-pool-evidence/pool-1615-9caa084c5aff404fa28b300d1d8853bf.json",
+      "bytes": 2111,
+      "sha256": "161a665e250d676c75a4fade5defe55ba12760b2416093c69d21ca707394444a"
+    },
+    {
+      "path": "run/original-tests/rust-original-supported-manager-pool-evidence/pool-1615-b796ee969f9943c6a51d1dcda0cb1d9d.json",
+      "bytes": 2112,
+      "sha256": "49ed21904a95a62eccf00ae1ba4a57026039ab6a98acb2d5cc437085666d74b7"
+    },
+    {
+      "path": "run/original-tests/rust-original-supported-manager-pool-evidence/pool-1615-bb16e5ab7ff54fc0b9bec44cafe7d9cb.json",
+      "bytes": 2112,
+      "sha256": "49ed21904a95a62eccf00ae1ba4a57026039ab6a98acb2d5cc437085666d74b7"
+    },
+    {
+      "path": "run/original-tests/rust-original-supported-manager-pool-evidence/pool-1615-c17eb9871eac4319a0435ffa4d52a79a.json",
+      "bytes": 2112,
+      "sha256": "49ed21904a95a62eccf00ae1ba4a57026039ab6a98acb2d5cc437085666d74b7"
+    },
+    {
+      "path": "run/original-tests/rust-original-supported-manager-pool-evidence/pool-1615-ca16574ab22e4e4ba2777a6b411ab8fd.json",
+      "bytes": 2112,
+      "sha256": "49ed21904a95a62eccf00ae1ba4a57026039ab6a98acb2d5cc437085666d74b7"
+    },
+    {
+      "path": "run/original-tests/rust-original-supported-manager-pool-evidence/pool-1615-d6515549f6684df9bca63d7594888918.json",
+      "bytes": 2111,
+      "sha256": "11df4733b994f15b70864712c43c7762bd6720c398d1161609f47a5128448a42"
+    },
+    {
+      "path": "run/original-tests/rust-original-supported-manager-pool-evidence/pool-1615-e26ef6293d1f416ba9f783c3e0c5b3f0.json",
+      "bytes": 2112,
+      "sha256": "49ed21904a95a62eccf00ae1ba4a57026039ab6a98acb2d5cc437085666d74b7"
+    },
+    {
+      "path": "run/original-tests/rust-original-supported-manager-pool-evidence/pool-1615-fec96542d9fe46c492b8c80d7fcdfab5.json",
+      "bytes": 2112,
+      "sha256": "49ed21904a95a62eccf00ae1ba4a57026039ab6a98acb2d5cc437085666d74b7"
+    },
+    {
+      "path": "run/original-tests/rust-original-supported-manager.txt",
+      "bytes": 3643,
+      "sha256": "6823cfe0f82611b1422e9d80d7fe2229d769c53ac7d4b557bc7a8c0f12f9aa18"
+    },
+    {
+      "path": "run/original-tests/rust-original-supported-manager.xml",
+      "bytes": 1497,
+      "sha256": "3319b908c914b73c3c5308f1fecffc54da78cc975b332e77b06cf7252ea2fc17"
+    },
+    {
+      "path": "run/result.json",
+      "bytes": 5888,
+      "sha256": "c64a5657b7ca5053f28be20014c3a2c712fdbe94ac1de0d376efc0751fd7af2e"
+    },
+    {
+      "path": "run/tiny-random-inference-python.txt",
+      "bytes": 19253,
+      "sha256": "2869de24b6aa49cb9bf032474b0bda3ee9890b5c7239d433b9c17af2000ba180"
+    },
+    {
+      "path": "setup-provenance/create-gpu-venv.txt",
+      "bytes": 399,
+      "sha256": "b444d192f5f0717d13c4bcdb2439fbfec61fcb99d74adba87976f72b09ad4284"
+    },
+    {
+      "path": "setup-provenance/cuda-tensor-preflight.txt",
+      "bytes": 670,
+      "sha256": "986d806337034d78ffe17ab854420b2ee9569fea51930c92261085c602acbc60"
+    },
+    {
+      "path": "setup-provenance/exact-commit-vllm-wheel.txt",
+      "bytes": 714,
+      "sha256": "d8a42b669a5fdd5ca95bc88f3849ddd9a799e2b0d31aaf83a5825b457c33a03f"
+    },
+    {
+      "path": "setup-provenance/linked-wheel-artifacts.json",
+      "bytes": 36125,
+      "sha256": "d9e96ea727b611e129cac89da22fd80bbd1fd617a022063bcdabc16aa20e9e71"
+    },
+    {
+      "path": "setup-provenance/result.json",
+      "bytes": 43116,
+      "sha256": "923d180f216847944604abf10930728c46b82d9a03dcdeadd0855e083f2ffa92"
+    },
+    {
+      "path": "setup-provenance/torch-cu129.txt",
+      "bytes": 2970,
+      "sha256": "34b308271eb421a806d16cb164f7b4fb8a46676ee626465a12d5c732c6bfc316"
+    },
+    {
+      "path": "setup-provenance/vllm-runtime-dependencies.txt",
+      "bytes": 6113,
+      "sha256": "c367ca3a5a8d9f74d706ec073f1df01b95f3a8360882cecd89521f97edcd4d51"
+    },
+    {
+      "path": "source-helpers/original_tests.py",
+      "bytes": 6486,
+      "sha256": "9272e29cd0910e1f1f12efc6fac9bc3b4032882735e77d80ca60e86add37683f"
+    },
+    {
+      "path": "source-helpers/test_rust_block_pool.py",
+      "bytes": 12051,
+      "sha256": "72c55612f41564c4e0d81b304e30c26eca3585a77082e5478e021dacafdaf883"
+    }
+  ]
+}

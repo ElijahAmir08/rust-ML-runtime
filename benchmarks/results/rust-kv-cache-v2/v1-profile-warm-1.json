@@ -1,0 +1,778 @@
+{
+  "arguments": {
+    "backend": "rust",
+    "blocks": 1,
+    "iterations": 300,
+    "decode_steps": 2,
+    "operation": "warm_shared_prefix",
+    "output": "benchmarks\\results\\rust-kv-cache-v2\\v1-profile-warm-1.json"
+  },
+  "scope": "limited CPU source harness; call counts include sample validation; no inference",
+  "timing_warning": "cProfile adds overhead; these are diagnostic timings, not benchmark samples",
+  "native_calls_per_workflow": 11.003333333333334,
+  "native_calls": [
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'get_new_blocks' of '_rust_kv_cache.NativeBlockPool' objects>",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.00016,
+      "profiled_cumulative_seconds": 0.00016
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'touch' of '_rust_kv_cache.NativeBlockPool' objects>",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.0001867,
+      "profiled_cumulative_seconds": 0.0001867
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'free_blocks' of '_rust_kv_cache.NativeBlockPool' objects>",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.0001452,
+      "profiled_cumulative_seconds": 0.0001452
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'cached_prefix' of '_rust_kv_cache.NativeBlockPool' objects>",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.00044070000000000003,
+      "profiled_cumulative_seconds": 0.00044070000000000003
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'common_prefix_count' of '_rust_kv_cache.NativeBlockPool' objects>",
+      "calls": 900,
+      "calls_per_workflow": 3.0,
+      "profiled_self_seconds": 0.0005138,
+      "profiled_cumulative_seconds": 0.0005138
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'get_num_free_blocks' of '_rust_kv_cache.NativeBlockPool' objects>",
+      "calls": 901,
+      "calls_per_workflow": 3.0033333333333334,
+      "profiled_self_seconds": 0.00019370000000000002,
+      "profiled_cumulative_seconds": 0.00019370000000000002
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'ref_count' of '_rust_kv_cache.NativeBlockPool' objects>",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 9e-05,
+      "profiled_cumulative_seconds": 9e-05
+    }
+  ],
+  "calls": [
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\rust_kv_cache\\benchmark_manager.py",
+      "line": 93,
+      "function": "sample",
+      "calls": 1,
+      "calls_per_workflow": 0.0033333333333333335,
+      "profiled_self_seconds": 0.0025672,
+      "profiled_cumulative_seconds": 0.031908900000000004
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_manager.py",
+      "line": 218,
+      "function": "allocate_slots",
+      "calls": 900,
+      "calls_per_workflow": 3.0,
+      "profiled_self_seconds": 0.0027094000000000003,
+      "profiled_cumulative_seconds": 0.0176333
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_coordinator.py",
+      "line": 87,
+      "function": "get_num_blocks_to_allocate",
+      "calls": 900,
+      "calls_per_workflow": 3.0,
+      "profiled_self_seconds": 0.0009201000000000001,
+      "profiled_cumulative_seconds": 0.0052856000000000005
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_coordinator.py",
+      "line": 159,
+      "function": "allocate_new_blocks",
+      "calls": 900,
+      "calls_per_workflow": 3.0,
+      "profiled_self_seconds": 0.0010121000000000002,
+      "profiled_cumulative_seconds": 0.0045662
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_manager.py",
+      "line": 437,
+      "function": "get_num_common_prefix_blocks",
+      "calls": 900,
+      "calls_per_workflow": 3.0,
+      "profiled_self_seconds": 0.0003168,
+      "profiled_cumulative_seconds": 0.0041687
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_coordinator.py",
+      "line": 217,
+      "function": "get_num_common_prefix_blocks",
+      "calls": 900,
+      "calls_per_workflow": 3.0,
+      "profiled_self_seconds": 0.0004417,
+      "profiled_cumulative_seconds": 0.0038519
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\single_type_kv_cache_manager.py",
+      "line": 78,
+      "function": "get_num_blocks_to_allocate",
+      "calls": 900,
+      "calls_per_workflow": 3.0,
+      "profiled_self_seconds": 0.0014431000000000001,
+      "profiled_cumulative_seconds": 0.0035737000000000004
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_coordinator.py",
+      "line": 183,
+      "function": "<genexpr>",
+      "calls": 1800,
+      "calls_per_workflow": 6.0,
+      "profiled_self_seconds": 0.000608,
+      "profiled_cumulative_seconds": 0.0035541
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\single_type_kv_cache_manager.py",
+      "line": 469,
+      "function": "get_num_common_prefix_blocks",
+      "calls": 900,
+      "calls_per_workflow": 3.0,
+      "profiled_self_seconds": 0.0007385,
+      "profiled_cumulative_seconds": 0.0034102000000000004
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\rust_block_pool.py",
+      "line": 244,
+      "function": "common_prefix_count",
+      "calls": 900,
+      "calls_per_workflow": 3.0,
+      "profiled_self_seconds": 0.0005381,
+      "profiled_cumulative_seconds": 0.0023916000000000002
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_manager.py",
+      "line": 176,
+      "function": "get_computed_blocks",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.0002785,
+      "profiled_cumulative_seconds": 0.0022719000000000003
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\single_type_kv_cache_manager.py",
+      "line": 215,
+      "function": "allocate_new_blocks",
+      "calls": 900,
+      "calls_per_workflow": 3.0,
+      "profiled_self_seconds": 0.0011604,
+      "profiled_cumulative_seconds": 0.0022201
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_coordinator.py",
+      "line": 133,
+      "function": "allocate_new_computed_blocks",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.00046080000000000003,
+      "profiled_cumulative_seconds": 0.0020504
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\rust_block_pool.py",
+      "line": 206,
+      "function": "_ids",
+      "calls": 1500,
+      "calls_per_workflow": 5.0,
+      "profiled_self_seconds": 0.0012782000000000002,
+      "profiled_cumulative_seconds": 0.0020304
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_manager.py",
+      "line": 483,
+      "function": "get_block_ids",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.0002224,
+      "profiled_cumulative_seconds": 0.0019147
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.isinstance>",
+      "calls": 4500,
+      "calls_per_workflow": 15.0,
+      "profiled_self_seconds": 0.000942,
+      "profiled_cumulative_seconds": 0.0018268000000000002
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_coordinator.py",
+      "line": 365,
+      "function": "find_longest_cache_hit",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.00033200000000000005,
+      "profiled_cumulative_seconds": 0.0016751000000000001
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\single_type_kv_cache_manager.py",
+      "line": 142,
+      "function": "allocate_new_computed_blocks",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.0007405000000000001,
+      "profiled_cumulative_seconds": 0.0015896
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_manager.py",
+      "line": 390,
+      "function": "free",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.00012340000000000002,
+      "profiled_cumulative_seconds": 0.0015004
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_coordinator.py",
+      "line": 207,
+      "function": "free",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.0001586,
+      "profiled_cumulative_seconds": 0.0013770000000000002
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_manager.py",
+      "line": 65,
+      "function": "get_block_ids",
+      "calls": 900,
+      "calls_per_workflow": 3.0,
+      "profiled_self_seconds": 0.0007322,
+      "profiled_cumulative_seconds": 0.0013309
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\rust_block_pool.py",
+      "line": 229,
+      "function": "find_cached_prefix",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.0005812,
+      "profiled_cumulative_seconds": 0.0012602000000000002
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\single_type_kv_cache_manager.py",
+      "line": 276,
+      "function": "free",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.0003368,
+      "profiled_cumulative_seconds": 0.0012184000000000001
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_manager.py",
+      "line": 498,
+      "function": "create_kv_cache_blocks",
+      "calls": 1500,
+      "calls_per_workflow": 5.0,
+      "profiled_self_seconds": 0.0007946,
+      "profiled_cumulative_seconds": 0.0011817000000000002
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_manager.py",
+      "line": 479,
+      "function": "get_blocks",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.0004178,
+      "profiled_cumulative_seconds": 0.001155
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\single_type_kv_cache_manager.py",
+      "line": 74,
+      "function": "_get_num_evictable_blocks",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.00016470000000000002,
+      "profiled_cumulative_seconds": 0.0011377000000000002
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.sum>",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.00038750000000000004,
+      "profiled_cumulative_seconds": 0.000973
+    },
+    {
+      "file": "<frozen abc>",
+      "line": 117,
+      "function": "__instancecheck__",
+      "calls": 1800,
+      "calls_per_workflow": 6.0,
+      "profiled_self_seconds": 0.0004509,
+      "profiled_cumulative_seconds": 0.0008848
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_coordinator.py",
+      "line": 194,
+      "function": "cache_blocks",
+      "calls": 900,
+      "calls_per_workflow": 3.0,
+      "profiled_self_seconds": 0.0003547,
+      "profiled_cumulative_seconds": 0.0008286000000000001
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\rust_block_pool.py",
+      "line": 222,
+      "function": "free_blocks",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.0001765,
+      "profiled_cumulative_seconds": 0.0007533
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_manager.py",
+      "line": 511,
+      "function": "new_step_starts",
+      "calls": 900,
+      "calls_per_workflow": 3.0,
+      "profiled_self_seconds": 0.00031830000000000004,
+      "profiled_cumulative_seconds": 0.0007403
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_coordinator.py",
+      "line": 234,
+      "function": "remove_skipped_blocks",
+      "calls": 900,
+      "calls_per_workflow": 3.0,
+      "profiled_self_seconds": 0.0003396,
+      "profiled_cumulative_seconds": 0.0007326
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'append' of 'list' objects>",
+      "calls": 4200,
+      "calls_per_workflow": 14.0,
+      "profiled_self_seconds": 0.0007303,
+      "profiled_cumulative_seconds": 0.0007303
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.len>",
+      "calls": 5400,
+      "calls_per_workflow": 18.0,
+      "profiled_self_seconds": 0.0007228,
+      "profiled_cumulative_seconds": 0.0007228
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\rust_block_pool.py",
+      "line": 219,
+      "function": "touch",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.0001843,
+      "profiled_cumulative_seconds": 0.0006301000000000001
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'extend' of 'list' objects>",
+      "calls": 1200,
+      "calls_per_workflow": 4.0,
+      "profiled_self_seconds": 0.00039240000000000005,
+      "profiled_cumulative_seconds": 0.0005934
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\single_type_kv_cache_manager.py",
+      "line": 76,
+      "function": "<genexpr>",
+      "calls": 600,
+      "calls_per_workflow": 2.0,
+      "profiled_self_seconds": 0.0002542,
+      "profiled_cumulative_seconds": 0.0005855000000000001
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'common_prefix_count' of '_rust_kv_cache.NativeBlockPool' objects>",
+      "calls": 900,
+      "calls_per_workflow": 3.0,
+      "profiled_self_seconds": 0.0005138,
+      "profiled_cumulative_seconds": 0.0005138
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\single_type_kv_cache_manager.py",
+      "line": 250,
+      "function": "cache_blocks",
+      "calls": 900,
+      "calls_per_workflow": 3.0,
+      "profiled_self_seconds": 0.00032010000000000003,
+      "profiled_cumulative_seconds": 0.0004739
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\rust_block_pool.py",
+      "line": 284,
+      "function": "get_num_free_blocks",
+      "calls": 901,
+      "calls_per_workflow": 3.0033333333333334,
+      "profiled_self_seconds": 0.0002776,
+      "profiled_cumulative_seconds": 0.0004713
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_coordinator.py",
+      "line": 249,
+      "function": "get_blocks",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.0002636,
+      "profiled_cumulative_seconds": 0.00046800000000000005
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.min>",
+      "calls": 3000,
+      "calls_per_workflow": 10.0,
+      "profiled_self_seconds": 0.0004462,
+      "profiled_cumulative_seconds": 0.0004462
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'cached_prefix' of '_rust_kv_cache.NativeBlockPool' objects>",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.00044070000000000003,
+      "profiled_cumulative_seconds": 0.00044070000000000003
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\utils\\math_utils.py",
+      "line": 10,
+      "function": "cdiv",
+      "calls": 1800,
+      "calls_per_workflow": 6.0,
+      "profiled_self_seconds": 0.0004349,
+      "profiled_cumulative_seconds": 0.0004349
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method _abc._abc_instancecheck>",
+      "calls": 1800,
+      "calls_per_workflow": 6.0,
+      "profiled_self_seconds": 0.00043390000000000003,
+      "profiled_cumulative_seconds": 0.00043390000000000003
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_coordinator.py",
+      "line": 266,
+      "function": "new_step_starts",
+      "calls": 900,
+      "calls_per_workflow": 3.0,
+      "profiled_self_seconds": 0.00032930000000000004,
+      "profiled_cumulative_seconds": 0.000422
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\single_type_kv_cache_manager.py",
+      "line": 358,
+      "function": "remove_skipped_blocks",
+      "calls": 900,
+      "calls_per_workflow": 3.0,
+      "profiled_self_seconds": 0.00030240000000000003,
+      "profiled_cumulative_seconds": 0.000393
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'get' of 'dict' objects>",
+      "calls": 2100,
+      "calls_per_workflow": 7.0,
+      "profiled_self_seconds": 0.0003824,
+      "profiled_cumulative_seconds": 0.0003824
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\rust_block_pool.py",
+      "line": 216,
+      "function": "get_new_blocks",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.0001731,
+      "profiled_cumulative_seconds": 0.0003331
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_manager.py",
+      "line": 78,
+      "function": "<genexpr>",
+      "calls": 1200,
+      "calls_per_workflow": 4.0,
+      "profiled_self_seconds": 0.00023980000000000003,
+      "profiled_cumulative_seconds": 0.00031630000000000004
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\rust_block_pool.py",
+      "line": 39,
+      "function": "ref_cnt",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.00016490000000000002,
+      "profiled_cumulative_seconds": 0.0002884
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_manager.py",
+      "line": 80,
+      "function": "<genexpr>",
+      "calls": 600,
+      "calls_per_workflow": 2.0,
+      "profiled_self_seconds": 0.0002166,
+      "profiled_cumulative_seconds": 0.00028240000000000003
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.any>",
+      "calls": 1500,
+      "calls_per_workflow": 5.0,
+      "profiled_self_seconds": 0.00027360000000000004,
+      "profiled_cumulative_seconds": 0.00027360000000000004
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.max>",
+      "calls": 1500,
+      "calls_per_workflow": 5.0,
+      "profiled_self_seconds": 0.00022850000000000002,
+      "profiled_cumulative_seconds": 0.00022850000000000002
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\kv_cache_coordinator.py",
+      "line": 253,
+      "function": "<genexpr>",
+      "calls": 600,
+      "calls_per_workflow": 2.0,
+      "profiled_self_seconds": 0.0001494,
+      "profiled_cumulative_seconds": 0.0002044
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.getattr>",
+      "calls": 1200,
+      "calls_per_workflow": 4.0,
+      "profiled_self_seconds": 0.0002043,
+      "profiled_cumulative_seconds": 0.0002043
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\single_type_kv_cache_manager.py",
+      "line": 241,
+      "function": "<genexpr>",
+      "calls": 600,
+      "calls_per_workflow": 2.0,
+      "profiled_self_seconds": 0.000134,
+      "profiled_cumulative_seconds": 0.000201
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'get_num_free_blocks' of '_rust_kv_cache.NativeBlockPool' objects>",
+      "calls": 901,
+      "calls_per_workflow": 3.0033333333333334,
+      "profiled_self_seconds": 0.00019370000000000002,
+      "profiled_cumulative_seconds": 0.00019370000000000002
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'touch' of '_rust_kv_cache.NativeBlockPool' objects>",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.0001867,
+      "profiled_cumulative_seconds": 0.0001867
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\rust_block_pool.py",
+      "line": 31,
+      "function": "block_id",
+      "calls": 1200,
+      "calls_per_workflow": 4.0,
+      "profiled_self_seconds": 0.0001663,
+      "profiled_cumulative_seconds": 0.0001663
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'get_new_blocks' of '_rust_kv_cache.NativeBlockPool' objects>",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.00016,
+      "profiled_cumulative_seconds": 0.00016
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\single_type_kv_cache_manager.py",
+      "line": 401,
+      "function": "get_num_skipped_tokens",
+      "calls": 1500,
+      "calls_per_workflow": 5.0,
+      "profiled_self_seconds": 0.0001518,
+      "profiled_cumulative_seconds": 0.0001518
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\rust_block_pool.py",
+      "line": 242,
+      "function": "<genexpr>",
+      "calls": 600,
+      "calls_per_workflow": 2.0,
+      "profiled_self_seconds": 0.0001477,
+      "profiled_cumulative_seconds": 0.0001477
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'free_blocks' of '_rust_kv_cache.NativeBlockPool' objects>",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 0.0001452,
+      "profiled_cumulative_seconds": 0.0001452
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'pop' of 'dict' objects>",
+      "calls": 600,
+      "calls_per_workflow": 2.0,
+      "profiled_self_seconds": 0.0001283,
+      "profiled_cumulative_seconds": 0.0001283
+    },
+    {
+      "file": "<string>",
+      "line": 2,
+      "function": "__init__",
+      "calls": 900,
+      "calls_per_workflow": 3.0,
+      "profiled_self_seconds": 0.00011350000000000001,
+      "profiled_cumulative_seconds": 0.00011350000000000001
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\single_type_kv_cache_manager.py",
+      "line": 414,
+      "function": "new_step_starts",
+      "calls": 900,
+      "calls_per_workflow": 3.0,
+      "profiled_self_seconds": 9.27e-05,
+      "profiled_cumulative_seconds": 9.27e-05
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'ref_count' of '_rust_kv_cache.NativeBlockPool' objects>",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 9e-05,
+      "profiled_cumulative_seconds": 9e-05
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\vllm\\vllm\\v1\\core\\rust_block_pool.py",
+      "line": 35,
+      "function": "is_null",
+      "calls": 300,
+      "calls_per_workflow": 1.0,
+      "profiled_self_seconds": 4.2900000000000006e-05,
+      "profiled_cumulative_seconds": 4.2900000000000006e-05
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'disable' of '_lsprof.Profiler' objects>",
+      "calls": 1,
+      "calls_per_workflow": 0.0033333333333333335,
+      "profiled_self_seconds": 3.0200000000000002e-05,
+      "profiled_cumulative_seconds": 3.0200000000000002e-05
+    },
+    {
+      "file": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-v2-2026-12-08\\rust_kv_cache\\benchmark_manager.py",
+      "line": 142,
+      "function": "<genexpr>",
+      "calls": 301,
+      "calls_per_workflow": 1.0033333333333334,
+      "profiled_self_seconds": 2.83e-05,
+      "profiled_cumulative_seconds": 2.83e-05
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method time.perf_counter_ns>",
+      "calls": 2,
+      "calls_per_workflow": 0.006666666666666667,
+      "profiled_self_seconds": 9.000000000000001e-07,
+      "profiled_cumulative_seconds": 9.000000000000001e-07
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method gc.enable>",
+      "calls": 1,
+      "calls_per_workflow": 0.0033333333333333335,
+      "profiled_self_seconds": 6.000000000000001e-07,
+      "profiled_cumulative_seconds": 6.000000000000001e-07
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method gc.isenabled>",
+      "calls": 1,
+      "calls_per_workflow": 0.0033333333333333335,
+      "profiled_self_seconds": 4.0000000000000003e-07,
+      "profiled_cumulative_seconds": 4.0000000000000003e-07
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method gc.disable>",
+      "calls": 1,
+      "calls_per_workflow": 0.0033333333333333335,
+      "profiled_self_seconds": 2.0000000000000002e-07,
+      "profiled_cumulative_seconds": 2.0000000000000002e-07
+    }
+  ],
+  "source_sha256": {
+    "rust_kv_cache/benchmark_pool.py": "80e252f35c0a45f7d3a58c7040e2d748ffb1294317d382c583785992f6a663bb",
+    "rust_kv_cache/test_support.py": "95057666a73aa83557f210f2a88f26cf8b5b0a497cae46515a8ce2a763890ce2",
+    "rust_kv_cache/Cargo.toml": "c635a26cd4381b24d95ccd4141bd2a86d9cc20ab487c68ee5ed31699ae4e11d5",
+    "rust_kv_cache/Cargo.lock": "a4ca9ec876845b6105809a72f6510ea497231253dfead7847a597cc687952897",
+    "rust_kv_cache/pyproject.toml": "9bd03d97467845dd97c2ceb2287b925ee0428bb4adc0c39781c080f378dc25d3",
+    "rust_kv_cache/src/lib.rs": "1d1a9b829ee5574360a0083bc915e0a331c10f2e1f6e0a13e05f0268f385fc57",
+    "vllm/vllm/v1/core/block_pool.py": "de34694a565b33cf9beb1f432ddeaa151da3326bbf807ca91a7370619d2cce0f",
+    "vllm/vllm/v1/core/kv_cache_utils.py": "348765014da616ac1af34d2c8491ed338f5ea124ae5324a3969447e5afb76fdf",
+    "vllm/vllm/v1/core/kv_cache_coordinator.py": "432b4108501a3c08021376b2d1c22e673ae67160dcf69d56da790d17629bcf06",
+    "vllm/vllm/v1/core/single_type_kv_cache_manager.py": "78f7ee2e8ff2d09f7e6431a3235e1426431870b2a57430a431abfeeb93bcae6e",
+    "vllm/vllm/v1/core/kv_cache_manager.py": "6d4c5e38a646567580cc902cc77e4a7ee3ecedf901d8c5eaefa986bc660fd998",
+    "vllm/vllm/v1/core/rust_block_pool.py": "730f59e9f15e464fee2b989c53d82d0db977c4273f148a25d4165a18c248d69a",
+    "vllm/vllm/v1/kv_cache_interface.py": "dd0e73002885ad488c115f5a4e360877277e917aab17075bfe94e5e7fdc6ea7f",
+    "vllm/vllm/v1/core/sched/scheduler.py": "e8f7260a80ce96ada72ab6ceea33b48a73975f2ff3807abd4f0fef3cf69fbc5f",
+    "vllm/vllm/envs.py": "4263d1c99dc22da67c979ad85fb620fb77b3ea12617b0acfa5db26cfbb391e15"
+  },
+  "extension": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-implementation-2026-12-07\\.venv\\Lib\\site-packages\\_rust_kv_cache\\_rust_kv_cache.cp314-win_amd64.pyd",
+  "extension_module": "_rust_kv_cache._rust_kv_cache",
+  "extension_sha256": "98aacf1c95edc8ad6dd17a27ac305a30feb51900bdb6addcf21b01387eca51ac",
+  "build_profile": "release",
+  "wrapper": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-implementation-2026-12-07\\.venv\\Lib\\site-packages\\_rust_kv_cache\\__init__.py",
+  "wrapper_sha256": "be5cbf4880e8d17f7a764cae90319547724c3b9c65aa35c55423459451f1055a"
+}

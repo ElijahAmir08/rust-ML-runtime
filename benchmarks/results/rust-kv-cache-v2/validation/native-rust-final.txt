@@ -1,0 +1,36 @@
+   Compiling pyo3-ffi v0.29.3
+   Compiling pyo3 v0.29.3
+   Compiling rust_kv_cache v0.2.0 (C:\Users\mitch\Documents\ChatGPT\Rust-ML-Project\rust-kv-cache-v2-2026-12-08\rust_kv_cache)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.72s
+     Running unittests src\lib.rs (rust_kv_cache\target\debug\deps\_rust_kv_cache-e756f3ae12bcfeb0.exe)
+
+running 20 tests
+test tests::allocation_and_reverse_release_preserve_eviction_order ... ok
+test tests::eviction_reuses_hash_buffer_and_restores_missing_map_metadata ... ok
+test tests::duplicate_map_preserves_expansion_and_reinsertion_order ... ok
+test tests::duplicate_hashes_preserve_first_inserted_block ... ok
+test tests::exhaustion_and_invalid_batches_do_not_partially_mutate ... ok
+test tests::grouped_prefix_requires_every_group_and_stops_at_a_miss ... ok
+test tests::null_block_never_enters_free_queue_and_has_signed_count ... ok
+test tests::raw_queue_operations_do_not_change_counts ... ok
+test tests::reference_count_overflow_is_reported_before_mutation ... ok
+test tests::reuse_evicts_hash_and_prefix_stops_at_first_miss ... ok
+test tests::scalar_changes_after_invalid_batch_do_not_use_stale_scratch ... ok
+test tests::reset_requires_all_non_null_blocks_to_be_free ... ok
+test tests::scalar_validation_preserves_state_and_null_behavior ... ok
+test tests::shared_blocks_only_rejoin_free_list_at_zero ... ok
+test tests::touch_unlinks_a_middle_free_block_in_constant_time ... ok
+test tests::scalar_operations_match_single_item_batches ... ok
+test tests::validation_workspace_recovers_after_failed_batches ... ok
+test tests::long_operation_trace_matches_a_simple_queue_model ... ok
+test tests::borrowed_prefix_is_lazy_bounded_and_read_only ... ok
+test tests::randomized_duplicate_evictions_match_ordered_reference ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+
+   Doc-tests _rust_kv_cache
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

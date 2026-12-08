@@ -1,0 +1,74 @@
+{
+  "scope": "Run unchanged, model-free vLLM tests with explicit backend evidence.\n\nPython runs the complete prefix-cache file plus seven original block/free-list\ntests. Rust runs only eleven supported real-KVCacheManager test functions.\nDirect Python BlockPool/map fixtures, hybrid specs, EAGLE, events and mismatched\nhash block sizes are not presented as tests of the Rust implementation.\n",
+  "exit_code": 0,
+  "error": null,
+  "runs": [
+    {
+      "label": "python-original-prefix",
+      "backend": "python",
+      "selected_node_ids": [
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py"
+      ],
+      "exit_code": 0,
+      "counts": {
+        "tests": 49,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "python-original-free-queue",
+      "backend": "python",
+      "selected_node_ids": [
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_kv_cache_utils.py::test_kv_cache_block",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_kv_cache_utils.py::test_kv_cache_block_uses_slots",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_kv_cache_utils.py::test_free_kv_cache_block_queue_initialization",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_kv_cache_utils.py::test_free_kv_cache_block_queue_operations",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_kv_cache_utils.py::test_free_kv_cache_block_queue_append_n",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_kv_cache_utils.py::test_free_kv_cache_block_queue_popleft_n",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_kv_cache_utils.py::test_free_kv_cache_block_queue_get_all_free_blocks"
+      ],
+      "exit_code": 0,
+      "counts": {
+        "tests": 7,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0
+      }
+    },
+    {
+      "label": "rust-original-supported-manager",
+      "backend": "rust",
+      "selected_node_ids": [
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_prefill",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_decode",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_evict",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_hash_block_correct_reuse",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_computed_blocks_not_evicted",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_basic_prefix_caching_disabled",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_mm_prefix_caching",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_cache_key_salting",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_prefill_not_enough_free_blocks_with_computed_blocks",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_reset_prefix_cache",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_prefix_cache_stats_disabled"
+      ],
+      "exit_code": 0,
+      "counts": {
+        "tests": 12,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0
+      },
+      "actual_rust_manager_pool_records": 12
+    }
+  ],
+  "excluded_rust_scopes": [
+    "Direct Python BlockPool/map fixtures",
+    "Foreign noncanonical block fixtures",
+    "Hybrid/multigroup/sliding/Mamba",
+    "EAGLE/context parallelism",
+    "KV events/metrics collector",
+    "Different hash/attention block sizes"
+  ]
+}

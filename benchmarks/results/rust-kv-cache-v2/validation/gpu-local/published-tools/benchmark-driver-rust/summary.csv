@@ -1,0 +1,3 @@
+backend,prompt_tokens,trials,median_batch_latency_ms,q1_batch_latency_ms,q3_batch_latency_ms,median_requests_per_second,median_output_tokens_per_second
+rust,16,3,22.630462,22.5822055,23.083683999999998,88.37645470958569,707.0116376766855
+rust,48,3,22.685455,22.417424,22.914761,88.1622167155122,705.2977337240976
