@@ -4,6 +4,10 @@ This crate implements persistent CPU-side block-pool state for the pinned vLLM
 checkout. It replaces the pool inside vLLM's existing Python cache manager when
 `VLLM_KV_CACHE_BACKEND=rust`. Python is the default.
 
+For Victor's existing GPU and Grafana workflow, start with the
+[partner quickstart](../docs/victor-rust-kv-quickstart.md). It includes bundle
+import, environment checks, tests, matched workload runs, and dashboard commands.
+
 Rust owns free-block order, reference counts, cached hashes, and duplicate-hash
 lookup order. Python keeps request mappings and scheduling decisions. Canonical
 Python block views read native state; GPU tensors and kernels are unchanged.
@@ -32,6 +36,16 @@ python -c "import _rust_kv_cache; print(_rust_kv_cache.BUILD_PROFILE)"
 The output must be `release`. Build on the target machine: a Windows `.pyd`
 cannot be used as a Linux extension. An offline build also accepts `--offline`
 when the Cargo dependencies are already cached.
+
+On the allocated GPU node, check the same Python environment used by the server:
+
+```bash
+python -B rust_kv_cache/check_backend.py --backend rust --require-cuda --output target/backend-check-rust.json
+```
+
+This uses normal imports, rejects an old installed vLLM copy, verifies the pool
+and native owner, and exercises allocation, shared-prefix reuse, and freeing.
+It is a CPU manager preflight, not a model inference or running-server check.
 
 ## Correctness checks
 

@@ -18,4 +18,6 @@ Python remains the default. The implementation has local CPU correctness and
 benchmark coverage; normal vLLM tests and V100 inference remain unverified.
 See the [integration report](docs/rust-kv-cache-integration-report.md) and
 [build/test guide](rust_kv_cache/README.md) for scope, results, and reproduction.
+The [Victor quickstart](docs/victor-rust-kv-quickstart.md) gives the exact transfer,
+GPU validation, workload, and Grafana steps.
 

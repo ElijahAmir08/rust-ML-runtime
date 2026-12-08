@@ -3,6 +3,9 @@
 Both repositories use `feature/rust-kv-cache-manager`. The implementation is
 local only. No branch has been pushed, merged, or submitted as a pull request.
 
+Victor should follow the [partner quickstart](victor-rust-kv-quickstart.md) for
+the exact build, test, Slurm, local GPU, and Grafana commands.
+
 The isolated checkout is under the ChatGPT workspace. It shares original local
 Git objects; keep the source repositories until transferring the portable
 bundles. The bundles are independent transfer artifacts containing the new
