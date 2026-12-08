@@ -362,6 +362,75 @@ impl NativeBlockPool {
         Ok(ids)
     }
 
+    // These scalar paths avoid allocating/extracting a Vec for one block.
+    // The batch methods remain available and retain their complete validation.
+    fn get_one_block(&mut self) -> PyResult<usize> {
+        let id = self
+            .head
+            .ok_or_else(|| PyValueError::new_err("Cannot get 1 free blocks from the pool"))?;
+        if self.blocks[id].ref_count != 0 {
+            return Err(PyAssertionError::new_err(
+                "Allocated block must have ref_cnt == 0",
+            ));
+        }
+        self.unlink(id);
+        if self.enable_caching {
+            self.evict_id(id);
+        }
+        self.blocks[id].ref_count = 1;
+        Ok(id)
+    }
+
+    fn touch_one(&mut self, id: usize) -> PyResult<()> {
+        self.check_id(id)?;
+        let current = self.blocks[id].ref_count;
+        let next = current
+            .checked_add(1)
+            .ok_or_else(|| PyOverflowError::new_err("Block reference count exceeds i64"))?;
+        if id != 0 {
+            if next < 0 {
+                return Err(PyValueError::new_err(
+                    "Block reference count would become negative",
+                ));
+            }
+            if current == 0 && !self.blocks[id].free {
+                return Err(PyRuntimeError::new_err(
+                    "Touch requires an unused block to be free",
+                ));
+            }
+            if current == 0 {
+                self.unlink(id);
+            }
+        }
+        self.blocks[id].ref_count = next;
+        Ok(())
+    }
+
+    fn free_one(&mut self, id: usize) -> PyResult<()> {
+        self.check_id(id)?;
+        let next = self.blocks[id]
+            .ref_count
+            .checked_sub(1)
+            .ok_or_else(|| PyOverflowError::new_err("Block reference count exceeds i64"))?;
+        if id != 0 {
+            if next < 0 {
+                return Err(PyValueError::new_err(
+                    "Block reference count would become negative",
+                ));
+            }
+            if next == 0 && self.blocks[id].free {
+                return Err(PyValueError::new_err(
+                    "A block cannot enter the free list twice",
+                ));
+            }
+        }
+        self.blocks[id].ref_count = next;
+        if id != 0 && next == 0 {
+            self.append_id(id);
+        }
+        Ok(())
+    }
+
     fn touch(&mut self, ids: Vec<usize>) -> PyResult<()> {
         self.checked_counts(&ids, true)?;
         for &id in &self.pending_ids {
@@ -445,6 +514,26 @@ impl NativeBlockPool {
         self.cache_many(ids, keys)
     }
 
+    fn cache_hash_one(&mut self, id: usize, hash: &[u8], group_id: u32) -> PyResult<()> {
+        self.check_id(id)?;
+        if id == 0 {
+            return Ok(());
+        }
+        if self.blocks[id].hash.is_some() {
+            return Err(PyAssertionError::new_err("The block already has a hash"));
+        }
+        let key = Self::packed_key(hash, group_id);
+        self.blocks[id].hash = Some(key.clone());
+        self.cache_insert_id(key, id);
+        Ok(())
+    }
+
+    #[pyo3(signature = (hash, group_id = 0))]
+    fn first_cached(&self, hash: &[u8], group_id: u32) -> Option<usize> {
+        let key = Self::packed_key(hash, group_id);
+        self.cache.get(&key).and_then(CachedBlocks::first)
+    }
+
     fn get_cached_block(&self, block_hash: Vec<u8>, group_ids: Vec<u32>) -> Option<Vec<usize>> {
         let mut ids = Vec::with_capacity(group_ids.len());
         for group in group_ids {
@@ -504,6 +593,11 @@ impl NativeBlockPool {
             .iter()
             .filter(|&&id| id != 0 && self.blocks[id].ref_count == 0)
             .count())
+    }
+
+    fn is_evictable(&self, id: usize) -> PyResult<bool> {
+        self.check_id(id)?;
+        Ok(id != 0 && self.blocks[id].ref_count == 0)
     }
 
     fn common_prefix_count(&self, ids: Vec<usize>, request_count: i64) -> PyResult<usize> {
@@ -680,6 +774,8 @@ impl NativeBlockPool {
 #[pymodule]
 fn _rust_kv_cache(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<NativeBlockPool>()?;
+    module.add("API_VERSION", 2)?;
+    module.add("__version__", env!("CARGO_PKG_VERSION"))?;
     module.add(
         "BUILD_PROFILE",
         if cfg!(debug_assertions) {
@@ -706,6 +802,72 @@ mod tests {
         p.free_blocks(vec![3, 2, 1]).unwrap();
         assert_eq!(p.free_ids().unwrap(), vec![4, 5, 3, 2, 1]);
         assert_eq!(p.get_new_blocks(5).unwrap(), vec![4, 5, 3, 2, 1]);
+    }
+
+    #[test]
+    fn scalar_operations_match_single_item_batches() {
+        let mut scalar = pool();
+        let mut batch = pool();
+        for _ in 0..50 {
+            let id = scalar.get_one_block().unwrap();
+            assert_eq!(batch.get_new_blocks(1).unwrap(), vec![id]);
+            scalar.touch_one(id).unwrap();
+            batch.touch(vec![id]).unwrap();
+            scalar.free_one(id).unwrap();
+            batch.free_blocks(vec![id]).unwrap();
+            let hash = format!("prefix-{id}").into_bytes();
+            scalar.cache_hash_one(id, &hash, 2).unwrap();
+            batch.cache_hashes(vec![id], vec![hash.clone()], 2).unwrap();
+            assert_eq!(scalar.first_cached(&hash, 2), Some(id));
+            scalar.free_one(id).unwrap();
+            batch.free_blocks(vec![id]).unwrap();
+            assert_eq!(scalar.free_ids().unwrap(), batch.free_ids().unwrap());
+            assert_eq!(scalar.blocks[id].ref_count, batch.blocks[id].ref_count);
+            assert_eq!(scalar.blocks[id].hash, batch.blocks[id].hash);
+        }
+    }
+
+    #[test]
+    fn scalar_validation_preserves_state_and_null_behavior() {
+        let mut p = pool();
+        assert!(p.touch_one(99).is_err());
+        assert!(p.free_one(1).is_err());
+        assert!(p.cache_hash_one(99, b"invalid", 0).is_err());
+        assert_eq!(p.free_ids().unwrap(), vec![1, 2, 3, 4, 5]);
+        let id = p.get_one_block().unwrap();
+        p.set_ref_count(id, i64::MAX).unwrap();
+        assert!(p.touch_one(id).is_err());
+        assert_eq!(p.ref_count(id).unwrap(), i64::MAX);
+        p.set_ref_count(id, 1).unwrap();
+        p.cache_hash_one(id, b"prefix", 0).unwrap();
+        assert!(p.cache_hash_one(id, b"another", 0).is_err());
+        assert_eq!(p.first_cached(b"prefix", 0), Some(id));
+        assert_eq!(p.first_cached(b"another", 0), None);
+        p.free_one(0).unwrap();
+        assert_eq!(p.ref_count(0).unwrap(), -1);
+        p.touch_one(0).unwrap();
+        assert_eq!(p.ref_count(0).unwrap(), 0);
+        p.cache_hash_one(0, b"null", 0).unwrap();
+        assert!(p.blocks[0].hash.is_none());
+        assert!(!p.is_evictable(0).unwrap());
+        assert!(!p.is_evictable(id).unwrap());
+        p.free_one(id).unwrap();
+        assert!(p.is_evictable(id).unwrap());
+        let mut null_only = NativeBlockPool::new(1, true).unwrap();
+        assert!(null_only.get_one_block().is_err());
+    }
+
+    #[test]
+    fn scalar_changes_after_invalid_batch_do_not_use_stale_scratch() {
+        let mut p = pool();
+        let id = p.get_one_block().unwrap();
+        assert!(p.touch(vec![id, 99]).is_err());
+        p.touch_one(id).unwrap();
+        assert_eq!(p.ref_count(id).unwrap(), 2);
+        p.free_blocks(vec![id]).unwrap();
+        assert_eq!(p.ref_count(id).unwrap(), 1);
+        p.free_one(id).unwrap();
+        assert_eq!(p.free_ids().unwrap(), vec![2, 3, 4, 5, 1]);
     }
 
     #[test]
