@@ -1,0 +1,42 @@
+Command: C:\Users\mitch\Documents\ChatGPT\Rust-ML-Project\rust-kv-cache-implementation-2026-12-07\.venv\Scripts\python.exe -B -m pytest --noconftest -p no:cacheprovider -q vllm/tests/v1/core/test_rust_block_pool.py
+Exit code: 2
+
+
+=================================== ERRORS ====================================
+___________ ERROR collecting tests/v1/core/test_rust_block_pool.py ____________
+ImportError while importing test module 'C:\Users\mitch\Documents\ChatGPT\Rust-ML-Project\rust-kv-cache-implementation-2026-12-07\vllm\tests\v1\core\test_rust_block_pool.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Python314\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+vllm\tests\v1\core\test_rust_block_pool.py:13: in <module>
+    from vllm.sampling_params import SamplingParams
+vllm\vllm\sampling_params.py:15: in <module>
+    from vllm.config import ModelConfig, SpeculativeConfig, StructuredOutputsConfig
+vllm\vllm\config\__init__.py:19: in <module>
+    from vllm.config.model import (
+vllm\vllm\config\model.py:24: in <module>
+    from vllm.transformers_utils.config import (
+vllm\vllm\transformers_utils\config.py:37: in <module>
+    from .gguf_utils import (
+vllm\vllm\transformers_utils\gguf_utils.py:9: in <module>
+    import gguf
+E   ModuleNotFoundError: No module named 'gguf'
+------------------------------- Captured stdout -------------------------------
+WARNING 12-07 17:29:04 [__init__.py:28] The vLLM package was not found, so its version could not be inspected. This may cause platform detection to fail.
+WARNING 12-07 17:29:04 [__init__.py:28] The vLLM package was not found, so its version could not be inspected. This may cause platform detection to fail.
+============================== warnings summary ===============================
+vllm\vllm\__init__.py:7
+  C:\Users\mitch\Documents\ChatGPT\Rust-ML-Project\rust-kv-cache-implementation-2026-12-07\vllm\vllm\__init__.py:7: RuntimeWarning: Failed to read commit hash:
+  No module named 'vllm._version'
+    from .version import __version__, __version_tuple__  # isort:skip
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+ERROR vllm\tests\v1\core\test_rust_block_pool.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 1 error in 11.62s
+C:\Users\mitch\Documents\ChatGPT\Rust-ML-Project\rust-kv-cache-implementation-2026-12-07\.venv\Lib\site-packages\pytest_asyncio\plugin.py:208: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))

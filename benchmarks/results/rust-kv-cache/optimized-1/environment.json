@@ -1,0 +1,47 @@
+{
+  "created_utc": "2026-12-08T01:26:47.019960+00:00",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 158 Stepping 12, GenuineIntel",
+  "source_harness": true,
+  "scope": "CPU bookkeeping only; no GPU inference, normal-import validation, request hashing, or tensors",
+  "extension": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-implementation-2026-12-07\\.venv\\Lib\\site-packages\\_rust_kv_cache\\__init__.py",
+  "extension_sha256": "be5cbf4880e8d17f7a764cae90319547724c3b9c65aa35c55423459451f1055a",
+  "build_profile": "release",
+  "source_sha256": {
+    "rust_kv_cache/benchmark_pool.py": "765ac16c3612c8757052800b020703b7eeb6cde74576f59560a37dcaa99ea961",
+    "rust_kv_cache/test_support.py": "7e9be8eacf844cd0b2f5e6404c6703331736b30c4ba9c086272f6b2f2eff4b71",
+    "rust_kv_cache/src/lib.rs": "2b932e150ccee79489caf1d8b10996b37b541fb42315df3d943b61d936021916",
+    "vllm/vllm/v1/core/block_pool.py": "de34694a565b33cf9beb1f432ddeaa151da3326bbf807ca91a7370619d2cce0f",
+    "vllm/vllm/v1/core/kv_cache_utils.py": "348765014da616ac1af34d2c8491ed338f5ea124ae5324a3969447e5afb76fdf",
+    "vllm/vllm/v1/core/kv_cache_coordinator.py": "432b4108501a3c08021376b2d1c22e673ae67160dcf69d56da790d17629bcf06",
+    "vllm/vllm/v1/core/single_type_kv_cache_manager.py": "78f7ee2e8ff2d09f7e6431a3235e1426431870b2a57430a431abfeeb93bcae6e",
+    "vllm/vllm/v1/core/kv_cache_manager.py": "6d4c5e38a646567580cc902cc77e4a7ee3ecedf901d8c5eaefa986bc660fd998",
+    "vllm/vllm/v1/core/rust_block_pool.py": "02a88d0ff1ab394ed688ea286bec643f3b237d1da12ef713162b97f07f714034",
+    "vllm/vllm/v1/kv_cache_interface.py": "dd0e73002885ad488c115f5a4e360877277e917aab17075bfe94e5e7fdc6ea7f"
+  },
+  "arguments": {
+    "source_harness": true,
+    "pool_blocks": 4097,
+    "batches": [
+      1,
+      8,
+      32,
+      128
+    ],
+    "iterations": 200,
+    "warmups": 2,
+    "trials": 9,
+    "seed": 263,
+    "output": "benchmarks\\results\\rust-kv-cache\\optimized-1"
+  },
+  "correctness": "identical initial state, per-case preflight, and post-trial state comparisons passed",
+  "timing": "per-call intervals except compound (one interval around repeated allocate/cache/free cycles); includes Python/PyO3 conversions and output allocation",
+  "exclusions": "pool construction, prepared input hashes/lists, cleanup for isolated phases, validation, and final returned-list destruction",
+  "compound": "includes all repeated allocate/cache/free operations and intermediate list destruction; normalized per block cycle, not per individual sub-operation",
+  "fixture": "reused SHA-256 bytes prepared outside timing; one full-attention cache group; cached-store/compound reuse hash keys and can create duplicate cached IDs",
+  "gc": "cyclic collection disabled per sample and restored; reference counting remains active",
+  "empty_timer_median_ns": 100.0,
+  "timer_diagnostic_subtracted": false,
+  "uncertainty": "Q1-Q3 across measured trials; not confidence intervals"
+}

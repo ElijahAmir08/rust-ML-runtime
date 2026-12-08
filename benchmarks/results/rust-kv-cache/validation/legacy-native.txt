@@ -1,0 +1,9 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running unittests examples\benchmark_native.rs (rust_scheduler\target\debug\examples\benchmark_native-793535106ff9d9dd.exe)
+
+running 2 tests
+test tests::fixtures_match_the_original_numeric_pattern ... ok
+test tests::timing_paths_handle_waiting_idle_time_and_zero_duration ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
