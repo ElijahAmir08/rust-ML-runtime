@@ -134,9 +134,14 @@ class SingleTypeKVCacheManager(ABC):
         # If a computed block is an eviction candidate (in the free queue and
         # ref_cnt == 0), it will be removed from the free queue when touched by
         # the allocated request, so we must count it in the free-capacity check.
-        num_evictable_blocks = self._get_num_evictable_blocks(
-            new_computed_blocks[num_skipped_new_computed_blocks:]
-        )
+        candidates = new_computed_blocks[num_skipped_new_computed_blocks:]
+        native_count = getattr(self.block_pool, "count_evictable", None)
+        if native_count is None:
+            num_evictable_blocks = self._get_num_evictable_blocks(candidates)
+        else:
+            # The Rust pool owns the counts: inspect the batch in one native
+            # call instead of crossing PyO3 once for every block.ref_cnt.
+            num_evictable_blocks = native_count(candidates)
         return num_new_blocks + num_evictable_blocks
 
     def allocate_new_computed_blocks(

@@ -185,12 +185,14 @@ class RustBlockPool(BlockPool):
         if not isinstance(num_gpu_blocks, int) or num_gpu_blocks <= 0:
             raise ValueError("num_gpu_blocks must be a positive integer")
         try:
-            from _rust_kv_cache import NativeBlockPool
+            from _rust_kv_cache import API_VERSION, NativeBlockPool
         except ImportError as error:
             raise RuntimeError(
                 "Rust KV cache requested but _rust_kv_cache is unavailable; "
                 "build rust_kv_cache with maturin --release or select python"
             ) from error
+        if API_VERSION != 2:
+            raise RuntimeError("Rust KV V2 requires a rebuilt API_VERSION=2 extension")
         self.num_gpu_blocks = num_gpu_blocks
         self.enable_caching = enable_caching
         self.hash_block_size = hash_block_size
@@ -213,16 +215,41 @@ class RustBlockPool(BlockPool):
             ids.append(block._id)
         return ids
 
+    def _id(self, block):
+        if not isinstance(block, RustKVCacheBlock) or block._pool is not self:
+            raise ValueError("Block does not belong to this Rust pool")
+        return block._id
+
     def get_new_blocks(self, num_blocks: int):
+        if type(num_blocks) is int:
+            if num_blocks == 1:
+                return [self.blocks[self._native.get_one_block()]]
+            if num_blocks == 0:
+                return []
         return [self.blocks[i] for i in self._native.get_new_blocks(num_blocks)]
 
     def touch(self, blocks: Sequence[KVCacheBlock]):
+        if not blocks:
+            return
+        if len(blocks) == 1:
+            self._native.touch_one(self._id(blocks[0]))
+            return
         self._native.touch(self._ids(blocks))
 
     def free_blocks(self, ordered_blocks: Iterable[KVCacheBlock]):
-        self._native.free_blocks(self._ids(ordered_blocks))
+        if isinstance(ordered_blocks, (list, tuple)) and len(ordered_blocks) == 1:
+            self._native.free_one(self._id(ordered_blocks[0]))
+            return
+        ids = self._ids(ordered_blocks)
+        if len(ids) == 1:
+            self._native.free_one(ids[0])
+        elif ids:
+            self._native.free_blocks(ids)
 
     def get_cached_block(self, block_hash, kv_cache_group_ids):
+        if len(kv_cache_group_ids) == 1:
+            block_id = self._native.first_cached(block_hash, kv_cache_group_ids[0])
+            return None if block_id is None else [self.blocks[block_id]]
         ids = self._native.get_cached_block(block_hash, kv_cache_group_ids)
         return None if ids is None else [self.blocks[i] for i in ids]
 
@@ -230,6 +257,16 @@ class RustBlockPool(BlockPool):
         limit = min(max_blocks, len(block_hashes))
         if limit <= 0:
             return tuple([] for _ in group_ids)
+        if len(group_ids) == 1:
+            first = self._native.first_cached(block_hashes[0], group_ids[0])
+            if first is None:
+                return ([],)
+            if limit == 1:
+                return ([self.blocks[first]],)
+            ids = self._native.find_cached_prefix(
+                block_hashes[1:limit], limit - 1, group_ids[0]
+            )
+            return ([self.blocks[first], *[self.blocks[i] for i in ids]],)
         # A cold request often misses immediately. Probe one hash before
         # converting the remaining candidates, then batch the useful scan.
         groups = self._native.cached_prefix([block_hashes[0]], group_ids, 1)
@@ -243,6 +280,13 @@ class RustBlockPool(BlockPool):
 
     def common_prefix_count(self, blocks, num_requests):
         return self._native.common_prefix_count(self._ids(blocks), num_requests)
+
+    def count_evictable(self, blocks):
+        if not blocks:
+            return 0
+        if len(blocks) == 1:
+            return int(self._native.is_evictable(self._id(blocks[0])))
+        return self._native.count_evictable(self._ids(blocks))
 
     def cache_full_blocks(
         self,
@@ -262,15 +306,22 @@ class RustBlockPool(BlockPool):
             hashes = BlockHashListWithBlockSize(
                 hashes, self.hash_block_size, block_size
             )
-        selected = []
+        if num_full_blocks - num_cached_blocks == 1:
+            block = blocks[num_cached_blocks]
+            if not block.is_null:
+                self._native.cache_hash_one(
+                    self._id(block), hashes[num_cached_blocks], kv_cache_group_id
+                )
+            return
+        ids = []
         raw_hashes = []
         for index in range(num_cached_blocks, num_full_blocks):
             block = blocks[index]
             if block.is_null:
                 continue
-            selected.append(block)
+            ids.append(self._id(block))
             raw_hashes.append(hashes[index])
-        self._native.cache_hashes(self._ids(selected), raw_hashes, kv_cache_group_id)
+        self._native.cache_hashes(ids, raw_hashes, kv_cache_group_id)
 
     def _maybe_evict_cached_block(self, block):
         return bool(self._native.evict_blocks(self._ids([block])))
