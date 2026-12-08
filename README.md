@@ -20,4 +20,6 @@ See the [integration report](docs/rust-kv-cache-integration-report.md) and
 [build/test guide](rust_kv_cache/README.md) for scope, results, and reproduction.
 The [Victor quickstart](docs/victor-rust-kv-quickstart.md) gives the exact transfer,
 GPU validation, workload, and Grafana steps.
+The [complete partner package](handoff/rust-kv-cache/README.md) contains the
+downloadable ZIP and both local feature histories.
 
