@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+import os
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
 from math import lcm
@@ -46,13 +47,28 @@ class KVCacheCoordinator(ABC):
         self.max_model_len = max_model_len
         self.enable_caching = enable_caching
 
-        self.block_pool = BlockPool(
+        backend = os.environ.get("VLLM_KV_CACHE_BACKEND", "python")
+        pool_args = (
             kv_cache_config.num_blocks,
             enable_caching,
             hash_block_size,
             enable_kv_cache_events,
             metrics_collector,
         )
+        if backend == "python":
+            self.block_pool = BlockPool(*pool_args)
+        elif backend == "rust":
+            from vllm.v1.core.rust_block_pool import create_rust_block_pool
+
+            self.block_pool = create_rust_block_pool(
+                *pool_args,
+                kv_cache_config=kv_cache_config,
+                use_eagle=use_eagle,
+                dcp_world_size=dcp_world_size,
+                pcp_world_size=pcp_world_size,
+            )
+        else:
+            raise ValueError("VLLM_KV_CACHE_BACKEND must be python or rust")
 
         # Needs special handling for find_longest_cache_hit if eagle is enabled
         self.use_eagle = use_eagle
@@ -351,6 +367,12 @@ class UnitaryKVCacheCoordinator(KVCacheCoordinator):
         block_hashes: list[BlockHash],
         max_cache_hit_length: int,
     ) -> tuple[tuple[list[KVCacheBlock], ...], int]:
+        native_lookup = getattr(self.block_pool, "find_cached_prefix", None)
+        if native_lookup is not None:
+            hit_blocks = native_lookup(
+                block_hashes, max_cache_hit_length // self.block_size, [0]
+            )
+            return hit_blocks, len(hit_blocks[0]) * self.block_size
         hit_blocks = self.single_type_managers[0].find_longest_cache_hit(
             block_hashes=block_hashes,
             max_length=max_cache_hit_length,

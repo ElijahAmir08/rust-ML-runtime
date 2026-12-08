@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
 import itertools
+import os
 import time
 from collections import defaultdict, deque
 from collections.abc import Iterable
@@ -75,6 +76,15 @@ class Scheduler(SchedulerInterface):
         include_finished_set: bool = False,
         log_stats: bool = False,
     ) -> None:
+        if os.environ.get("VLLM_KV_CACHE_BACKEND", "python") == "rust":
+            if vllm_config.kv_transfer_config is not None:
+                raise ValueError(
+                    "Rust KV cache does not support KV transfer connectors"
+                )
+            if vllm_config.speculative_config is not None:
+                raise ValueError("Rust KV cache does not support speculative decoding")
+            if vllm_config.model_config.is_encoder_decoder:
+                raise ValueError("Rust KV cache supports decoder-only models")
         self.vllm_config = vllm_config
         self.scheduler_config = vllm_config.scheduler_config
         self.cache_config = vllm_config.cache_config
