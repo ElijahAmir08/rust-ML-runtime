@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter_ns
 
-from benchmark_pool import extension_artifact
+from benchmark_pool import checkout_metadata, extension_artifact
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -181,6 +181,14 @@ def main():
     parser.add_argument("--tensor-parallel-size", type=int, default=1)
     parser.add_argument("--gpu-memory-utilization", type=float, default=0.8)
     parser.add_argument(
+        "--num-gpu-blocks-override",
+        type=int,
+        help="Optional fixed block-pool capacity for a controlled comparison",
+    )
+    parser.add_argument(
+        "--attention-backend", help="Optional explicit vLLM backend, e.g. TRITON_ATTN"
+    )
+    parser.add_argument(
         "--prefix-caching", action=argparse.BooleanOptionalAction, default=True
     )
     parser.add_argument("--cache-state", choices=["cold", "warm"], default="cold")
@@ -215,6 +223,8 @@ def main():
         )
     if args.tensor_parallel_size < 1 or not 0 < args.gpu_memory_utilization < 1:
         parser.error("Invalid tensor parallelism or GPU memory utilization")
+    if args.num_gpu_blocks_override is not None and args.num_gpu_blocks_override < 2:
+        parser.error("A fixed pool must include a null block and a usable block")
 
     os.environ["VLLM_KV_CACHE_BACKEND"] = args.backend
     os.environ["VLLM_ENABLE_V1_MULTIPROCESSING"] = "0"
@@ -223,6 +233,8 @@ def main():
     os.environ["VLLM_NO_USAGE_STATS"] = "1"
     os.environ["DO_NOT_TRACK"] = "1"
     artifact = extension_artifact() if args.backend == "rust" else None
+    if artifact is not None and artifact["native_api_version"] != 2:
+        raise RuntimeError("Rebuild the V2 release extension before inference")
     sys.path.insert(0, str(ROOT / "vllm"))
     import torch
 
@@ -244,6 +256,8 @@ def main():
         enable_prefix_caching=args.prefix_caching,
         enforce_eager=args.eager,
         disable_log_stats=True,
+        attention_backend=args.attention_backend,
+        num_gpu_blocks_override=args.num_gpu_blocks_override,
     )
     scheduler, pool, pool_class = verify_pool(llm, args.backend)
     inputs = fixture(
@@ -255,6 +269,9 @@ def main():
     configuration = {
         "model": str(model),
         "dtype": "float16",
+        "attention_backend": args.attention_backend,
+        "num_gpu_blocks_override": args.num_gpu_blocks_override,
+        "actual_pool_blocks": pool.num_gpu_blocks,
         "seed": args.seed,
         "tensor_parallel_size": args.tensor_parallel_size,
         "gpu_memory_utilization": args.gpu_memory_utilization,
@@ -405,6 +422,7 @@ def main():
         source_paths.append(ROOT / "rust_kv_cache" / name)
     for name in (
         "rust_block_pool.py",
+        "rust_kv_attestation.py",
         "block_pool.py",
         "kv_cache_utils.py",
         "kv_cache_coordinator.py",
@@ -420,6 +438,7 @@ def main():
             path.read_bytes()
         ).hexdigest()
     environment = {
+        **checkout_metadata(),
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "python": sys.version,
         "platform": platform.platform(),

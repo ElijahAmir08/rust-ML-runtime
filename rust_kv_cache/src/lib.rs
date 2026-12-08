@@ -5,7 +5,7 @@ use pyo3::exceptions::{
     PyAssertionError, PyIndexError, PyOverflowError, PyRuntimeError, PyValueError,
 };
 use pyo3::prelude::*;
-use pyo3::types::PyBytes;
+use pyo3::types::{PyBytes, PyList};
 
 #[derive(Debug)]
 struct Block {
@@ -148,6 +148,9 @@ struct NativeBlockPool {
     pending_counts: Vec<Option<i64>>,
     pending_occurrences: Vec<usize>,
     pending_ids: Vec<usize>,
+    // Prefix lookups reuse one temporary packed key instead of allocating one
+    // owned Vec for each hash visited. It is not authoritative cache state.
+    lookup_key: Vec<u8>,
 }
 
 impl NativeBlockPool {
@@ -240,10 +243,14 @@ impl NativeBlockPool {
     }
 
     fn evict_id(&mut self, id: usize) -> Option<Vec<u8>> {
-        let key = self.blocks[id].hash.as_ref()?.clone();
-        self.cache_pop_id(&key, id)?;
-        self.blocks[id].hash = None;
-        Some(key)
+        let key = self.blocks[id].hash.take()?;
+        if self.cache_pop_id(&key, id).is_some() {
+            Some(key)
+        } else {
+            // Upstream leaves metadata intact when its map entry is missing.
+            self.blocks[id].hash = Some(key);
+            None
+        }
     }
 
     fn packed_key(hash: &[u8], group: u32) -> Vec<u8> {
@@ -340,6 +347,7 @@ impl NativeBlockPool {
             pending_counts: vec![None; num_blocks],
             pending_occurrences: vec![0; num_blocks],
             pending_ids: Vec::new(),
+            lookup_key: Vec::with_capacity(36),
         })
     }
 
@@ -532,6 +540,37 @@ impl NativeBlockPool {
     fn first_cached(&self, hash: &[u8], group_id: u32) -> Option<usize> {
         let key = Self::packed_key(hash, group_id);
         self.cache.get(&key).and_then(CachedBlocks::first)
+    }
+
+    #[pyo3(signature = (hashes, max_blocks, group_id = 0))]
+    fn cached_prefix_bytes(
+        &mut self,
+        hashes: &Bound<'_, PyList>,
+        max_blocks: usize,
+        group_id: u32,
+    ) -> PyResult<Vec<usize>> {
+        let limit = max_blocks.min(hashes.len());
+        // Do not reserve a potentially large output for a first-block miss.
+        let mut ids = Vec::new();
+        for index in 0..limit {
+            let item = hashes.get_item(index)?;
+            let hash = item.cast::<PyBytes>()?;
+            self.lookup_key.clear();
+            self.lookup_key.extend_from_slice(hash.as_bytes());
+            self.lookup_key.extend_from_slice(&group_id.to_be_bytes());
+            let Some(id) = self
+                .cache
+                .get(self.lookup_key.as_slice())
+                .and_then(CachedBlocks::first)
+            else {
+                break;
+            };
+            if ids.is_empty() {
+                ids.reserve(limit);
+            }
+            ids.push(id);
+        }
+        Ok(ids)
     }
 
     fn get_cached_block(&self, block_hash: Vec<u8>, group_ids: Vec<u32>) -> Option<Vec<usize>> {
@@ -868,6 +907,76 @@ mod tests {
         assert_eq!(p.ref_count(id).unwrap(), 1);
         p.free_one(id).unwrap();
         assert_eq!(p.free_ids().unwrap(), vec![2, 3, 4, 5, 1]);
+    }
+
+    #[test]
+    fn borrowed_prefix_is_lazy_bounded_and_read_only() {
+        let mut p = pool();
+        p.get_new_blocks(2).unwrap();
+        p.cache_hash_one(1, b"a", 4).unwrap();
+        p.cache_hash_one(2, b"a-longer-hash", 4).unwrap();
+        let before_free = p.free_ids().unwrap();
+        let before_counts: Vec<_> = p.blocks.iter().map(|block| block.ref_count).collect();
+        Python::initialize();
+        Python::attach(|py| {
+            let hashes = PyList::new(
+                py,
+                [PyBytes::new(py, b"a"), PyBytes::new(py, b"a-longer-hash")],
+            )
+            .unwrap();
+            assert_eq!(p.cached_prefix_bytes(&hashes, 99, 4).unwrap(), vec![1, 2]);
+            assert_eq!(p.cached_prefix_bytes(&hashes, 1, 4).unwrap(), vec![1]);
+            assert!(p.cached_prefix_bytes(&hashes, 0, 4).unwrap().is_empty());
+            assert!(p.cached_prefix_bytes(&hashes, 99, 0).unwrap().is_empty());
+
+            let miss_then_invalid = PyList::empty(py);
+            miss_then_invalid
+                .append(PyBytes::new(py, b"missing"))
+                .unwrap();
+            miss_then_invalid.append("not bytes").unwrap();
+            assert!(
+                p.cached_prefix_bytes(&miss_then_invalid, 2, 4)
+                    .unwrap()
+                    .is_empty()
+            );
+
+            let hit_then_invalid = PyList::empty(py);
+            hit_then_invalid.append(PyBytes::new(py, b"a")).unwrap();
+            hit_then_invalid.append("not bytes").unwrap();
+            assert_eq!(
+                p.cached_prefix_bytes(&hit_then_invalid, 1, 4).unwrap(),
+                vec![1]
+            );
+            let error = p.cached_prefix_bytes(&hit_then_invalid, 2, 4).unwrap_err();
+            assert!(error.is_instance_of::<pyo3::exceptions::PyTypeError>(py));
+            assert_eq!(p.cached_prefix_bytes(&hashes, 2, 4).unwrap(), vec![1, 2]);
+        });
+        assert_eq!(p.free_ids().unwrap(), before_free);
+        assert_eq!(
+            p.blocks
+                .iter()
+                .map(|block| block.ref_count)
+                .collect::<Vec<_>>(),
+            before_counts
+        );
+        assert_eq!(p.cache_len(), 2);
+        assert_eq!(p.first_cached(b"a", 4), Some(1));
+        assert_eq!(p.first_cached(b"a-longer-hash", 4), Some(2));
+    }
+
+    #[test]
+    fn eviction_reuses_hash_buffer_and_restores_missing_map_metadata() {
+        let mut p = pool();
+        let id = p.get_one_block().unwrap();
+        p.cache_hash_one(id, b"cached", 0).unwrap();
+        let key = p.blocks[id].hash.as_ref().unwrap().clone();
+        p.cache_pop_id(&key, id);
+        assert!(p.evict_id(id).is_none());
+        assert_eq!(p.blocks[id].hash.as_ref(), Some(&key));
+        p.cache_insert_id(key.clone(), id);
+        assert_eq!(p.evict_id(id), Some(key));
+        assert!(p.blocks[id].hash.is_none());
+        assert_eq!(p.cache_len(), 0);
     }
 
     #[test]

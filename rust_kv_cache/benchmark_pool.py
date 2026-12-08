@@ -27,6 +27,7 @@ OPERATIONS = (
     "free",
     "touch",
     "cache_store",
+    "evict",
     "cache_lookup_hit",
     "cache_lookup_miss",
     "prefix_scan",
@@ -72,6 +73,8 @@ def extension_artifact():
         "extension_module": module_name,
         "extension_sha256": hashlib.sha256(binary.read_bytes()).hexdigest(),
         "build_profile": profile,
+        "native_api_version": getattr(native_module, "API_VERSION", 1),
+        "native_version": getattr(native_module, "__version__", "0.1.0"),
     }
     wrapper = Path(_rust_kv_cache.__file__).resolve()
     if wrapper != binary:
@@ -238,6 +241,18 @@ def run_sample(context, backend, iterations):
                     elapsed += perf_counter_ns() - started
                     pool.free_blocks(blocks)
                     del blocks
+                elif operation == "evict":
+                    blocks = pool.get_new_blocks(batch)
+                    pool.cache_full_blocks(
+                        context["request"], blocks, 0, batch, context["block_size"], 0
+                    )
+                    ids = {block.block_id for block in blocks}
+                    started = perf_counter_ns()
+                    pool.evict_blocks(ids)
+                    elapsed += perf_counter_ns() - started
+                    assert all(block.block_hash is None for block in blocks)
+                    pool.free_blocks(blocks)
+                    del blocks
                 elif operation in ("cache_lookup_hit", "cache_lookup_miss"):
                     hashes = (
                         context["hashes"]
@@ -328,6 +343,7 @@ def source_hashes():
         "single_type_kv_cache_manager.py",
         "kv_cache_manager.py",
         "rust_block_pool.py",
+        "rust_kv_attestation.py",
     ):
         paths.append(ROOT / "vllm/vllm/v1/core" / name)
     paths.append(ROOT / "vllm/vllm/v1/kv_cache_interface.py")
@@ -339,6 +355,17 @@ def source_hashes():
         ).hexdigest()
         for path in paths
         if path.is_file()
+    }
+
+
+def checkout_metadata():
+    from vllm.v1.core.rust_kv_attestation import read_git_head
+
+    return {
+        "parent_commit": read_git_head(ROOT),
+        "vllm_commit": read_git_head(ROOT / "vllm"),
+        "python_executable": sys.executable,
+        "revision_note": "Source hashes also identify uncommitted experimental edits",
     }
 
 
@@ -435,6 +462,7 @@ def main():
         if args.source_harness
         else "Python-facing BlockPool component microbenchmark; no inference",
         **artifact,
+        **checkout_metadata(),
         "source_sha256": source_hashes(),
         "arguments": {**vars(args), "output": str(args.output)},
         "correctness": "identical initial state, per-case preflight, and post-trial state comparisons passed",

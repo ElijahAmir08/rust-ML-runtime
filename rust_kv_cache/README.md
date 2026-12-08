@@ -1,5 +1,11 @@
 # Experimental Rust KV-cache bookkeeping
 
+This is the V2 crate (`0.2.0`, native API 2). Use
+[Victor's V2 morning guide](../docs/VICTOR-RUST-KV-V2-MORNING.md) for the current
+checkout and the gated comparison helper. The
+[V2 report](../docs/rust-kv-cache-v2-report.md) records the CPU results and
+normal-package/GPU validation status. The older quickstart below describes V1.
+
 This crate implements persistent CPU-side block-pool state for the pinned vLLM
 checkout. It replaces the pool inside vLLM's existing Python cache manager when
 `VLLM_KV_CACHE_BACKEND=rust`. Python is the default.

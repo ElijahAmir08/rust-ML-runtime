@@ -99,7 +99,8 @@ for i in $(seq 0 $((n - 1))); do
     {
         echo "submitted: $(date -Is) from $(hostname)"
         echo "rust-ML-runtime: $git_sha, uncommitted files in workload_sim/ bench/ slurms/ experiments/ run.sh: $git_dirty"
-        git status --porcelain -- workload_sim bench slurms run.sh experiments 2>/dev/null | sed 's/^/  /'
+        git status --porcelain -- workload_sim bench slurms run.sh experiments 2>/dev/null | sed 's/^/  /' \
+            || echo "  Git status unavailable on this node"
         echo "vllm: $(git -C "$VENV_PATH/../" rev-parse --short HEAD 2>/dev/null || echo unknown)"
     } > "$run_dir/git.txt"  # GPU nodes have no git, so record it here
 

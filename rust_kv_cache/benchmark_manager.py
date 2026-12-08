@@ -18,7 +18,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter_ns
 
-from benchmark_pool import extension_artifact, source_hashes, write_csv
+from benchmark_pool import (
+    checkout_metadata,
+    extension_artifact,
+    source_hashes,
+    write_csv,
+)
 from test_support import (
     PrehashedRequest,
     full_attention_config,
@@ -285,6 +290,7 @@ def main():
         "arguments": {**vars(args), "output": str(args.output)},
         "actual_pool_classes": ["BlockPool", "RustBlockPool"],
         **artifact,
+        **checkout_metadata(),
         "source_sha256": hashes,
         "correctness": "complete output equivalence and pool state equality after preflight and each trial passed",
         "workload": "one active request at a time; prefix caching enabled; each workflow does prefix lookup, prefill allocation, full initial ID export, common-prefix counts, decode allocations/new-ID exports, and request free",

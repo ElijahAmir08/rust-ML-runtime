@@ -61,6 +61,13 @@ def main():
         )
 
     artifact = extension_artifact() if args.backend == "rust" else {}
+    if args.backend == "rust":
+        import _rust_kv_cache
+
+        if getattr(_rust_kv_cache, "API_VERSION", None) != 2:
+            raise RuntimeError(
+                "Rebuild the V2 release extension: API_VERSION must be 2"
+            )
     config = KVCacheConfig(
         num_blocks=33,
         kv_cache_tensors=[],
@@ -121,6 +128,10 @@ def main():
     if pool.get_num_free_blocks() != 32 or pool.get_usage() != 0:
         raise RuntimeError("Blocks were not fully released")
 
+    from vllm.v1.core.rust_kv_attestation import pool_metadata
+
+    proof = pool_metadata(pool, args.backend)
+
     source_files = [
         Path(__file__).resolve(),
         ROOT / "rust_kv_cache/src/lib.rs",
@@ -133,6 +144,7 @@ def main():
         ROOT / "vllm/vllm/v1/core/kv_cache_coordinator.py",
         ROOT / "vllm/vllm/v1/core/single_type_kv_cache_manager.py",
         ROOT / "vllm/vllm/v1/core/rust_block_pool.py",
+        ROOT / "vllm/vllm/v1/core/rust_kv_attestation.py",
         ROOT / "vllm/vllm/v1/core/sched/scheduler.py",
         ROOT / "vllm/vllm/v1/kv_cache_interface.py",
         ROOT / "vllm/vllm/envs.py",
@@ -168,6 +180,7 @@ def main():
             "release",
         ],
         "scope": "CPU manager preflight only; no model execution or running-server inspection",
+        **proof,
     }
     encoded = json.dumps(result, indent=2) + "\n"
     if args.output is not None:
