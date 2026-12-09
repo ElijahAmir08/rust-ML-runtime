@@ -1,19 +1,10 @@
 # Serving, workloads, and Grafana
 
-This guide preserves the serving and experiment documentation from main commit `c69d940952d4ae6d564cdd993e9b271c5b49c3f9`. Commands run from the project root unless stated otherwise. For the CPU demo, start with [Reproducing results](REPRODUCING-RESULTS.md).
-
-Disclaimer from Victor: Much of my code is generated via Claude. However, I verify it myself.
-
-**Team:** Elijah-Amir Hodges and Victor Nardi
-UCSB CMPSC 263 Runtime Systems project investigating Rust/Python interoperability with vLLM
-
-## Research Question
-
-Can moving related CPU-side bookkeeping into Rust improve the runtime after
-including Python/Rust conversion costs?
-
-This README is the entry point: environment setup, running experiments, reading experiment and result
-files, and comparing experiments in Grafana. Detailed references are linked from each section.
+This is the reference for the vLLM serving experiments in `vllm_playground/`: environment setup, running
+experiments, reading experiment and result files, and comparing experiments in Grafana. For a step-by-step
+recipe that recreates every experiment, see [Reproducing results → H and I](REPRODUCING-RESULTS.md#h-vllm-serving-experiments-workload-simulator).
+The project overview is in the [top-level README](../README.md). Detailed references are linked from each
+section.
 
 | Topic | Detailed reference |
 |---|---|
@@ -63,10 +54,11 @@ Build vLLM from source in dev (editable) mode. Full steps are in
 uv venv --python 3.12 --seed --managed-python
 source .venv/bin/activate
 uv pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu129
-grep -v '^torch==' requirements/cuda.txt | uv pip install -r -
+(cd requirements && grep -v '^torch==' cuda.txt | uv pip install -r -)   # cuda.txt includes -r common.txt, so run it from requirements/
 uv pip install setuptools_scm
 export MAX_JOBS=4 CUDA_HOME=/sw/cuda/cuda-12.9 TORCH_CUDA_ARCH_LIST="7.0"
 uv pip install -e . --no-build-isolation
+uv pip install pandas            # needed by the workload simulator; not a vLLM dependency
 ```
 
 The working environment reports `vllm 0.18.1 | torch 2.10.0+cu128`, with vLLM's kernels compiled against
@@ -93,7 +85,8 @@ vllm/.venv/bin/hf download Qwen/Qwen2.5-7B-Instruct      # into ~/.cache/hugging
 The workload simulator samples request lengths and arrival times from the Azure LLM inference trace
 (conversation, 1 week, May 2024), from [Azure/AzurePublicDataset](https://github.com/Azure/AzurePublicDataset)
 (`AzureLLMInferenceTrace_conv_1week.csv`, ~1.1 GB). Put it at
-`vllm_playground/AzureLLMInferenceTrace_conv_1week.csv` (git-ignored). Every experiment except the
+`vllm_playground/AzureLLMInferenceTrace_conv_1week.csv` (git-ignored):
+`curl -L -o vllm_playground/AzureLLMInferenceTrace_conv_1week.csv https://github.com/Azure/AzurePublicDataset/releases/download/dataset-llm-2024/AzureLLMInferenceTrace_conv_1week.csv`. Every experiment except the
 synthetic `kv_churn` scenario needs it: `baseline`/`scheduler`/`kv_cache` sweeps sample their lengths from
 it, and replays use its timestamps.
 
@@ -124,7 +117,7 @@ export PYO3_PYTHON=$(which python)
 export LD_LIBRARY_PATH="$(python -c 'import sysconfig; print(sysconfig.get_config_var("LIBDIR"))'):${LD_LIBRARY_PATH:-}"
 (cd rust_kv_cache && cargo test --release --locked)                 # 20 tests
 
-# vLLM-side tests of the Rust pool (needs pytest, tblib, pytest-asyncio importable)
+# vLLM-side tests of the Rust pool (test-only packages: uv pip install --python vllm/.venv/bin/python pytest pytest-asyncio tblib)
 (cd vllm && python -m pytest -q tests/v1/core/test_rust_block_pool.py)   # 18 tests
 ```
 

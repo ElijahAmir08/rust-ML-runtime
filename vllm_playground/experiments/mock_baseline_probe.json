@@ -1,0 +1,17 @@
+{
+  "description": "Probe for mock_baseline: where does vLLM top out when the model is instant (mock_gpu.py)?",
+  "notes": "Same server as baseline_v1 with the model execution mocked (instant), so only vLLM's CPU work and the input copies to the GPU remain. Scheduler scenario at rates doubling from 10 to 320 req/s (the real GPU saturates near 10), 1 repeat, 60 s each, to find the rate where TTFT and the waiting queue blow up and to check the client keeps up (client_max_lag_ms). No priming run: at 320 req/s it would build a long backlog; the 15 s warmup of the first rate absorbs one-time compiles. The final rates for mock_baseline come from this run.",
+  "seed": 0,
+  "server": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "max_model_len": 8192,
+    "args": [],
+    "venv": "../vllm/.venv",
+    "mock_gpu": {"step_ms": 0}
+  },
+  "slurm": {"partition": "gpu", "gpus": 1, "cpus": 8, "mem": "64G", "time": "1:30:00"},
+  "runs": [
+    {"name": "scheduler", "mode": "sweep", "scenario": "scheduler",
+     "rates": [10, 20, 40, 80, 160, 320], "repeats": 1, "duration": 60, "warmup": 15, "prime": false}
+  ]
+}

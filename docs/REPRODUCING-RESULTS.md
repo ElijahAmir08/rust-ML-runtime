@@ -1,13 +1,26 @@
-# Reproducing the Rust/PyO3 and KV-cache experiments
+# Reproducing all experiments
 
-Start with the CPU demonstration. It needs the pinned vLLM **source**, but no
-CUDA installation, PyTorch, model download, or full vLLM installation. The
-original FIFO experiments are independent of vLLM. Normal vLLM package tests
-and model inference use the separate supported Linux GPU environment.
+This guide recreates every experiment in the project: the FIFO/PyO3 study, the Rust KV-cache CPU
+benchmarks and correctness checks, the vLLM serving experiments, and the Python-vs-Rust serving
+comparison. Run commands from the project root unless a command explicitly changes it.
 
-Run commands from the project root unless a command explicitly changes it.
-The [implementation guide](RUST-KV-IMPLEMENTATION.md) explains the code;
-the [V2 report](rust-kv-cache-v2-report.md) contains measured results and limits.
+| Experiment family | Section | Needs | Time |
+|---|---|---|---|
+| Get the code (all families) | [A](#a-obtain-the-project) | git | minutes |
+| Rust KV-cache CPU demo | [B](#b-prerequisites)–[D](#d-run-the-simple-demo) | Python 3.12, Rust, maturin; no GPU | ~5 min |
+| Rust KV-cache full CPU benchmarks | [E](#e-run-full-cpu-kv-cache-benchmarks) | same as the demo | ~30 min |
+| FIFO / PyO3 queue and simulation study | [F](#f-reproduce-the-original-fifo-experiments) | Python, Rust, maturin, NumPy; no GPU | ~30 min |
+| Rust KV-cache correctness (unit, differential, vLLM, CUDA) | [G](#g-validate-the-rust-kv-cache-implementation) | CPU; the vLLM/CUDA parts need the GPU environment | ~15 min |
+| vLLM serving experiments (baselines, sweeps, replay, DP vs P/D, kv_churn, mock GPU) | [H](#h-vllm-serving-experiments-workload-simulator) | Slurm cluster with V100 GPUs, vLLM venv, model, Azure trace | 1–8 h per experiment |
+| Python vs Rust KV cache in serving | [I](#i-python-vs-rust-kv-cache-in-serving) | everything in H, plus the Rust extension in the vLLM venv | as in H |
+
+Background: the [implementation guide](RUST-KV-IMPLEMENTATION.md) explains the Rust KV-cache code, the
+[V2 report](rust-kv-cache-v2-report.md) has its measured results and limits, and the
+[serving & Grafana guide](SERVING-AND-GRAFANA.md) is the full reference for section H.
+
+The CPU sections (B–G) need the pinned vLLM **source**, but no CUDA installation, PyTorch, model download,
+or full vLLM installation. The FIFO experiments don't use vLLM at all. Sections H and I use the separate
+Linux GPU environment from [`vllm_playground/setup_vllm.md`](../vllm_playground/setup_vllm.md).
 
 ## A. Obtain the project
 
@@ -441,60 +454,226 @@ Recorded V2 [normal-package and CUDA validation](../benchmarks/results/rust-kv-c
 includes the exact local environment and results. No target V100/7B serving
 speedup is established by those records.
 
-## H. Real inference and Victor's Grafana experiments
+## H. vLLM serving experiments (workload simulator)
 
-Use [Victor's V2 morning guide](VICTOR-RUST-KV-V2-MORNING.md) for the existing
-Linux GPU checkout, compiled-library requirements, model cache, Azure trace,
-Slurm flags, safe gating, result paths, and exact Grafana commands. It also
-explains using an explicit expected parent pin when running from a review or
-finalization branch. A source clone plus a Python venv does not supply vLLM's
-ignored CUDA extensions.
+These are the serving experiments in `vllm_playground/`. A vLLM server runs Qwen2.5-7B-Instruct on a Slurm
+GPU node, and our open-loop workload simulator sends it requests whose lengths and arrival times come from
+the [Azure LLM inference trace](https://github.com/Azure/AzurePublicDataset/blob/master/AzureLLMInferenceDataset2024.md).
+The [serving & Grafana guide](SERVING-AND-GRAFANA.md) is the full reference: config format, result files,
+metrics, dashboards. This section is the recipe.
 
-For the finalized checkout, use these pins with the guide's helper commands:
+### H.1 Environment (once, on the cluster login node)
+
+0. **Tools.** [uv](https://docs.astral.sh/uv/) (`python3 -m pip install --user uv`, or see uv's
+   [install guide](https://docs.astral.sh/uv/getting-started/installation/)) and, for section I, Rust
+   (`curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`, from [rustup](https://www.rust-lang.org/tools/install)).
+   Clone over HTTPS (as in section A), or set up a GitHub SSH key if you prefer SSH. The submodule URL is HTTPS.
+
+1. **vLLM venv.** Follow [`vllm_playground/setup_vllm.md`](../vllm_playground/setup_vllm.md) inside `vllm/`.
+   It's an editable source build of our fork, compiled for V100 (`TORCH_CUDA_ARCH_LIST=7.0`) against CUDA 12.9.
+   Upstream background: vLLM's [GPU installation](https://docs.vllm.ai/en/latest/getting_started/installation/gpu.html)
+   and [developer setup](https://docs.vllm.ai/en/latest/contributing/index.html). Check it:
+
+   ```bash
+   vllm/.venv/bin/python -c "import vllm, vllm._C, torch; print(vllm.__version__, vllm.__file__, torch.__version__)"
+   # expect 0.18.1 and .../rust-ML-runtime/vllm/vllm/__init__.py
+   vllm/.venv/bin/python -c "import pandas, aiohttp, numpy"   # the workload simulator's dependencies
+   ```
+
+   The working environment reports `torch 2.10.0+cu128`. `requirements/cuda.txt` pins `torch==2.10.0`,
+   `torchvision==0.25.0` and `torchaudio==2.10.0`, so the requirements step settles torch on 2.10.0.
+
+2. **Model.** GPU nodes have no internet, so download on the login node into `~/.cache/huggingface`
+   ([HF CLI docs](https://huggingface.co/docs/huggingface_hub/guides/cli)). This works because home
+   directories are shared between the login node and GPU nodes:
+
+   ```bash
+   vllm/.venv/bin/hf download Qwen/Qwen2.5-7B-Instruct
+   ```
+
+3. **Trace.** The [Azure LLM inference trace 2024](https://github.com/Azure/AzurePublicDataset/blob/master/AzureLLMInferenceDataset2024.md),
+   conversation week (1,135,195,393 bytes). Every experiment except the synthetic `kv_churn` scenario reads it:
+
+   ```bash
+   curl -L -o vllm_playground/AzureLLMInferenceTrace_conv_1week.csv \
+       https://github.com/Azure/AzurePublicDataset/releases/download/dataset-llm-2024/AzureLLMInferenceTrace_conv_1week.csv
+   ```
+
+4. **Optional:** [py-spy](https://github.com/benfred/py-spy) for `"profile": true` experiments (`mock_smoke`):
+   `uv pip install --python vllm/.venv/bin/python py-spy`. [NIXL](https://github.com/ai-dynamo/nixl) for
+   `pd_*` experiments: see the NIXL section of `setup_vllm.md`.
+
+`run.sh` itself runs `bench/resolve.py` with the login node's system `python3`, which needs only the
+standard library.
+
+### H.2 How a run works
+
+From `vllm_playground/`, `./run.sh <experiment>` reads `experiments/<experiment>.json` and submits **one Slurm
+job per entry in its `runs` list** with [`sbatch`](https://slurm.schedmd.com/sbatch.html). Each job starts its
+own `vllm serve`, waits for it to be healthy, sends unmeasured priming traffic (sweeps), runs the workload,
+and stops the server. Results go to `results/<experiment>[_<tag>]/<run>/`.
+
+```bash
+cd vllm_playground
+./run.sh --list                        # all experiments
+./run.sh --dry-run <experiment>        # print server/workload commands and sbatch flags; submit nothing
+./run.sh <experiment> --tag repro      # submit -> results/<experiment>_repro/
+squeue -u $USER                        # watch jobs (https://slurm.schedmd.com/squeue.html)
+```
+
+**Always pass `--tag` when reproducing.** The original results are committed under `results/<experiment>/`,
+and `run.sh` never overwrites results: it refuses to submit into an existing run folder. With a tag, your
+rerun lands next to the original and both show up in Grafana under different experiment names.
+
+### H.3 Recreate each experiment
+
+Submit from `vllm_playground/`. "Time" is the Slurm limit per job. Jobs of one experiment run in parallel.
+Start with a smoke test.
+
+| Experiment | Command | Jobs × GPUs | Time | What it is |
+|---|---|---|---|---|
+| Smoke test | `./run.sh smoke --tag repro` | 2 × 1 | 0:45 | short scheduler sweep + 15 min replay; run before anything long |
+| Real-GPU baseline | `./run.sh baseline_v1 --tag repro` | 4 × 1 | 8:00 | stock vLLM: `scheduler`, `baseline`, `kv_cache` rate sweeps + 6 h replay of 2024-05-14 |
+| Sync scheduling | `./run.sh baseline_v1_sync_sched --tag repro` | 4 × 1 | 8:00 | `baseline_v1` with `--no-async-scheduling` |
+| No prefix cache | `./run.sh baseline_v1_no_prefix_cache --tag repro` | 4 × 1 | 8:00 | `baseline_v1` with `--no-enable-prefix-caching` |
+| Data-parallel, 2 GPUs | `./run.sh dp2_smoke --tag repro`, then `./run.sh dp2_v1 --tag repro` | 4 × 2 | 8:00 | `--data-parallel-size 2`: two full replicas |
+| Disaggregated P/D, 2 GPUs | `./run.sh pd_smoke --tag repro`, then `./run.sh pd_v1 --tag repro` | 4 × 2 | 8:00 | prefill GPU + decode GPU, KV moved by NIXL ([vLLM docs](https://docs.vllm.ai/en/latest/features/disagg_prefill.html)); needs NIXL |
+| KV churn, full cache | `./run.sh kv_churn_probe --tag repro`, then `./run.sh kv_churn --tag repro` | 1 × 1 | 2:00 / 5:00 | synthetic 4k–8k-token prompts, 1–16 token outputs |
+| KV churn, 1,024 blocks | `./run.sh kv_churn_small_probe --tag repro`, then `./run.sh kv_churn_small --tag repro` | 1 × 1 | 2:00 / 5:00 | same with `--num-gpu-blocks-override 1024` (16,384 tokens): forces preemption |
+| Mock-GPU smoke | `./run.sh mock_smoke --tag repro` | 1 × 1 | 0:45 | model execution skipped + py-spy flamegraph |
+| Mock baseline | `./run.sh mock_baseline_probe --tag repro`, then `./run.sh mock_baseline --tag repro` | 1 × 1 | 1:30 / 3:00 | `scheduler` scenario at 20–260 req/s with the model mocked |
+| Mock KV churn | `./run.sh mock_kv_churn_probe --tag repro`, then `./run.sh mock_kv_churn --tag repro` | 1 × 1 | 1:30 / 3:00 | `kv_churn`, mocked model, full cache |
+| Mock KV churn, small | `./run.sh mock_kv_churn_small_probe --tag repro`, then `./run.sh mock_kv_churn_small --tag repro` | 1 × 1 | 1:30 / 3:00 | `kv_churn`, mocked model, 1,024 blocks |
+| Mock replay | `./run.sh mock_replay_probe --tag repro`, then `./run.sh mock_replay --tag repro` | 4 / 2 × 1 | 1:30 / 2:30 | the 6 h replay at ~100× `baseline_v1`'s load, model mocked |
+| Diagnostics | `./run.sh reset_check --tag repro`, `./run.sh timing_check --tag repro`, `./run.sh timing_check_pd --tag repro` | 1 × 1–2 | 0:45 | prefix-cache reset check; vLLM's per-request timing breakdown |
+| NIXL transfer test | `mkdir -p results/nixl_check && sbatch slurms/nixl_check.slurm` | 1 × 2 | short | checks GPU-to-GPU KV transfer before `pd_*` (see `bench/nixl_check.py`) |
+
+Notes:
+
+- **Probes come first.** A `*_probe` experiment doubles the rate until the server saturates. The full sweep's
+  rates were chosen from it. To reproduce the committed sweeps exactly, you can skip the probe and run the
+  full sweep with its committed config.
+- **Mock-GPU runs** use `--worker-cls mock_gpu.MockWorker --load-format dummy`. After a real startup, the
+  forward pass and sampler are skipped. The scheduler and KV-cache block manager still run for real. Mock
+  latencies are not inference latencies. See [Mock-GPU runs](../vllm_playground/workload_sim.md#mock-gpu-runs-vllms-cpu-cost).
+- **`baseline_v1` reruns.** The committed `baseline_v1` and `baseline_v1_sync_sched` originally had false
+  prefix-cache hits at 4 rates, because each rate reused the previous rate's prompts. Those runs were rerun
+  (`baseline_v1_rerun`, `baseline_v1_sync_sched_rerun`) and merged in with `bench/merge_rerun.py`. Each
+  affected folder has a `MERGED.md` explaining this. The workload simulator now resets the prefix cache before
+  every run, so a fresh `./run.sh baseline_v1 --tag repro` gives the corrected numbers directly. You only need
+  the `*_rerun` experiments to reproduce the patching step itself:
+  `python bench/merge_rerun.py baseline_v1 baseline_v1_rerun` (dry run; add `--apply`).
+- **Same requests.** The same seed, scenario, rate, duration, warmup and context settings give identical
+  requests. Your `_repro` runs therefore use the same arrivals and prompts as the committed runs.
+
+### H.4 Post-process
+
+- **Mock runs:** `python3 bench/mock_steps.py results/<experiment>_repro/<run>` writes
+  `mock_steps_summary.{csv,md}`: per-step cycle/worker/engine time and µs per request and per token.
+- **Profiled runs:** open `profile.svg` (py-spy flamegraph) in a browser.
+
+### H.5 Check and compare
+
+In each `*_summary.csv`, check that `successes` equals `requests`, that `client_max_lag_ms` is small (the
+simulator warns above 100 ms), and that `srv_prefix_cache_hit_rate` ≈ 0. Every column is defined in
+[workload_sim.md → Summary metrics](../vllm_playground/workload_sim.md#summary-metrics).
+
+Then browse the results in Grafana on a machine with [Docker](https://docs.docker.com/compose/). Copy or pull
+`vllm_playground/results/` there first:
+
+```bash
+cd vllm_playground/grafana
+docker compose up -d              # reads ../results; then open http://localhost:3000
+docker compose run --rm loader    # after adding results; then refresh the browser
+```
+
+Use **vLLM: compare experiments** to put e.g. `kv_churn` and `kv_churn_repro` side by side. The
+[comparability table](SERVING-AND-GRAFANA.md#53-which-experiments-are-comparable) lists which experiments can be
+compared at which rates. Dashboard details are in [`vllm_playground/grafana/README.md`](../vllm_playground/grafana/README.md).
+
+## I. Python vs Rust KV cache in serving
+
+The same serving experiments, with vLLM's Python `BlockPool` replaced by the Rust pool from
+`rust_kv_cache/`. Python stays the default. The environment variable `VLLM_KV_CACHE_BACKEND=rust` selects
+Rust when the engine starts.
+
+### I.1 Build the extension into the serving venv
+
+This is the same build as section C, but **into `vllm/.venv`**, the environment the servers run in. Use the
+Rust toolchain from step H.1.0 ([rustup](https://www.rust-lang.org/tools/install) installs it in `~/.cargo/bin`).
+These are the same commands as the Rust section of `setup_vllm.md`:
+
+```bash
+export PATH="$HOME/.cargo/bin:$PATH"
+unset CONDA_PREFIX                      # maturin refuses to run with both a conda env and a venv active
+source vllm/.venv/bin/activate
+uv pip install --python vllm/.venv/bin/python --no-deps 'maturin>=1.16,<2'   # once; the venv has no pip
+python -m maturin develop --uv --manifest-path rust_kv_cache/Cargo.toml --release --locked
+python -c 'import _rust_kv_cache as m; print(m.__version__, m.API_VERSION, m.BUILD_PROFILE)'   # 0.2.0 2 release
+```
+
+The vLLM build from `setup_vllm.md` doesn't change. vLLM only imports the Rust pool when the backend is
+`rust`. Optional CPU checks on the login node, after
+`uv pip install --python vllm/.venv/bin/python pytest pytest-asyncio tblib` (test-only packages, not vLLM
+dependencies):
+`(cd vllm && python -m pytest --noconftest -q tests/v1/core/test_rust_block_pool.py)` (18 tests). The
+Rust unit tests from section G work too, after
+`export LD_LIBRARY_PATH="$(python -c 'import sysconfig; print(sysconfig.get_config_var("LIBDIR"))')"`.
+
+### I.2 Smoke test, then matched runs
+
+Set the backend in the submitting shell (`run.sh` submits with `--export=ALL`) and **keep the experiment JSON
+unchanged**. Only the tag differs:
+
+```bash
+cd vllm_playground
+VLLM_KV_CACHE_BACKEND=rust ./run.sh mock_smoke --tag rust_check          # ~10 min; check the log first
+VLLM_KV_CACHE_BACKEND=rust ./run.sh mock_kv_churn_small --tag rust       # -> results/mock_kv_churn_small_rust/
+VLLM_KV_CACHE_BACKEND=rust ./run.sh mock_replay --tag rust               # -> results/mock_replay_rust/
+VLLM_KV_CACHE_BACKEND=rust ./run.sh mock_kv_churn --tag rust             # optional, more mock workloads
+VLLM_KV_CACHE_BACKEND=rust ./run.sh mock_baseline --tag rust
+VLLM_KV_CACHE_BACKEND=rust ./run.sh kv_churn_small --tag rust            # optional, real GPU
+```
+
+With a backend set, each job writes the engine's own record of the pool it built to `<run>/kv_backend/pool-*.json`.
+It aborts with `KV backend check FAILED` if that record doesn't match the requested backend. A good
+`slurm-*.out` contains `KV backend check ok: vllm.v1.core.rust_block_pool.RustBlockPool …`. Don't label a run
+"Rust" without that line.
+
+The Rust pool supports one plain full-attention cache group, with prefix caching on or off. It refuses KV
+connectors, so **not** `pd_*`/`timing_check_pd`. It also refuses speculative decoding, sliding-window/hybrid
+models, context parallelism, KV events and block-residency metrics.
+
+**Compare** `<experiment>` with `<experiment>_rust` in the Grafana compare dashboard (H.5). Same JSON and same
+seeds mean the same requests at every rate. The committed Python results were produced with vLLM commit
+`6257033af`, the parent of the Rust commits, whose Python path is unchanged. For a strictly same-commit
+comparison, also run `VLLM_KV_CACHE_BACKEND=python ./run.sh <experiment> --tag python`. Run Python and Rust
+on the same node type, and avoid sharing a node with other jobs. Mock runs show differences in CPU
+bookkeeping most clearly. Real-GPU runs show whether those differences matter for end-to-end latency.
+
+### I.3 Real-GPU gated comparison and offline inference (Codex's helper)
+
+[Victor's V2 morning guide](VICTOR-RUST-KV-V2-MORNING.md) describes an alternative gated workflow,
+`rust_kv_cache/run_v2_comparison.py`. It runs preflights, native and vLLM tests, an offline `LLM.generate`
+Python/Rust token-ID comparison, and then the `smoke` (and optionally `baseline_v1` scheduler) HTTP
+experiments for both backends, with startup evidence checks. Use these pins with its commands:
 
 ```bash
 export PARENT_SHA="$(git rev-parse HEAD)"
 export VLLM_SHA="$(git rev-parse HEAD:vllm)"
 ```
 
-Select the backend before starting an engine:
-
-```bash
-export VLLM_KV_CACHE_BACKEND=python
-# For the matched Rust process:
-export VLLM_KV_CACHE_BACKEND=rust
-```
-
-In PowerShell the equivalent is `$env:VLLM_KV_CACHE_BACKEND = 'rust'`.
-Python remains the default. Unsupported Rust configurations fail explicitly.
-Setting the variable is not sufficient proof of selection: run the preflight
-and retain the actual serving worker's startup pool evidence.
-
-For an offline model comparison, use the existing local model and fresh output
-directories in the working GPU environment:
+For an offline model comparison on a GPU node, with fresh output directories:
 
 ```bash
 python -B rust_kv_cache/benchmark_inference.py --backend python --model "$MODEL" --output benchmarks/results/rust-kv-cache-v2/inference-repeat-01-python
 python -B rust_kv_cache/benchmark_inference.py --backend rust --model "$MODEL" --compare-to benchmarks/results/rust-kv-cache-v2/inference-repeat-01-python/outputs.json --output benchmarks/results/rust-kv-cache-v2/inference-repeat-01-rust
 ```
 
-The driver verifies actual backend construction and exact greedy output IDs.
-Keep model, cache state, pool capacity, GPU settings, prompts, seed, and trial
-counts equivalent. It saves complete-generation latency and throughput; it
-does not derive TTFT or inter-token latency from batch elapsed time. `--profile`
-adds a separate instrumented CPU/CUDA trace, rather than contaminating the
-uninstrumented timing trials.
+The driver checks which backend was actually constructed and that the greedy output IDs match exactly. It
+records complete-generation latency and throughput. It does not derive TTFT or inter-token latency (use the
+HTTP experiments for those). `--profile` adds a separate instrumented CPU/CUDA trace.
 
-For HTTP TTFT, ITL/TPOT, throughput, request latency, queueing, failures, and
-KV-use metrics, use the existing `vllm_playground` smoke and scheduler
-experiments through the gated helper described in the morning guide. Keep
-Python/Rust runs in separate, uniquely tagged directories. The existing
-Grafana loader/dashboard reads their unchanged CSV schema; select the two
-experiment tags in separate views as described there. CPU scheduling time and
-GPU idle intervals require corresponding profiler evidence, not an inference
-from throughput or Grafana alone.
-
-A faster CPU bookkeeping component can matter when it delays useful GPU work.
-It may not change inference latency when that work is overlapped or another
-stage dominates. Report measured CPU improvements, local CUDA correctness,
-and target serving performance as separate results.
+A faster CPU bookkeeping component matters only when it delays useful GPU work. It may not change inference
+latency when that work overlaps with GPU execution or another stage dominates. Report measured CPU
+improvements, local CUDA correctness, and target serving performance as separate results.

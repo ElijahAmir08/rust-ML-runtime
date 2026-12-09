@@ -1,0 +1,18 @@
+{
+  "description": "Quick check (~10 min) of mock-GPU runs: model execution skipped (mock_gpu.py), server profiled with py-spy",
+  "notes": "Same server as baseline_v1, but the forward pass, logits and sampler are replaced by random tokens after startup; everything else in vLLM (API server, tokenizer, scheduler, KV block manager, worker input prep and GPU copies, detokenizer) runs for real. Writes mock_steps.csv (per-step timing) and profile.svg (py-spy flamegraph). Run with --tag <something>.",
+  "seed": 0,
+  "server": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "max_model_len": 8192,
+    "args": [],
+    "venv": "../vllm/.venv",
+    "mock_gpu": {"step_ms": 0},
+    "profile": true
+  },
+  "slurm": {"partition": "gpu", "gpus": 1, "cpus": 8, "mem": "64G", "time": "0:45:00"},
+  "runs": [
+    {"name": "scheduler", "mode": "sweep", "scenario": "scheduler",
+     "rates": [2, 6], "repeats": 1, "duration": 30, "warmup": 10}
+  ]
+}
