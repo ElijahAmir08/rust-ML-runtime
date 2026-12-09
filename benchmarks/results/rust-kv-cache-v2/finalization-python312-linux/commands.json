@@ -1,0 +1,170 @@
+[
+  {
+    "label": "create-venv",
+    "command": [
+      "/home/mitch/codex-rust-kv-v2-20261208/normal/tools/uv",
+      "venv",
+      "--python",
+      "/usr/bin/python3.12",
+      "/home/mitch/codex-kv-finalize-20261208/venv"
+    ],
+    "cwd": "/mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime",
+    "exit_code": 0,
+    "elapsed": 0.12012809600000196,
+    "log": "/home/mitch/codex-kv-finalize-20261208/logs/create-venv.txt"
+  },
+  {
+    "label": "install-build-tools",
+    "command": [
+      "/home/mitch/codex-rust-kv-v2-20261208/normal/tools/uv",
+      "pip",
+      "install",
+      "--python",
+      "/home/mitch/codex-kv-finalize-20261208/venv/bin/python",
+      "maturin>=1.16,<2",
+      "ziglang==0.14.1"
+    ],
+    "cwd": "/mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime",
+    "exit_code": 0,
+    "elapsed": 10.342293737999995,
+    "log": "/home/mitch/codex-kv-finalize-20261208/logs/install-build-tools.txt"
+  },
+  {
+    "label": "build-develop-release",
+    "command": [
+      "/home/mitch/codex-kv-finalize-20261208/venv/bin/python",
+      "-m",
+      "maturin",
+      "develop",
+      "--uv",
+      "--manifest-path",
+      "/mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime/rust_kv_cache/Cargo.toml",
+      "--release",
+      "--locked"
+    ],
+    "cwd": "/mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime",
+    "exit_code": 1,
+    "elapsed": 0.24168114799999785,
+    "log": "/home/mitch/codex-kv-finalize-20261208/logs/build-develop-release.txt"
+  },
+  {
+    "label": "build-develop-release-activated",
+    "command": [
+      "/home/mitch/codex-kv-finalize-20261208/venv/bin/python",
+      "-m",
+      "maturin",
+      "develop",
+      "--uv",
+      "--manifest-path",
+      "/mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime/rust_kv_cache/Cargo.toml",
+      "--release",
+      "--locked"
+    ],
+    "cwd": "/mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime",
+    "exit_code": 0,
+    "elapsed": 22.271686520000003,
+    "log": "/home/mitch/codex-kv-finalize-20261208/logs/build-develop-release-activated.txt"
+  },
+  {
+    "label": "extension-metadata",
+    "command": [
+      "/home/mitch/codex-kv-finalize-20261208/venv/bin/python",
+      "-c",
+      "import _rust_kv_cache as m; print(m.__version__, m.API_VERSION, m.BUILD_PROFILE)"
+    ],
+    "cwd": "/mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime",
+    "exit_code": 0,
+    "elapsed": 0.025040775999997322,
+    "log": "/home/mitch/codex-kv-finalize-20261208/logs/extension-metadata.txt"
+  },
+  {
+    "label": "installed-help-outside",
+    "command": [
+      "/home/mitch/codex-kv-finalize-20261208/venv/bin/demo-kv",
+      "--help"
+    ],
+    "cwd": "/home/mitch/codex-kv-finalize-20261208/outside",
+    "exit_code": 0,
+    "elapsed": 0.07482175600000573,
+    "log": "/home/mitch/codex-kv-finalize-20261208/logs/installed-help-outside.txt"
+  },
+  {
+    "label": "installed-quick-outside",
+    "command": [
+      "/home/mitch/codex-kv-finalize-20261208/venv/bin/demo-kv",
+      "--quick",
+      "--output",
+      "/home/mitch/codex-kv-finalize-20261208/installed-results"
+    ],
+    "cwd": "/home/mitch/codex-kv-finalize-20261208/outside",
+    "exit_code": 0,
+    "elapsed": 0.9651739619999944,
+    "log": "/home/mitch/codex-kv-finalize-20261208/logs/installed-quick-outside.txt"
+  },
+  {
+    "label": "portable-quick-outside",
+    "command": [
+      "/home/mitch/codex-kv-finalize-20261208/venv/bin/python",
+      "-B",
+      "/mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime/scripts/demo_kv.py",
+      "--quick",
+      "--output",
+      "/home/mitch/codex-kv-finalize-20261208/portable-results"
+    ],
+    "cwd": "/home/mitch/codex-kv-finalize-20261208/outside",
+    "exit_code": 0,
+    "elapsed": 1.100936818000008,
+    "log": "/home/mitch/codex-kv-finalize-20261208/logs/portable-quick-outside.txt"
+  },
+  {
+    "label": "launcher-unit-tests",
+    "command": [
+      "/home/mitch/codex-kv-finalize-20261208/venv/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime/rust_kv_cache/tests",
+      "-p",
+      "test_demo_kv.py",
+      "-v"
+    ],
+    "cwd": "/mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime",
+    "exit_code": 0,
+    "elapsed": 0.5546842929999798,
+    "log": "/home/mitch/codex-kv-finalize-20261208/logs/launcher-unit-tests.txt"
+  },
+  {
+    "label": "install-pytest",
+    "command": [
+      "/home/mitch/codex-rust-kv-v2-20261208/normal/tools/uv",
+      "pip",
+      "install",
+      "--python",
+      "/home/mitch/codex-kv-finalize-20261208/venv/bin/python",
+      "pytest>=8,<10"
+    ],
+    "cwd": "/mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime",
+    "exit_code": 0,
+    "elapsed": 0.6703050520000033,
+    "log": "/home/mitch/codex-kv-finalize-20261208/logs/install-pytest.txt"
+  },
+  {
+    "label": "complete-linux-unittest",
+    "command": [
+      "/home/mitch/codex-kv-finalize-20261208/venv/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "rust_kv_cache/tests",
+      "-v"
+    ],
+    "cwd": "/mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime",
+    "exit_code": 0,
+    "elapsed": 2.6960614060000125,
+    "log": "/home/mitch/codex-kv-finalize-20261208/logs/complete-linux-unittest.txt"
+  }
+]

@@ -1,0 +1,8 @@
+colorama==0.4.6
+iniconfig==2.3.1
+maturin==1.16.0
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0
+-e git+https://github.com/ElijahAmir08/rust-ML-runtime.git@fa1dfea532c355d403cee6c59b8b82f2f46287eb#egg=rust_kv_cache&subdirectory=..\..\..\..\..\..\.codex\worktrees\kv-v2-finalize\rust-ml-runtime\rust_kv_cache

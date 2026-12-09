@@ -1,0 +1,41 @@
+{
+  "platform": "Windows",
+  "python": "3.12",
+  "numpy": "2.5.5",
+  "release_build": "passed",
+  "rust_scheduler_tests": 6,
+  "rust_native_example_tests": 2,
+  "python_extension_tests": 52,
+  "python_benchmark_tests": 19,
+  "skips": 0,
+  "quick_runner": "complete",
+  "runner_commands_exit_zero": 9,
+  "source_and_binary_hashes_verified": true,
+  "output": "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\ffi_testing\\target\\finalization-fifo-current-main-final-quick",
+  "rows": {
+    "queue-1": {
+      "raw.csv": 336,
+      "summary.csv": 84
+    },
+    "simulation-1": {
+      "raw.csv": 24,
+      "summary.csv": 6
+    },
+    "native-1": {
+      "raw.csv": 132,
+      "summary.csv": 12
+    },
+    "interleaved-1": {
+      "raw.csv": 192,
+      "summary.csv": 48
+    }
+  },
+  "initial_failure": "Eager utils import loaded ffi_probe before Maturin rebuilt its Windows extension, locking the .pyd",
+  "fix": "Defer native imports until queue construction or explicit loaded-extension identification; construction remains outside timers",
+  "regression": "Fresh child interpreter confirms importing utils does not load ffi_probe; factory constructs a functioning actual PyRequestQueue",
+  "retained_failed_runs": [
+    "ffi_testing/target/finalization-fifo-current-main-quick",
+    "ffi_testing/target/finalization-fifo-current-main-fixed-quick"
+  ],
+  "scope": "Finalization reproduction smoke after integrating current main; no new inference or rigorous performance claim"
+}

@@ -1,0 +1,22 @@
+Native extension: version 0.2.0, API 2, profile release
+Python: C:\Users\mitch\.codex\worktrees\kv-v2-finalize\rust-ML-runtime\.venv\Scripts\python.exe
+Project: C:\Users\mitch\.codex\worktrees\kv-v2-finalize\rust-ML-runtime
+Quick demonstration: small sample, not a rigorous full experiment
+16-token blocks; cold requests and warm shared-prefix reuse; two decode steps.
+These are CPU source-harness manager-workflow measurements, including PyO3 overhead. They are not end-to-end GPU inference speedups.
+Saved 32 raw rows and 8 workflow summaries to C:\Users\mitch\.codex\worktrees\kv-v2-finalize\rust-ML-runtime\benchmarks\results\rust-kv-cache-v2\finalization-python312-windows\demo-portable
+cold_request         blocks=  1: Python/Rust 1.033x
+cold_request         blocks=128: Python/Rust 0.558x
+warm_shared_prefix   blocks=  1: Python/Rust 1.130x
+warm_shared_prefix   blocks=128: Python/Rust 1.979x
+These are CPU source-harness workflows, not inference speedups.
+
+Median time per complete request workflow (microseconds)
+Workload               Blocks    Python us      Rust us  Python/Rust
+cold_request                1        29.15        28.23        1.03x
+cold_request              128       183.41       328.40        0.56x
+warm_shared_prefix          1        27.64        24.45        1.13x
+warm_shared_prefix        128       238.09       120.30        1.98x
+A Python/Rust ratio above 1 means Rust took less time in this run.
+Results directory: C:\Users\mitch\.codex\worktrees\kv-v2-finalize\rust-ML-runtime\benchmarks\results\rust-kv-cache-v2\finalization-python312-windows\demo-portable
+These are CPU source-harness manager-workflow measurements, including PyO3 overhead. They are not end-to-end GPU inference speedups.

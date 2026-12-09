@@ -1,0 +1,10 @@
+{
+  "description": "Checks that resetting the prefix cache between runs removes the cross-rate cache hits: baseline_v1's scheduler rates 2 then 4 (rate 4 had a 35-40% hit rate there), same seed and lengths.",
+  "seed": 0,
+  "server": {"model": "Qwen/Qwen2.5-7B-Instruct", "max_model_len": 8192, "args": [], "venv": "../vllm/.venv"},
+  "slurm": {"time": "0:45:00"},
+  "runs": [
+    {"name": "scheduler", "mode": "sweep", "scenario": "scheduler",
+     "rates": [2, 4], "repeats": 1, "duration": 180, "warmup": 45, "prime": false}
+  ]
+}

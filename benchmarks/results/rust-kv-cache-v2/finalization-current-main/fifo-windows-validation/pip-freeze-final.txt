@@ -1,0 +1,3 @@
+-e git+https://github.com/ElijahAmir08/rust-ML-runtime.git@b9989efa24b947b4de8129e4f982c69c9d6935de#egg=ffi_probe&subdirectory=..\..\..\..\..\..\.codex\worktrees\kv-v2-finalize\rust-ml-runtime\ffi_testing\ffi_probe
+maturin==1.16.0
+numpy==2.5.5

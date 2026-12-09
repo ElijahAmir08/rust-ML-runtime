@@ -1,0 +1,2 @@
+COMMAND: ["bash", "-n"]
+CWD: /mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime

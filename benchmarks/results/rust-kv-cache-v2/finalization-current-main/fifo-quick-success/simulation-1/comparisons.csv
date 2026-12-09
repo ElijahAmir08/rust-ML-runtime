@@ -1,0 +1,7 @@
+queue_size,mode,batch_size,input_layout,operation,baseline,baseline_ns_per_request,ns_per_request,baseline_over_mode
+17,rust_bulk_simulation,17,complete_pipeline,simulate,python_reference,233.2068311195446,156.76470588235293,1.4876233129576955
+17,rust_bulk_simulation,17,complete_pipeline,simulate,rust_queue_python_simulation,457.3529411764706,156.76470588235293,2.9174484052532836
+17,rust_queue_python_simulation,1,complete_pipeline,simulate,python_reference,233.2068311195446,457.3529411764706,0.5099056114510943
+103,rust_bulk_simulation,103,complete_pipeline,simulate,python_reference,223.05825242718447,98.25242718446601,2.2702569169960474
+103,rust_bulk_simulation,103,complete_pipeline,simulate,rust_queue_python_simulation,385.24271844660194,98.25242718446601,3.9209486166007905
+103,rust_queue_python_simulation,1,complete_pipeline,simulate,python_reference,223.05825242718447,385.24271844660194,0.5790070564516129

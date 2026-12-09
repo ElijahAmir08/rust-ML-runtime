@@ -8,6 +8,11 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 *.py[cod]
+*.so
+*.dylib
+
+# Disposable live demos; saved research measurements remain tracked.
+benchmarks/results/rust-kv-cache-v2/demo-*/
 
 # Downloaded workload trace
 vllm_playground/AzureLLMInferenceTrace_conv_1week.csv

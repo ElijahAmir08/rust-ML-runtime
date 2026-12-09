@@ -8,5 +8,12 @@ requires-python = ">=3.10"
 dynamic = ["version"]
 description = "Experimental persistent block bookkeeping for the CMPSC 263 vLLM study"
 
+[project.scripts]
+demo-kv = "rust_kv_demo:main"
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
 [tool.maturin]
 module-name = "_rust_kv_cache"
+python-packages = ["rust_kv_demo"]

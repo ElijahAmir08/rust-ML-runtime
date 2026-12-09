@@ -6,7 +6,7 @@ This report summarizes the full local run we did, and the measurements are visib
 
 We compared Python's 'collections.dequeue' with the Rust queue called through PyO3. The motivation was to investigate whether moving CPU-side request handling work into Rust could help a runtime such as vLLM. Before trying an integration, we  needed to understand what happened when Python called Rust, how data conversion affects time to complete, and how much work Rust should perform per call. 
 
-This report uses the full local run results. The measurements are saved in [my-full-study](../benchmarks/results/my-full-study/), with a [combined overview](../benchmarks/results/my-full-study/study-summary.md) and [commands](../benchmarks/results/my-full-study/suite.json).
+This report uses the full local run results. The measurements are saved in [my-full-study](../ffi_testing/benchmarks/results/my-full-study/), with a [combined overview](../ffi_testing/benchmarks/results/my-full-study/study-summary.md) and [commands](../ffi_testing/benchmarks/results/my-full-study/suite.json).
 
 
 
@@ -249,7 +249,7 @@ on combined enqueue/dequeue median time. A possible integration should therefore
 into and out of Rust, rather than use one faster method as its success measure.
 
 ## 11. Limitations and relevance to vLLM
-The [static compatibility analysis](vllm-integration-analysis.md) examines the
+The [static compatibility analysis](vLLM-integration-analysis.md) examines the
 locally available request queue and scheduler. 
 
 For a possible vLLM integration, these observations suggest three experiments:

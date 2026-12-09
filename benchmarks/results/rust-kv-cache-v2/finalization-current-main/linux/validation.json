@@ -1,0 +1,26 @@
+{
+  "scope": "Finalization CPU tests after integration of current main serving/Grafana framework; no GPU or jobs",
+  "linux_python": "3.12.3",
+  "full_unittest": {
+    "run": 104,
+    "passed": 104,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0
+  },
+  "bash_syntax": [
+    "vllm_playground/run.sh",
+    "vllm_playground/slurms/_job.slurm"
+  ],
+  "guide_bash_blocks_syntax_checked": 9,
+  "dry_run_scheduler_configs": [
+    "smoke",
+    "baseline_v1"
+  ],
+  "tested_file_sha256": {
+    "vllm_playground/run.sh": "b556eb4d72e9a3b66e10780e23889f3b13f961bfe101d5353475e4edecb8a964",
+    "vllm_playground/slurms/_job.slurm": "87f9bc00487310a775878db6ee38b9a92184086ccbaa5d06a93e1fc4e89a2bc3",
+    "rust_kv_cache/tests/test_v2_comparison.py": "f3c49ccd6053114cad60e2d718fd85a6ecc74789ff1a066f67f2af7ffbfc2437",
+    "docs/VICTOR-RUST-KV-V2-MORNING.md": "ba54a6a3b63b34bfd90447138c50dc9a891bcefeb95d51c29c235983e891debb"
+  }
+}

@@ -459,6 +459,46 @@ class ComparisonSafetyTests(unittest.TestCase):
         self.assertEqual(result.exception.code, 2)
 
     @unittest.skipUnless(os.name == "posix", "The workload runner executes on Linux")
+    def test_job_preserves_explicit_worker_evidence_directory(self):
+        bash = shutil.which("bash")
+        if bash is None:
+            self.skipTest("Bash is required to check job environment handling")
+        source = (comparison.ROOT / "vllm_playground/slurms/_job.slurm").read_text(
+            encoding="utf-8"
+        )
+        start = source.index('if [ -n "${VLLM_KV_CACHE_BACKEND:-}" ]; then')
+        finish = source.index("\nfi", start) + len("\nfi")
+        # Execute the actual job's startup-evidence stanza without starting a GPU server.
+        stanza = source[start:finish]
+        for explicit in (False, True):
+            with self.subTest(explicit=explicit):
+                run_dir = self.root / f"job-{explicit}"
+                expected = (
+                    self.root / "helper-worker" if explicit else run_dir / "kv_backend"
+                )
+                environment = os.environ.copy()
+                environment.update(RUN_DIR=str(run_dir), VLLM_KV_CACHE_BACKEND="rust")
+                environment.pop("VLLM_KV_CACHE_ATTESTATION_DIR", None)
+                if explicit:
+                    environment["VLLM_KV_CACHE_ATTESTATION_DIR"] = str(expected)
+                result = subprocess.run(
+                    [
+                        bash,
+                        "-c",
+                        "set -eu\n"
+                        + stanza
+                        + '\nprintf "%s" "$VLLM_KV_CACHE_ATTESTATION_DIR"',
+                    ],
+                    env=environment,
+                    capture_output=True,
+                    text=True,
+                    timeout=10,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout, str(expected))
+                self.assertTrue(expected.is_dir())
+
+    @unittest.skipUnless(os.name == "posix", "The workload runner executes on Linux")
     def test_framework_local_provenance_survives_missing_git(self):
         bash = shutil.which("bash")
         if bash is None:

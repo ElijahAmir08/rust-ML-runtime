@@ -1,0 +1,12 @@
+COMMAND: ["/home/mitch/codex-rust-kv-v2-20261208/normal/tools/uv", "pip", "install", "--python", "/home/mitch/codex-kv-finalize-20261208/venv/bin/python", "maturin>=1.16,<2", "ziglang==0.14.1"]
+CWD: /mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime
+Using Python 3.12.3 environment at: /home/mitch/codex-kv-finalize-20261208/venv
+Resolved 2 packages in 282ms
+Downloading ziglang (79.3MiB)
+Downloading maturin (10.3MiB)
+ Downloaded maturin
+ Downloaded ziglang
+Prepared 2 packages in 9.61s
+Installed 2 packages in 383ms
+ + maturin==1.16.0
+ + ziglang==0.14.1

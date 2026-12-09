@@ -15,6 +15,8 @@ enqueue(queue, d) and dequeue(queue, d) -> removed requests. Keys of `d` used he
   d["fresh_batches"]   (optional) makes d["batches"] anew before every cycle, outside the timers
 """
 
+from __future__ import annotations
+
 import argparse
 import csv
 import gc
@@ -35,9 +37,10 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from time import get_clock_info, perf_counter_ns
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from ffi_probe import PyRequestQueue
+if TYPE_CHECKING:
+    from ffi_probe import PyRequestQueue
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,6 +69,14 @@ def sliced_batches(requests: list[Request], batch_size: int) -> Iterator[list[Re
     # Generator bodies run during iteration, so slices made this way inside a timer are timed.
     for start in range(0, len(requests), batch_size):
         yield requests[start:start + batch_size]
+
+
+def make_rust_queue() -> PyRequestQueue:
+    # The study runner imports these helpers before rebuilding the extension.
+    # Loading the native module here avoids locking its .pyd during that build.
+    from ffi_probe import PyRequestQueue
+
+    return PyRequestQueue()
 
 
 # ---- timing and checking ----
@@ -254,7 +265,7 @@ def view_per_call(push_name: str, pop_name: str) -> QueueMode:
         for row in d["out"]:
             pop(row)
         return d["out"]
-    return (PyRequestQueue, enqueue, dequeue)
+    return (make_rust_queue, enqueue, dequeue)
 
 
 def index_per_call(push_name: str, pop_name: str) -> QueueMode:
@@ -269,7 +280,7 @@ def index_per_call(push_name: str, pop_name: str) -> QueueMode:
         for index in range(len(out)):
             pop(out, index)
         return out
-    return (PyRequestQueue, enqueue, dequeue)
+    return (make_rust_queue, enqueue, dequeue)
 
 
 def batch_per_call(push_name: str, pop_name: str) -> QueueMode:
@@ -284,18 +295,18 @@ def batch_per_call(push_name: str, pop_name: str) -> QueueMode:
         for out in d["out_batches"]:
             pop(out)
         return d["out"]
-    return (PyRequestQueue, enqueue, dequeue)
+    return (make_rust_queue, enqueue, dequeue)
 
 
 QUEUE_MODES: dict[str, QueueMode] = {  # mode: (make an empty queue, enqueue, dequeue)
     "deque_single": (deque, enqueue_deque, dequeue_deque),
     "deque_copy_single": (deque, enqueue_deque_copy, dequeue_deque_copy),
-    "rust_single": (PyRequestQueue, enqueue_rust, dequeue_rust),
+    "rust_single": (make_rust_queue, enqueue_rust, dequeue_rust),
     "rust_buffer_single": view_per_call("enqueue_buffer", "dequeue_into"),
     "rust_unsafe_buffer_single": index_per_call("enqueue_row_unsafe", "dequeue_row_unsafe"),
     "deque_batch": (deque, enqueue_deque_batch, dequeue_deque_batch),
     "deque_copy_batch": (deque, enqueue_deque_batch_copy, dequeue_deque_batch_copy),
-    "rust_batch": (PyRequestQueue, enqueue_rust_batch, dequeue_rust_batch),
+    "rust_batch": (make_rust_queue, enqueue_rust_batch, dequeue_rust_batch),
     "rust_buffer_batch": batch_per_call("enqueue_buffer", "dequeue_into"),
     "rust_unsafe_buffer_batch": batch_per_call("enqueue_buffer_unsafe", "dequeue_into_unsafe"),
 }
@@ -412,6 +423,8 @@ def file_hash(path: Path | str) -> str:
 
 
 def loaded_extension_path() -> Path:
+    # Benchmark children need the binary identity before constructing a queue.
+    importlib.import_module("ffi_probe")
     for name, module in list(sys.modules.items()):
         if name == "ffi_probe" or name.startswith("ffi_probe."):
             path = getattr(module, "__file__", "")

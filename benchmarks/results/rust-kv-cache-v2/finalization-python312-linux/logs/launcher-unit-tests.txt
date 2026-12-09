@@ -1,0 +1,23 @@
+COMMAND: ["/home/mitch/codex-kv-finalize-20261208/venv/bin/python", "-B", "-m", "unittest", "discover", "-s", "/mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime/rust_kv_cache/tests", "-p", "test_demo_kv.py", "-v"]
+CWD: /mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime
+test_debug_extension_warns (test_demo_kv.DemoTests.test_debug_extension_warns) ... ok
+test_default_output_names_are_unique (test_demo_kv.DemoTests.test_default_output_names_are_unique) ... ok
+test_existing_output_is_preserved (test_demo_kv.DemoTests.test_existing_output_is_preserved) ... ok
+test_explicit_incomplete_checkout_has_submodule_advice (test_demo_kv.DemoTests.test_explicit_incomplete_checkout_has_submodule_advice) ... ok
+test_full_command_uses_documented_workload (test_demo_kv.DemoTests.test_full_command_uses_documented_workload) ... ok
+test_help_does_not_load_extension (test_demo_kv.DemoTests.test_help_does_not_load_extension) ... ok
+test_incomplete_v2_binary_is_rejected (test_demo_kv.DemoTests.test_incomplete_v2_binary_is_rejected) ... ok
+test_launch_error_is_nonzero_and_readable (test_demo_kv.DemoTests.test_launch_error_is_nonzero_and_readable) ... ok
+test_missing_extension_has_build_advice (test_demo_kv.DemoTests.test_missing_extension_has_build_advice) ... ok
+test_old_extension_is_rejected (test_demo_kv.DemoTests.test_old_extension_is_rejected) ... ok
+test_portable_help_runs_from_another_directory (test_demo_kv.DemoTests.test_portable_help_runs_from_another_directory) ... ok
+test_quick_command_preserves_workload_and_interpreter (test_demo_kv.DemoTests.test_quick_command_preserves_workload_and_interpreter) ... ok
+test_relative_output_uses_invoking_directory (test_demo_kv.DemoTests.test_relative_output_uses_invoking_directory) ... ok
+test_source_checkout_resolves_outside_working_directory (test_demo_kv.DemoTests.test_source_checkout_resolves_outside_working_directory) ... ok
+test_subprocess_failure_is_propagated (test_demo_kv.DemoTests.test_subprocess_failure_is_propagated) ... ok
+test_summary_uses_measured_data (test_demo_kv.DemoTests.test_summary_uses_measured_data) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.284s
+
+OK

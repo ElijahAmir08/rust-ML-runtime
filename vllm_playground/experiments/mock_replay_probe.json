@@ -1,0 +1,59 @@
+{
+  "description": "Probe for mock_replay: the busiest trace hour replayed at 6x speed with the model mocked, at 4 scales of the trace's request rate",
+  "notes": "Replays 2024-05-14 13:30-14:30 UTC (the 14:00 peak; trace load 73 req/s on average, 85 in the busiest minute) at 6x speed, so each run lasts 10 min. rate_scale keeps that fraction of the trace's requests: [0.1139, 0.2277, 0.4554, 0.9108] give ~[50, 100, 200, 400] req/s on average (baseline_v1's replay used 0.0019, ~0.75 req/s, sized for the real GPU). Lengths are the trace's own (all requests, prompts mean ~1,600 tokens). Model execution mocked (mock_gpu.py, instant). Each scale is its own run (own job), to find where the mocked server stops keeping up with the trace before choosing rate_scale for mock_replay. Check client_max_lag_ms.",
+  "seed": 0,
+  "server": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "max_model_len": 8192,
+    "args": [],
+    "venv": "../vllm/.venv",
+    "mock_gpu": {
+      "step_ms": 0
+    }
+  },
+  "slurm": {
+    "partition": "gpu",
+    "gpus": 1,
+    "cpus": 8,
+    "mem": "64G",
+    "time": "1:30:00"
+  },
+  "runs": [
+    {
+      "name": "replay_x50",
+      "mode": "replay",
+      "start": "2024-05-14 13:30",
+      "hours": 1,
+      "speedup": 6,
+      "rate_scale": 0.1139,
+      "repeats": 1
+    },
+    {
+      "name": "replay_x100",
+      "mode": "replay",
+      "start": "2024-05-14 13:30",
+      "hours": 1,
+      "speedup": 6,
+      "rate_scale": 0.2277,
+      "repeats": 1
+    },
+    {
+      "name": "replay_x200",
+      "mode": "replay",
+      "start": "2024-05-14 13:30",
+      "hours": 1,
+      "speedup": 6,
+      "rate_scale": 0.4554,
+      "repeats": 1
+    },
+    {
+      "name": "replay_x400",
+      "mode": "replay",
+      "start": "2024-05-14 13:30",
+      "hours": 1,
+      "speedup": 6,
+      "rate_scale": 0.9108,
+      "repeats": 1
+    }
+  ]
+}

@@ -15,6 +15,7 @@ export MAX_JOBS=4
 export CUDA_HOME=/sw/cuda/cuda-12.9
 export TORCH_CUDA_ARCH_LIST="7.0"
 uv pip install -e . --no-build-isolation
+uv pip install pandas   # needed by vllm_playground/workload_sim; not a vLLM dependency
 ```
 
 ### Optional: NIXL, for disaggregated prefill/decode (P/D)
@@ -32,3 +33,20 @@ uv pip install "nixl>=0.7.1,<0.10.0"
 
 
 
+
+### Optional: Rust KV-cache backend
+The steps above are all you need for the default (Python) KV cache: vLLM only loads the Rust block pool when
+`VLLM_KV_CACHE_BACKEND=rust` is set. To run experiments with the Rust backend, also build the Rust extension
+**into this venv** (needs a Rust toolchain from [rustup](https://www.rust-lang.org/tools/install), Rust ≥ 1.85).
+From the project root (`rust-ML-runtime/`, one level above `vllm/`):
+```
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh   # once, if `cargo` isn't installed
+export PATH="$HOME/.cargo/bin:$PATH"
+unset CONDA_PREFIX      # maturin refuses to run if a conda env and the venv are both active
+source vllm/.venv/bin/activate
+uv pip install --python vllm/.venv/bin/python --no-deps 'maturin>=1.16,<2'
+python -m maturin develop --uv --manifest-path rust_kv_cache/Cargo.toml --release --locked
+```
+- Check it: `python -c 'import _rust_kv_cache as m; print(m.__version__, m.API_VERSION, m.BUILD_PROFILE)'` must print `0.2.0 2 release`.
+- Rebuild after changing anything in `rust_kv_cache/src/`.
+- Using it in experiments: see "Python vs Rust KV cache in serving" in `docs/REPRODUCING-RESULTS.md`.

@@ -1,0 +1,102 @@
+{
+  "started_utc": "2026-12-09T04:09:56.905295+00:00",
+  "command": [
+    "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\ffi_testing\\ffi_probe\\.venv\\Scripts\\python.exe",
+    "benchmarks/benchmark_simulation.py",
+    "--seed",
+    "263",
+    "--release-library",
+    "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\ffi_testing\\target\\ffi-probe\\release\\ffi_probe.dll",
+    "--output",
+    "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\ffi_testing\\target\\finalization-fifo-current-main-final-quick\\simulation-1",
+    "--sizes",
+    "17",
+    "103",
+    "--warmups",
+    "1",
+    "--trials",
+    "3",
+    "--min-sample-ms",
+    "0.2"
+  ],
+  "parameters": {
+    "sizes": [
+      17,
+      103
+    ],
+    "min_sample_ms": 0.2,
+    "warmups": 1,
+    "trials": 3,
+    "seed": 263,
+    "output": "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\ffi_testing\\target\\finalization-fifo-current-main-final-quick\\simulation-1",
+    "release_library": "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\ffi_testing\\target\\ffi-probe\\release\\ffi_probe.dll"
+  },
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "python_executable": "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\ffi_testing\\ffi_probe\\.venv\\Scripts\\python.exe",
+  "python_implementation": "CPython",
+  "gil_enabled": null,
+  "os": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 158 Stepping 12, GenuineIntel",
+  "cpu_model": "Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",
+  "logical_cpus": 16,
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-pc-windows-msvc\nrelease: 1.99.1\nLLVM version: 23.1.1",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "maturin": "1.16.0",
+  "git_head": null,
+  "git_status": null,
+  "clock": {
+    "implementation": "QueryPerformanceCounter()",
+    "resolution_seconds": 1e-07,
+    "monotonic": true,
+    "adjustable": false
+  },
+  "empty_timer_pair_mean_ns": 88.79,
+  "gc_policy": "Cyclic GC disabled during samples; reference counting remains active",
+  "build_profile": "release (loaded extension hash matches supplied release artifact)",
+  "extension_path": "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\ffi_testing\\ffi_probe\\.venv\\Lib\\site-packages\\ffi_probe\\ffi_probe.cp312-win_amd64.pyd",
+  "release_library": "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\ffi_testing\\target\\ffi-probe\\release\\ffi_probe.dll",
+  "extension_sha256": "c8a754ca3f6cc1ee07403dd73d5d653e69098b95d922f574ab77890fe22a8d88",
+  "release_library_sha256": "c8a754ca3f6cc1ee07403dd73d5d653e69098b95d922f574ab77890fe22a8d88",
+  "build_environment": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_PROFILE_RELEASE_OPT_LEVEL": null,
+    "CARGO_PROFILE_RELEASE_DEBUG": null,
+    "PYO3_PYTHON": "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\ffi_testing\\ffi_probe\\.venv\\Scripts\\python.exe",
+    "PYTHONHASHSEED": null
+  },
+  "source_sha256": {
+    "rust_scheduler/src/lib.rs": "a87efaefc185096bfdeb16f3ac591d3aacf51d13d211cc324934f2122e2be023",
+    "rust_scheduler/Cargo.toml": "54ebc80fd5d26f793b237abe24e08b47a2f025135219cf3138f3b40111a1ecb4",
+    "ffi_probe/src/lib.rs": "4e0c76ca9258fc1248199a00753d233e68f5741f983f9bda092fbfe5660c9a96",
+    "ffi_probe/Cargo.toml": "72c7a85a274b5ffa8fb31954f4ae6a04d441077d5356da5448bff5c1ddd9f58d",
+    "ffi_probe/Cargo.lock": "2df357eb49842f5d3752657c7ff5ccdce4baa7622e455073cd6cbb8df2ad44fa",
+    "ffi_probe/pyproject.toml": "820ba562d4a021739a4cb412de925cd302c389859a085f77d1e09a6566994a24",
+    "ffi_probe/tests/test_queue.py": "aa8647f7fd5a2732acc2855563441bf63f4dc434da889b0b80a379f090b53a19",
+    "benchmarks/utils.py": "9b5c998cec76804c4cdde855a98335c92d52deef432347da93558ea2cf8c7895",
+    "benchmarks/tests/test_utils.py": "2d6d23db2c34d1db1c3ca51f1660b96fb2858252182e3ad3e0f2102fba66ccf0",
+    "benchmarks/benchmark_simulation.py": "4b6b1233cc4707cf1210c52fdda16a6275f89507926b650a66cb8423f45d0139",
+    "benchmarks/tests/test_simulation_benchmark.py": "2f0c32122c6a51888de1d4b1d689d32964745d2664943ae7e0bac8abac6e2801",
+    "ffi_probe/tests/test_simulation.py": "fa5ff3e6c2a96adef8900a7598c5151fb7df2af2c0a522d60cd9479e35d24843"
+  },
+  "workload": "Full FIFO simulation: common Python inputs to complete Python records",
+  "timing_scope": {
+    "included": [
+      "queue construction/loading",
+      "simulation",
+      "output allocation/conversion",
+      "function call"
+    ],
+    "excluded": [
+      "fixture generation",
+      "record validation",
+      "final output teardown"
+    ],
+    "note": "All modes check finish overflow. Rust bulk also checks while loading before running the unchanged simulator. Numeric inputs are valid u64 fixtures."
+  },
+  "finished_utc": "2026-12-09T04:09:57.269152+00:00",
+  "case_count": 6,
+  "raw_rows": 24,
+  "status": "complete"
+}

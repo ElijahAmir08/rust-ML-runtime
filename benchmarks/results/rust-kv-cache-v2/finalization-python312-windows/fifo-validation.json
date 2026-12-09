@@ -1,0 +1,32 @@
+{
+  "platform": "Windows",
+  "python": "3.12",
+  "release_build": "passed",
+  "rust_scheduler_tests": 6,
+  "rust_native_example_tests": 2,
+  "python_extension_tests": 23,
+  "python_benchmark_tests": 13,
+  "quick_runner": "complete",
+  "runner_commands_exit_zero": 9,
+  "source_and_binary_hashes_verified": true,
+  "output": "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\target\\finalization-fifo-quick",
+  "rows": {
+    "queue-1": {
+      "raw.csv": 336,
+      "summary.csv": 84
+    },
+    "simulation-1": {
+      "raw.csv": 24,
+      "summary.csv": 6
+    },
+    "native-1": {
+      "raw.csv": 132,
+      "summary.csv": 12
+    },
+    "interleaved-1": {
+      "raw.csv": 192,
+      "summary.csv": 48
+    }
+  },
+  "scope": "Finalization reproduction smoke; not new rigorous performance evidence"
+}

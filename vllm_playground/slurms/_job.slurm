@@ -28,7 +28,7 @@ fi
 # KV-cache block bookkeeping backend (python|rust), from VLLM_KV_CACHE_BACKEND in the submitting shell
 # (sbatch --export=ALL). When set, the engine writes a JSON proof of the pool it actually built here.
 if [ -n "${VLLM_KV_CACHE_BACKEND:-}" ]; then
-  export VLLM_KV_CACHE_ATTESTATION_DIR="$RUN_DIR/kv_backend"
+  export VLLM_KV_CACHE_ATTESTATION_DIR="${VLLM_KV_CACHE_ATTESTATION_DIR:-$RUN_DIR/kv_backend}"
   mkdir -p "$VLLM_KV_CACHE_ATTESTATION_DIR"
 fi
 

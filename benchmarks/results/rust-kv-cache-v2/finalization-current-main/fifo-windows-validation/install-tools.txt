@@ -1,0 +1,12 @@
+Collecting maturin==1.16.0
+  Using cached maturin-1.16.0-py3-none-win_amd64.whl.metadata (17 kB)
+Collecting numpy<3,>=2
+  Downloading numpy-2.5.5-cp312-cp312-win_amd64.whl.metadata (6.6 kB)
+Using cached maturin-1.16.0-py3-none-win_amd64.whl (10.6 MB)
+Downloading numpy-2.5.5-cp312-cp312-win_amd64.whl (12.6 MB)
+   ---------------------------------------- 12.6/12.6 MB 17.9 MB/s eta 0:00:00
+Installing collected packages: numpy, maturin
+Successfully installed maturin-1.16.0 numpy-2.5.5
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: C:\Users\mitch\.codex\worktrees\kv-v2-finalize\rust-ML-runtime\ffi_testing\ffi_probe\.venv\Scripts\python.exe -m pip install --upgrade pip

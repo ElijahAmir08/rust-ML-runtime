@@ -1,0 +1,13 @@
+COMMAND: ["/home/mitch/codex-kv-finalize-20261208/venv/bin/demo-kv", "--help"]
+CWD: /home/mitch/codex-kv-finalize-20261208/outside
+usage: demo-kv [-h] [--quick | --full] [--output OUTPUT] [--repo REPO]
+
+Run the existing CPU manager benchmark as a small project demonstration.
+
+options:
+  -h, --help       show this help message and exit
+  --quick          default: 1/128 blocks, 20 workflows, 1 warm-up, 3 trials
+  --full           1/4/8/32/128 blocks, 300 workflows, 2 warm-ups, 9 trials
+  --output OUTPUT  new results directory; relative to your current directory
+  --repo REPO      project checkout (needed for a noneditable wheel used
+                   outside the checkout)

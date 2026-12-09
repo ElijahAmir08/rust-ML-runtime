@@ -1,5 +1,6 @@
 import gc
 import io
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -13,6 +14,27 @@ from utils import Case, CaseInputs, Row, Times
 
 
 class UtilsTests(unittest.TestCase):
+    def test_import_defers_native_module_until_queue_creation(self) -> None:
+        # A fresh interpreter models the study runner before its Maturin build.
+        # An eager import keeps the Windows extension file locked during install.
+        program = """
+import sys
+sys.path.insert(0, sys.argv[1])
+import utils
+assert not any(name == "ffi_probe" or name.startswith("ffi_probe.") for name in sys.modules)
+queue = utils.make_rust_queue()
+from ffi_probe import PyRequestQueue
+assert type(queue) is PyRequestQueue
+queue.enqueue(1, 2, 3)
+assert queue.dequeue() == (1, 2, 3)
+"""
+        with tempfile.TemporaryDirectory() as temporary:
+            result = subprocess.run(
+                [sys.executable, "-B", "-c", program, str(Path(utils.__file__).parent)],
+                cwd=temporary, capture_output=True, text=True,
+            )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_summary_ignores_warmups_and_reports_inclusive_quartiles(self) -> None:
         rows = []
         for stage, value in [("warmup", 1000), ("measured", 10), ("measured", 20), ("measured", 30)]:

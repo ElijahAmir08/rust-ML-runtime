@@ -1,0 +1,36 @@
+[
+  {
+    "experiment": "installed-results",
+    "raw_rows": 32,
+    "summary_rows": 8,
+    "arguments_checked": true,
+    "native_binary_hash_checked": true,
+    "actual_pools": [
+      "BlockPool",
+      "RustBlockPool"
+    ]
+  },
+  {
+    "experiment": "portable-results",
+    "raw_rows": 32,
+    "summary_rows": 8,
+    "arguments_checked": true,
+    "native_binary_hash_checked": true,
+    "actual_pools": [
+      "BlockPool",
+      "RustBlockPool"
+    ]
+  },
+  {
+    "suite": "complete Linux unittest discover",
+    "exit_code": 0,
+    "log": "/home/mitch/codex-kv-finalize-20261208/logs/complete-linux-unittest.txt",
+    "summary_tail": [
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 103 tests in 1.606s",
+      "",
+      "OK"
+    ]
+  }
+]

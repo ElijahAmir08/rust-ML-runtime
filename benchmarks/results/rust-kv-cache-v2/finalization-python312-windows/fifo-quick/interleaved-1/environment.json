@@ -1,0 +1,124 @@
+{
+  "started_utc": "2026-12-09T03:56:50.681702+00:00",
+  "command": [
+    "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\ffi_probe\\.venv\\Scripts\\python.exe",
+    "benchmarks/benchmark_interleaved_queue.py",
+    "--seed",
+    "263",
+    "--output",
+    "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\target\\finalization-fifo-quick\\interleaved-1",
+    "--depths",
+    "17",
+    "103",
+    "--burst-sizes",
+    "1",
+    "8",
+    "--cycles",
+    "20",
+    "--warmups",
+    "1",
+    "--trials",
+    "3"
+  ],
+  "parameters": {
+    "depths": [
+      17,
+      103
+    ],
+    "burst_sizes": [
+      1,
+      8
+    ],
+    "cycles": 20,
+    "warmups": 1,
+    "trials": 3,
+    "seed": 263,
+    "output": "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\target\\finalization-fifo-quick\\interleaved-1",
+    "release_library": "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\target\\ffi-probe\\release\\ffi_probe.dll"
+  },
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "python_executable": "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\ffi_probe\\.venv\\Scripts\\python.exe",
+  "python_implementation": "CPython",
+  "gil_enabled": null,
+  "os": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 158 Stepping 12, GenuineIntel",
+  "cpu_model": "Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",
+  "logical_cpus": 16,
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-pc-windows-msvc\nrelease: 1.99.1\nLLVM version: 23.1.1",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "maturin": "1.16.0",
+  "git_head": null,
+  "git_status": null,
+  "clock": {
+    "implementation": "QueryPerformanceCounter()",
+    "resolution_seconds": 1e-07,
+    "monotonic": true,
+    "adjustable": false
+  },
+  "gc_policy": "Cyclic GC disabled during samples; reference counting remains active",
+  "build_profile": "release (loaded extension hash matches supplied release artifact)",
+  "extension_path": "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\ffi_probe\\.venv\\Lib\\site-packages\\ffi_probe\\ffi_probe.cp312-win_amd64.pyd",
+  "release_library": "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\target\\ffi-probe\\release\\ffi_probe.dll",
+  "extension_sha256": "8ca9cf600303b2740a3697d501723ba36238fb7cfe521e0397da26856aa14cba",
+  "release_library_sha256": "8ca9cf600303b2740a3697d501723ba36238fb7cfe521e0397da26856aa14cba",
+  "build_environment": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_PROFILE_RELEASE_OPT_LEVEL": null,
+    "CARGO_PROFILE_RELEASE_DEBUG": null,
+    "PYO3_PYTHON": "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\ffi_probe\\.venv\\Scripts\\python.exe",
+    "PYTHONHASHSEED": null
+  },
+  "source_sha256": {
+    "rust_scheduler/src/lib.rs": "a87efaefc185096bfdeb16f3ac591d3aacf51d13d211cc324934f2122e2be023",
+    "rust_scheduler/Cargo.toml": "54ebc80fd5d26f793b237abe24e08b47a2f025135219cf3138f3b40111a1ecb4",
+    "ffi_probe/src/lib.rs": "942a3fc0b51071b34fe86fe2f04f4c536a2fc96c76bcdc9710d0c9423cb35f40",
+    "ffi_probe/Cargo.toml": "72c7a85a274b5ffa8fb31954f4ae6a04d441077d5356da5448bff5c1ddd9f58d",
+    "ffi_probe/Cargo.lock": "2df357eb49842f5d3752657c7ff5ccdce4baa7622e455073cd6cbb8df2ad44fa",
+    "ffi_probe/pyproject.toml": "820ba562d4a021739a4cb412de925cd302c389859a085f77d1e09a6566994a24",
+    "ffi_probe/tests/test_queue.py": "aa8647f7fd5a2732acc2855563441bf63f4dc434da889b0b80a379f090b53a19",
+    "benchmarks/benchmark_local_queue.py": "fc032af3390b568555b1c4233cb54092f3b8853f6458db683b8761554d0ed21a",
+    "benchmarks/tests/test_local_queue.py": "c81af1b7917bd229948f90118f46f58acf7225b2c8fc21d2b49b7484b51d61b0",
+    "benchmarks/benchmark_interleaved_queue.py": "7695c3e963d202f67c8c09e709e534cb502ff92178a43bf5f1d02eabfc414600",
+    "benchmarks/tests/test_interleaved_queue.py": "964d9dcbfb99aa127dad904654d3a8eeda57a28eef0429c2ca2e5febd6766da1"
+  },
+  "workload": {
+    "name": "interleaved_prepared",
+    "queue_size_column": "Maintained depth after each remove/add cycle",
+    "batch_size_column": "Number removed, then added, per cycle",
+    "timed": "Per-burst enqueue/dequeue API calls, loops, conversion and output construction",
+    "excluded": "Initial population, fixtures, checks, method lookup and output destruction",
+    "paired_definition": "Sum of timed enqueue and dequeue phases per remove/add pair, not full wall time",
+    "input_layout": "Incoming bursts and expected outputs prepared before measurement",
+    "timer_warning": "Each burst is timed separately; timer overhead is included, with no subtraction",
+    "scope": "Single-threaded warm maintained-depth toy requests; not a vLLM workload"
+  },
+  "empty_timer_pair_mean_ns": 84.01,
+  "case_count": 16,
+  "total_requests_per_case": [
+    {
+      "depth": 17,
+      "burst_size": 1,
+      "requests": 20
+    },
+    {
+      "depth": 17,
+      "burst_size": 8,
+      "requests": 160
+    },
+    {
+      "depth": 103,
+      "burst_size": 1,
+      "requests": 20
+    },
+    {
+      "depth": 103,
+      "burst_size": 8,
+      "requests": 160
+    }
+  ],
+  "finished_utc": "2026-12-09T03:56:51.097692+00:00",
+  "status": "complete",
+  "raw_rows": 192
+}

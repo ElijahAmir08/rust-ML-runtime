@@ -1,0 +1,10 @@
+{
+  "description": "Short check (~15 min) of vLLM's own per-request timings (TTFT, e2e, queue, prefill, decode) and the TTFT breakdown on 1 GPU. Rate 8 runs first so its larger run evicts the prompts rate 2 reuses.",
+  "seed": 0,
+  "server": {"model": "Qwen/Qwen2.5-7B-Instruct", "max_model_len": 8192, "args": [], "venv": "../vllm/.venv"},
+  "slurm": {"time": "0:45:00"},
+  "runs": [
+    {"name": "scheduler", "mode": "sweep", "scenario": "scheduler",
+     "rates": [8, 2], "repeats": 1, "duration": 120, "warmup": 30, "prime": false}
+  ]
+}
