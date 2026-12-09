@@ -17,10 +17,10 @@ Open <http://localhost:3000>. It opens on **vLLM baseline: overview**; the other
 top right of each dashboard). Stop with `Ctrl-C`, or
 `docker compose down` to remove the containers (`-v` also removes the stored database).
 
-By default it reads `../baselines/`, the committed results. To look at another folder of results:
+By default it reads `../results/`, the committed results. To look at another folder of results:
 
 ```bash
-RESULTS_DIR=../results docker compose up
+RESULTS_DIR=../results_archive docker compose up
 ```
 
 After adding or changing results, rebuild the database and refresh the browser:
@@ -56,5 +56,5 @@ one, export its JSON (*Share → Export*) into `dashboards/`, or make the change
 
 ## Without Docker
 
-`python3 load_results.py ../baselines results.db` works with any Python ≥ 3.9. Point a local
+`python3 load_results.py ../results results.db` works with any Python ≥ 3.9. Point a local
 Grafana's SQLite datasource at that file and import the two JSON files from `dashboards/`.

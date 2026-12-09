@@ -25,6 +25,12 @@ source "$VENV_PATH/bin/activate"
 if [ "${MOCK_GPU:-0}" = 1 ]; then  # mock-GPU run: vllm's worker imports mock_gpu.py from this folder
   export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}" MOCK_GPU_STEP_MS="${MOCK_GPU_STEP_MS:-0}"
 fi
+# KV-cache block bookkeeping backend (python|rust), from VLLM_KV_CACHE_BACKEND in the submitting shell
+# (sbatch --export=ALL). When set, the engine writes a JSON proof of the pool it actually built here.
+if [ -n "${VLLM_KV_CACHE_BACKEND:-}" ]; then
+  export VLLM_KV_CACHE_ATTESTATION_DIR="$RUN_DIR/kv_backend"
+  mkdir -p "$VLLM_KV_CACHE_ATTESTATION_DIR"
+fi
 
 # ports for this job: base (server or proxy), +1/+2 P/D servers, +3/+4 NIXL side channels.
 # Stride 8 so jobs sharing a node never overlap.
@@ -44,6 +50,7 @@ serve() {  # port -> vllm serve command
   nvidia-smi -i "${CUDA_VISIBLE_DEVICES:-0}" --query-compute-apps=pid,process_name,used_memory --format=csv,noheader
   [ "${PD:-0}" = 1 ] && nvidia-smi topo -m
   echo "venv: $VENV_PATH"
+  echo "kv cache backend: ${VLLM_KV_CACHE_BACKEND:-python (default)}"
   python -c "import vllm, torch; print('vllm', vllm.__version__, vllm.__file__, '| torch', torch.__version__, '| torch cuda', torch.version.cuda)"
   echo "cpus: $(nproc), node load: $(cut -d' ' -f1-3 /proc/loadavg)"
 } > "$RUN_DIR/env.txt" 2>&1
@@ -95,6 +102,18 @@ else
   LOGS=(server.log)
 fi
 echo "ready after $SECONDS s"
+if [ -n "${VLLM_KV_CACHE_BACKEND:-}" ]; then  # refuse to label results with a backend the server didn't use
+  python - "$VLLM_KV_CACHE_ATTESTATION_DIR" "$VLLM_KV_CACHE_BACKEND" <<'EOF' || exit 1
+import json, pathlib, sys
+d, want = pathlib.Path(sys.argv[1]), sys.argv[2]
+recs = [json.loads(p.read_text()) for p in sorted(d.glob("pool-*.json"))]
+if not recs or any(r["backend"] != want for r in recs):
+    sys.exit(f"KV backend check FAILED: wanted {want}, attestations: {[r['backend'] for r in recs]}")
+for r in recs:
+    print(f"KV backend check ok: {r['pool_class']} pid {r['pid']} blocks {r['configuration']['num_gpu_blocks']}"
+          f" caching {r['configuration']['enable_caching']} native {r.get('native_version', '-')}/{r.get('build_profile', '-')}")
+EOF
+fi
 for log in "${LOGS[@]}"; do
   echo "== $log"
   # grep -m, not | head: head closing the pipe early would SIGPIPE grep and, with pipefail, end the job

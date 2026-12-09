@@ -90,8 +90,7 @@ Everything lands in `results/<experiment>[_<tag>]/<run>/`:
 #### Looking at the results
 `grafana/` has a local Grafana setup (Docker) with two dashboards: per-scenario rate sweeps, and a per-run view of
 load, batch size, queue depth, KV cache and latency over time (select several runs to overlay them). It reads
-`baselines/` by default, the results committed to the repo. To share an experiment:
-`cp -r results/<NAME> baselines/` and commit it. See `grafana/README.md`.
+`results/` by default. To share an experiment, commit its `results/<NAME>/` folder. See `grafana/README.md`.
 
 #### Summary metrics
 Each run (one rate × one repeat, or one replay repeat) writes one row to `*_summary.csv`. The row starts
