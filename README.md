@@ -64,8 +64,6 @@ medians. **These are not end-to-end GPU inference speedups.**
 | V2 methods, measurements, variability, and limitations | [V2 report](docs/rust-kv-cache-v2-report.md) |
 | Original queue and simulation findings | [FIFO study](docs/local-study-report.md) |
 | Serving, workloads, mock-model experiments, and Grafana | [Serving reference](docs/SERVING-AND-GRAFANA.md) |
-| V100 gated Python/Rust comparison | [Victor's V2 guide](docs/VICTOR-RUST-KV-V2-MORNING.md) |
-| Branches, validation, and future merge procedure | [Merge readiness](docs/MAIN-MERGE-READINESS.md) |
 
 The `vllm/` submodule pins modified source on the class repository's separate
 `codex/vllm-rust-kv-cache-manager-v2` companion branch. Keep the recorded gitlink;
