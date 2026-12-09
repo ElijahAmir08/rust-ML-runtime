@@ -90,8 +90,7 @@ Everything lands in `results/<experiment>[_<tag>]/<run>/`:
 #### Looking at the results
 `grafana/` has a local Grafana setup (Docker) with two dashboards: per-scenario rate sweeps, and a per-run view of
 load, batch size, queue depth, KV cache and latency over time (select several runs to overlay them). It reads
-`baselines/` by default, the results committed to the repo. To share an experiment:
-`cp -r results/<NAME> baselines/` and commit it. See `grafana/README.md`.
+`results/` by default. To share an experiment, commit its `results/<NAME>/` folder. See `grafana/README.md`.
 
 #### Summary metrics
 Each run (one rate × one repeat, or one replay repeat) writes one row to `*_summary.csv`. The row starts
@@ -178,3 +177,38 @@ with 4096, 9.7% of trace requests are clipped, and most `kv_cache` prompts becom
 - On V100 (sm70) vLLM uses the `TRITON_ATTN` attention backend; FlashAttention needs sm80+.
 - Defaults otherwise: chunked prefill with `max_num_batched_tokens=2048`, `gpu_memory_utilization=0.9`
   (≈13 GiB / 246k tokens of KV cache for Qwen2.5-7B at 8192 context).
+
+#### Mock-GPU runs (vLLM's CPU cost)
+Two optional `server` keys, off by default (other experiments are unaffected):
+```
+"server": {..., "mock_gpu": {"step_ms": 0},   // skip the model execution, see mock_gpu.py
+                "profile": true}              // record a py-spy flamegraph of the server
+```
+With `mock_gpu`, the server starts with `--worker-cls mock_gpu.MockWorker --load-format dummy`. Startup is real
+(memory profiling, warmup and CUDA-graph capture run the model with random weights, so the KV cache has the same
+size as a real run). After that, the forward pass (and with it the KV-cache writes), the logits matmul and the
+sampler are skipped: every step returns random tokens instantly, or after sleeping `step_ms`. Everything else
+runs for real: API server, tokenizer, scheduler, KV block manager, the worker's input prep and GPU copies,
+bookkeeping, detokenizer and streaming. Random tokens never include EOS, and `ignore_eos` already fixes the
+output lengths, so requests are the same as in a real run. Still needs a GPU node (vLLM checks for one at startup).
+
+Extra files in the run folder:
+
+| file | contents |
+|---|---|
+| `mock_steps.csv` | one row per engine step: `cycle_ms` (whole step, i.e. time to the next step), `worker_ms` (input prep + GPU copies + bookkeeping), batch size, scheduled tokens, new / continuing / finished / preempted requests |
+| `mock_steps_summary.csv` / `.md` | from `python3 bench/mock_steps.py results/<experiment>/<run>`: per scenario, rate and batch size, p50/p90/p99 of cycle, worker and engine (= cycle − worker) ms, and µs per request and per token, over busy steps in the measured windows |
+| `profile.svg` | with `profile`: py-spy flamegraph of the server and its subprocesses (open it in a browser) |
+
+`experiments/mock_smoke.json` is a ~10 min check with profiling. `experiments/mock_baseline_probe.json` doubles
+the scheduler-scenario rate from 10 to 320 req/s to find where the mocked server tops out (an instant model
+handles far more than the GPU's ~10 req/s), and `experiments/mock_baseline.json` is the full sweep at rates
+picked from that probe.
+
+### kv_churn scenario (synthetic long prompts, short outputs)
+
+`--scenario kv_churn` ignores the trace: prompt lengths are uniform from `--long-ctx` (experiments use 4096) up to
+`max_model_len - 16`, and outputs uniform from 1 to 16 tokens (`KV_CHURN_MAX_OUTPUT` in `workload_sim/workload.py`).
+Every request allocates hundreds of KV blocks and frees them a few steps later. Experiments, each in a real-GPU and a
+mock-GPU (`mock_`) version: `kv_churn_probe` (full KV cache) and `kv_churn_small_probe` (`--num-gpu-blocks-override
+1024`, i.e. 16,384 tokens, so requests wait for blocks and get preempted); full sweeps follow from the probes.

@@ -1,0 +1,3 @@
+COMMAND: ["/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/bin/python", "-B", "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/tiny_gpu_smoke.py", "--create-model", "--model", "/home/mitch/codex-rust-kv-v2-20261208/gpu/tiny-random-qwen2"]
+
+EXIT CODE: 0

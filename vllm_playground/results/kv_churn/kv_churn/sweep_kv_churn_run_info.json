@@ -1,0 +1,107 @@
+{
+  "started_utc": "2026-12-03T01:48:10+00:00",
+  "argv": [
+    "/home/victor_nardi/RunTimeSystems/rust-ML-runtime/vllm_playground/workload_sim/__main__.py",
+    "sweep",
+    "--model",
+    "Qwen/Qwen2.5-7B-Instruct",
+    "--url",
+    "http://127.0.0.1:54088",
+    "--metrics-url",
+    "http://127.0.0.1:54088",
+    "--max-model-len",
+    "8192",
+    "--out",
+    "/home/victor_nardi/RunTimeSystems/rust-ML-runtime/vllm_playground/results/kv_churn/kv_churn",
+    "--scenario",
+    "kv_churn",
+    "--rates",
+    "0.05,0.1,0.15,0.2,0.25,0.3",
+    "--repeats",
+    "3",
+    "--duration",
+    "480",
+    "--warmup",
+    "90",
+    "--seed",
+    "0",
+    "--short-ctx",
+    "512",
+    "--long-ctx",
+    "4096"
+  ],
+  "args": {
+    "mode": "sweep",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "url": "http://127.0.0.1:54088",
+    "metrics_url": [
+      "http://127.0.0.1:54088"
+    ],
+    "trace": "/home/victor_nardi/RunTimeSystems/rust-ML-runtime/vllm_playground/AzureLLMInferenceTrace_conv_1week.csv",
+    "out": "/home/victor_nardi/RunTimeSystems/rust-ML-runtime/vllm_playground/results/kv_churn/kv_churn",
+    "max_model_len": 8192,
+    "seed": 0,
+    "repeats": 3,
+    "monitor_interval": 1.0,
+    "cooldown": 5.0,
+    "reset_prefix_cache": true,
+    "scenario": "kv_churn",
+    "rates": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ],
+    "duration": 480.0,
+    "warmup": 90.0,
+    "short_ctx": 512,
+    "long_ctx": 4096
+  },
+  "trace": {
+    "path": "/home/victor_nardi/RunTimeSystems/rust-ML-runtime/vllm_playground/AzureLLMInferenceTrace_conv_1week.csv",
+    "bytes": 1135195393,
+    "mtime_utc": "2026-10-22T23:24:42+00:00"
+  },
+  "host": "node120",
+  "python": "3.12.15",
+  "gpu": "Tesla V100-SXM2-32GB, 32768 MiB, 580.126.20\nTesla V100-SXM2-32GB, 32768 MiB, 580.126.20\nTesla V100-SXM2-32GB, 32768 MiB, 580.126.20\nTesla V100-SXM2-32GB, 32768 MiB, 580.126.20",
+  "workload_sim_git": null,
+  "workload_sim_dirty": false,
+  "server": {
+    "version": {
+      "version": "0.18.1"
+    },
+    "models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "Qwen/Qwen2.5-7B-Instruct",
+          "object": "model",
+          "created": 1796262490,
+          "owned_by": "vllm",
+          "root": "Qwen/Qwen2.5-7B-Instruct",
+          "parent": null,
+          "max_model_len": 8192,
+          "permission": [
+            {
+              "id": "modelperm-9f095d10988b0949",
+              "object": "model_permission",
+              "created": 1796262490,
+              "allow_create_engine": false,
+              "allow_sampling": true,
+              "allow_logprobs": true,
+              "allow_search_indices": false,
+              "allow_view": true,
+              "allow_fine_tuning": false,
+              "organization": "*",
+              "group": null,
+              "is_blocking": false
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

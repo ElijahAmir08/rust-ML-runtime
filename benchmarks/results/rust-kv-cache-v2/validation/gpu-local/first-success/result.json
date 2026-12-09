@@ -1,0 +1,131 @@
+{
+  "run_id": "20261208T192516Z-f6f686",
+  "source_root": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08",
+  "external_dependency_root": "/home/mitch/codex-rust-kv-v2-20261208/gpu",
+  "scope": "Actual normal vLLM imports and optional tiny RANDOM Qwen2 CUDA correctness; no pretrained download, V100, 7B, or inference-speedup claim",
+  "source_base_commit": "a26e8dc7ff2111a005144d775ecf9cebf56c45b2",
+  "wheel_url": "https://wheels.vllm.ai/a26e8dc7ff2111a005144d775ecf9cebf56c45b2/vllm-0.18.1.dev13%2Bga26e8dc7f-cp38-abi3-manylinux_2_31_x86_64.whl",
+  "exit_code": 0,
+  "error": null,
+  "commands": [
+    {
+      "label": "installed-python-package-version",
+      "exit_code": 0,
+      "seconds": 0.01684393499999981,
+      "command": [
+        "dpkg-query",
+        "-W",
+        "libpython3.12-stdlib"
+      ],
+      "cwd": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08",
+      "log": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T192516Z-f6f686/installed-python-package-version.txt"
+    },
+    {
+      "label": "python-dev-candidate",
+      "exit_code": 0,
+      "seconds": 0.11772417300000004,
+      "command": [
+        "apt-cache",
+        "policy",
+        "libpython3.12-dev"
+      ],
+      "cwd": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08",
+      "log": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T192516Z-f6f686/python-dev-candidate.txt"
+    },
+    {
+      "label": "download-python-dev-headers",
+      "exit_code": 100,
+      "seconds": 1.05988315,
+      "command": [
+        "apt-get",
+        "download",
+        "libpython3.12-dev"
+      ],
+      "cwd": "/home/mitch/codex-rust-kv-v2-20261208/gpu/python-headers/packages",
+      "log": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T192516Z-f6f686/download-python-dev-headers.txt"
+    },
+    {
+      "label": "download-python-dev-base-headers",
+      "exit_code": 0,
+      "seconds": 0.24722920699999928,
+      "command": [
+        "apt-get",
+        "download",
+        "libpython3.12-dev=3.12.3-1"
+      ],
+      "cwd": "/home/mitch/codex-rust-kv-v2-20261208/gpu/python-headers/packages",
+      "log": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T192516Z-f6f686/download-python-dev-base-headers.txt"
+    },
+    {
+      "label": "extract-python-dev-headers",
+      "exit_code": 0,
+      "seconds": 0.12446316800000012,
+      "command": [
+        "dpkg-deb",
+        "-x",
+        "/home/mitch/codex-rust-kv-v2-20261208/gpu/python-headers/packages/libpython3.12-dev_3.12.3-1_amd64.deb",
+        "/home/mitch/codex-rust-kv-v2-20261208/gpu/python-headers"
+      ],
+      "cwd": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08",
+      "log": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T192516Z-f6f686/extract-python-dev-headers.txt"
+    },
+    {
+      "label": "create-random-model-fixture",
+      "exit_code": 0,
+      "seconds": 12.181003185000002,
+      "command": [
+        "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/bin/python",
+        "-B",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/tiny_gpu_smoke.py",
+        "--create-model",
+        "--model",
+        "/home/mitch/codex-rust-kv-v2-20261208/gpu/tiny-random-qwen2"
+      ],
+      "cwd": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08",
+      "log": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T192516Z-f6f686/create-random-model-fixture.txt"
+    },
+    {
+      "label": "tiny-random-inference-python",
+      "exit_code": 0,
+      "seconds": 43.456564631999996,
+      "command": [
+        "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/bin/python",
+        "-B",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/tiny_gpu_smoke.py",
+        "--backend",
+        "python",
+        "--model",
+        "/home/mitch/codex-rust-kv-v2-20261208/gpu/tiny-random-qwen2",
+        "--output",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T192516Z-f6f686/python-tokens.json"
+      ],
+      "cwd": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08",
+      "log": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T192516Z-f6f686/tiny-random-inference-python.txt"
+    },
+    {
+      "label": "tiny-random-inference-rust",
+      "exit_code": 0,
+      "seconds": 38.665921057000006,
+      "command": [
+        "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/bin/python",
+        "-B",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/tiny_gpu_smoke.py",
+        "--backend",
+        "rust",
+        "--model",
+        "/home/mitch/codex-rust-kv-v2-20261208/gpu/tiny-random-qwen2",
+        "--output",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T192516Z-f6f686/rust-tokens.json"
+      ],
+      "cwd": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08",
+      "log": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T192516Z-f6f686/tiny-random-inference-rust.txt"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/home/mitch/codex-rust-kv-v2-20261208/gpu/python-headers/packages/libpython3.12-dev_3.12.3-1_amd64.deb",
+      "sha256": "f5924a06298ae0689128498276d3a555e02615a4ecfa8f4417d679a097586f35",
+      "provenance": "Ubuntu configured apt candidate; downloaded only, never installed"
+    }
+  ]
+}

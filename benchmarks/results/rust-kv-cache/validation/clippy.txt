@@ -1,0 +1,10 @@
+    Checking pyo3-ffi v0.29.3
+    Checking pyo3 v0.29.3
+    Checking rust_kv_cache v0.1.0 (C:\Users\mitch\Documents\ChatGPT\Rust-ML-Project\rust-kv-cache-implementation-2026-12-07\rust_kv_cache)
+warning: hard linking files in the incremental compilation cache failed. copying files instead. consider moving the cache directory to a file system which supports hard linking in session dir `\\?\C:\Users\mitch\Documents\ChatGPT\Rust-ML-Project\rust-kv-cache-implementation-2026-12-07\rust_kv_cache\target\debug\incremental\_rust_kv_cache-0mepdujhjposg\s-hovi9ymlnp-1wxse79-working`
+
+warning: hard linking files in the incremental compilation cache failed. copying files instead. consider moving the cache directory to a file system which supports hard linking in session dir `\\?\C:\Users\mitch\Documents\ChatGPT\Rust-ML-Project\rust-kv-cache-implementation-2026-12-07\rust_kv_cache\target\debug\incremental\_rust_kv_cache-2dpdw7j694crc\s-hovi9yovip-0ic7b8a-working`
+
+warning: `rust_kv_cache` (lib) generated 1 warning
+warning: `rust_kv_cache` (lib test) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.01s

@@ -1,0 +1,83 @@
+{
+  "started_utc": "2026-12-02T02:39:35.242115+00:00",
+  "command": [
+    "/home/victor_nardi/RunTimeSystems/rust-ML-runtime/ffi_probe/.venv/bin/python",
+    "benchmarks/benchmark_buffer.py",
+    "--seed",
+    "263",
+    "--output",
+    "benchmarks/results/buffer-study-v2/run-1"
+  ],
+  "parameters": {
+    "sizes": [
+      100,
+      1000,
+      10000,
+      100000
+    ],
+    "batch_sizes": [
+      1,
+      8,
+      64,
+      256
+    ],
+    "warmups": 2,
+    "trials": 9,
+    "min_sample_ms": 5.0,
+    "seed": 263,
+    "output": "benchmarks/results/buffer-study-v2/run-1",
+    "release_library": "/home/victor_nardi/RunTimeSystems/rust-ML-runtime/target/ffi-probe/release/libffi_probe.so"
+  },
+  "python": "3.12.15 (main, Oct 21 2026, 17:47:06) [Clang 23.1.3 ]",
+  "python_executable": "/home/victor_nardi/RunTimeSystems/rust-ML-runtime/ffi_probe/.venv/bin/python",
+  "python_implementation": "CPython",
+  "gil_enabled": null,
+  "os": "Linux-5.14.0-570.37.1.el9_6.x86_64-x86_64-with-glibc2.34",
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "cpu_model": null,
+  "logical_cpus": 40,
+  "rustc": null,
+  "cargo": null,
+  "maturin": "1.16.0",
+  "git_head": null,
+  "git_status": null,
+  "clock": {
+    "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+    "resolution_seconds": 1e-09,
+    "monotonic": true,
+    "adjustable": false
+  },
+  "gc_policy": "Cyclic GC disabled during samples; reference counting remains active",
+  "build_profile": "release (loaded extension hash matches supplied release artifact)",
+  "extension_path": "/home/victor_nardi/RunTimeSystems/rust-ML-runtime/ffi_probe/.venv/lib/python3.12/site-packages/ffi_probe/ffi_probe.cpython-312-x86_64-linux-gnu.so",
+  "release_library": "/home/victor_nardi/RunTimeSystems/rust-ML-runtime/target/ffi-probe/release/libffi_probe.so",
+  "extension_sha256": "484551316bf6eb1752f82b934cf6a9a8a31c54157304e0042e365a8becc1f23a",
+  "release_library_sha256": "484551316bf6eb1752f82b934cf6a9a8a31c54157304e0042e365a8becc1f23a",
+  "build_environment": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_PROFILE_RELEASE_OPT_LEVEL": null,
+    "CARGO_PROFILE_RELEASE_DEBUG": null,
+    "PYO3_PYTHON": null,
+    "PYTHONHASHSEED": null
+  },
+  "source_sha256": {
+    "rust_scheduler/src/lib.rs": "27ecc92ba74c81f68736654d19a9b27aadfdb22644d8803216b57c00211f4fee",
+    "rust_scheduler/Cargo.toml": "3b6ce30ee667c0c519a05a110827f6ceaf98f309df637895dc3b540ad6e44b91",
+    "ffi_probe/src/lib.rs": "8ee393b6769e0df68b4fde7fc4637731899164b5bdfdef727e96eb706b47ff5e",
+    "ffi_probe/Cargo.toml": "32f7ddce4bb542d53d370c667ab570d5ee63710af80e483a0fa46b4a4d938e41",
+    "ffi_probe/Cargo.lock": "fadbbe51f20c30ec6307353a37a89df481fc49e1e8e3416e32cdad5cea361c83",
+    "ffi_probe/pyproject.toml": "d33cc1df8236e79ca3f71ee4bf96861668a7095b2841dfcd1d26b70c3ca14743",
+    "ffi_probe/tests/test_queue.py": "ff7e07987a5ab2c1ae56d42a4079ec8e96655f63545fa79245931daedbce977d",
+    "benchmarks/benchmark_local_queue.py": "da9ee0eb498cf99843eb9befab7bd5394d35e60799c077e191bf666f031f656e",
+    "benchmarks/tests/test_local_queue.py": "f11f5d07a6a662aa5507ec7e22d8f080446b43d109595f08f2b4c66fbb084342",
+    "benchmarks/benchmark_buffer.py": "7587a1b4285aa9a5647724aa54b6c274af20705db1c748b51b0b483669ff5892",
+    "benchmarks/benchmark_simulation.py": "1775aa9e2dc9ae0f63fee4cb52951b5c3d851719a80654fb6eef7dcbace0b425",
+    "ffi_probe/tests/test_buffer.py": "6ad3fd282378ec175bc2233b1c0a84a15572117ed9f9602ee0f5f807d7ea2440"
+  },
+  "numpy": "2.5.5",
+  "finished_utc": "2026-12-02T02:39:51.499649+00:00",
+  "raw_rows": 1738,
+  "status": "complete"
+}

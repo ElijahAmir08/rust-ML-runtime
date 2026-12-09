@@ -1,0 +1,518 @@
+[
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/_flashmla_extension_C.abi3.so",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/_flashmla_extension_C.abi3.so",
+    "sha256": "90e8c10a205d8d3aaaf5d676f0e37ac9dda2b282490fbe8990abe996cc67d35c",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/_moe_C.abi3.so",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/_moe_C.abi3.so",
+    "sha256": "26750396fd77c15962f902e55e008dd794fb8e61ce223faecb765c509880fd4b",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/cumem_allocator.abi3.so",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/cumem_allocator.abi3.so",
+    "sha256": "de43a0ccfa5fea82c1809dbe2c8e194a61b64d4c9ff0f9a38c7271d12356fb5e",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/_C.abi3.so",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/_C.abi3.so",
+    "sha256": "b34ee7d051d2332660a1601cc11181f088ea3a97e53db6da95f9d2c7efb92a19",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/_flashmla_C.abi3.so",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/_flashmla_C.abi3.so",
+    "sha256": "3ff8f7841cd9b1077aaf449bc0e771d94e6b94236996b8a9585f2b5ee7796777",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/_vllm_fa3_C.abi3.so",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/_vllm_fa3_C.abi3.so",
+    "sha256": "0a2cc67b2bf40beb43d8c637ff7a021ef3c15cf1aa83737bb0379b28e3c9f95e",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/_vllm_fa2_C.abi3.so",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/_vllm_fa2_C.abi3.so",
+    "sha256": "e0c3a66a6fce44cdc75b17a488f6b021ba9b914d130cdfb87cdc1e3c4614b1da",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/_version.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/_version.py",
+    "sha256": "a18c4fa93965148050fc6d052c1a7d5714960e9bd24163b4d93bb2bd5beed7a1",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/layers/rotary.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/layers/rotary.py",
+    "sha256": "b826cc3339488815b26f974135a8f53d44149d019b4c82e1ad4240a6ec0e28c4",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/__init__.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/__init__.py",
+    "sha256": "f8bb3e3f6213f1dd7fc6befa8564384d353cdb67f325b6cda3f3e4ef72a61c9b",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/softmax.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/softmax.py",
+    "sha256": "0b9a8a7f8915d5494563b0fcef6c314bf7caee32953747c2ac58ad87d5525bbd",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/cute_dsl_utils.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/cute_dsl_utils.py",
+    "sha256": "52118f8a6ec1e37f7f3ac5f08b6391344d59db8c4712dd87841e2b4aa3963df6",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/mask.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/mask.py",
+    "sha256": "dba458796a16ce2bbff72e8c43bef25c49d778d874555471ed99fefb48052e23",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/copy_utils.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/copy_utils.py",
+    "sha256": "44fdafecb0df34e88b25a78e6a2ba3ec9a9b64406de0e0182b3d59d40721190a",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/block_sparse_utils.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/block_sparse_utils.py",
+    "sha256": "aa5715a366787d3e6bdd9b4daf960e749f9fbffbb760ef9b4464d43c170e367c",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/testing.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/testing.py",
+    "sha256": "dd6442630fcd544af1e1fde67fbc5168ccb8316389e0d8ea420d69dd9f37b7f6",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/block_sparsity.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/block_sparsity.py",
+    "sha256": "34688992a38cdb67e26e84eca48926fa9f861b5fbaf3f7b9e0ec1d06723b33a3",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/cute_dsl_ptxas.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/cute_dsl_ptxas.py",
+    "sha256": "21f0674c9f5a99d7c339092e49d5822d387b0a4673888becff1ac073cb5ac619",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/compute_block_sparsity.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/compute_block_sparsity.py",
+    "sha256": "51bd0c3024050cd72e4ad1f1d0aa6ab5ebc81974efde476f4841d3bc4f41f277",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/hopper_helpers.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/hopper_helpers.py",
+    "sha256": "5d93fe7c60b3865719cf83aec3f79b06f76299fc2634b4f3811d56e7b0d358ed",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/benchmark.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/benchmark.py",
+    "sha256": "43bb07eb55d46a402abab8c50984eb39d4cf8f19a11ad79cd0291919614a9101",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/flash_bwd_sm90.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/flash_bwd_sm90.py",
+    "sha256": "3f7e0461150066f3782df63b4b94de92ea8327928e28f61b1d6401aab7b4d271",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/flash_bwd_preprocess.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/flash_bwd_preprocess.py",
+    "sha256": "121e67e97013874e1406987f9f2b5ae81d427be9a65bada34bca1e5481e14377",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/flash_bwd.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/flash_bwd.py",
+    "sha256": "bc34afa74d44b5b5fb2c1b16eaba3bf6a228f91dfe34f51dc6cc82b388493c41",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/fast_math.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/fast_math.py",
+    "sha256": "7e5f822bf4d0ba36967558f3ae9a1408b410cb726c31222cd61703569d1be738",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/tile_scheduler.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/tile_scheduler.py",
+    "sha256": "1e82b0d709a73d644c950fb658e3b4417970e0ff15835dcdd962536e68bf09b1",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/flash_fwd_combine.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/flash_fwd_combine.py",
+    "sha256": "451345cc67687a2217bee1621b19174c2f4326be50d0c6e1d018f3fa202b2e5f",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/flash_bwd_postprocess.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/flash_bwd_postprocess.py",
+    "sha256": "7dc9bb18269f674043fd6aaa2c01cd6ac2eb4a6dd53c417f7bb9e9116ea4c59b",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/named_barrier.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/named_barrier.py",
+    "sha256": "43005ab647e060694be686784e20a699fafe0bef6da8f848293fd7c95b638c53",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/block_info.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/block_info.py",
+    "sha256": "3a94ab37938d69d4c25a27ac151f9c2b7edd2364e0dae8b9b419c348fff1ff02",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/pack_gqa.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/pack_gqa.py",
+    "sha256": "ea32263754b2ddbc1367d5aa9bd3fce1078795dfac26d4a2fc328f3919ca4d63",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/flash_bwd_sm100.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/flash_bwd_sm100.py",
+    "sha256": "5684c6adcfe1a4ba186e455fb996ac9f352f35be727e8910a74663279a3fc781",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/flash_fwd.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/flash_fwd.py",
+    "sha256": "eff3e447cf67b17c18afebcb89153926ce053264ad5d692ebc2e72d7fbc54e50",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/blackwell_helpers.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/blackwell_helpers.py",
+    "sha256": "12ce674fea758ad0a66175edc742ad1c2dc415d381954744a8ffaadd54d70417",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/pipeline.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/pipeline.py",
+    "sha256": "422bf47afe492f81296c0afd2f3a7ef1ec67479a6466cc734d5d4a2ac0c8a47c",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/interface.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/interface.py",
+    "sha256": "bc8e5d440e92f6789f536d0fe7a51afd69e7ba8b31b4ce10602db4ebfe011cc3",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/flash_fwd_sm100.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/flash_fwd_sm100.py",
+    "sha256": "c77fb8a94765f4d54405b58998823612d332155b935cd58685c931e768fa84f6",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/utils.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/utils.py",
+    "sha256": "defb7d202aba94913019c5c8b017ab1bf4198b4d51e649976ef6cab0f9a5e4dd",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/barrier.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/barrier.py",
+    "sha256": "767af807aa7521b8d15ee6c9534f4745a7ad2224b0da2b816cc49ccb9ea6c119",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/seqlen_info.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/seqlen_info.py",
+    "sha256": "19f9354f5a3c61c98404e30fe5fa032e506f409e23661538b71027c67f80ed14",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/paged_kv.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/paged_kv.py",
+    "sha256": "bdaee7fbcd91ab87229e6a9fea34e9a3c9e91708b2be064b4077aeb1eddfb86d",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/mma_sm100_desc.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/mma_sm100_desc.py",
+    "sha256": "1451a025bd545ad2782200d53eeb6d2302ca16b8f790a5ebe5aaa8f02a6a918d",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/cute/ampere_helpers.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/cute/ampere_helpers.py",
+    "sha256": "cadac170a7da379e27c36d044360480d710cfa88d082dad2b9decd58e4847111",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/vllm_flash_attn/ops/triton/rotary.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/vllm_flash_attn/ops/triton/rotary.py",
+    "sha256": "f1f4bf9a0b28cc544fa882b60628d74b8923e8b47e1f8438a7af43fa7b5061e4",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/__init__.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/compaction.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/compaction.py",
+    "sha256": "34919681c109b47d3bad6dd2d31a169371cd353e88137feebc1c8c6a49f2c032",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/distributed.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/distributed.py",
+    "sha256": "0007fddf2cb1715377b3964d7e214150518aff33c937738fd9fa1290da867d57",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/target_info.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/target_info.py",
+    "sha256": "4003467834f8a5c4c80f8f0bc77bc396025e77fbd9ae89083cb438e10a1a1a77",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/matmul_ogs.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/matmul_ogs.py",
+    "sha256": "d7bd30cb5a1092dcf783b23c7abde88914acb29f6489c9b8f25fcb6243ea3e58",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/testing.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/testing.py",
+    "sha256": "fd3d0cab643d7d6a15b50d272b21ff4438593c895c8ae2370ce4e629273675db",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/numerics.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/numerics.py",
+    "sha256": "ec90b7ef536ea9b08238c2d01f53f98a422d0ed570e2f7be9104f2862a0bf365",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/topk.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/topk.py",
+    "sha256": "9e661eccd9d8f35b52bcf8b1dec781f044fdb2df948de0c2e10362b18918a1e0",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/swiglu.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/swiglu.py",
+    "sha256": "a2e795272a91afbd7c95b44b2625109df35e629f7ad077c74cc96fdc810d9fdc",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/tensor.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/tensor.py",
+    "sha256": "953518efd91baf742e859ef040078fd97be6d943deb7fb083587240263fc5189",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/specialize.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/specialize.py",
+    "sha256": "c5737acd9eccf6cdc05476925c542746a860a0698c2556449bd828394fd3fcf6",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/roofline.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/roofline.py",
+    "sha256": "d0bc11f5f9a191b376fcc43aacb29a5e583d4be4ba781c003163bb7bb2b7c87a",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/reduce.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/reduce.py",
+    "sha256": "4dab4360d0256c068952d311fd9e50abaf1b39fc185024ba9e8ae095b65b9854",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/proton_opts.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/proton_opts.py",
+    "sha256": "0443785ec981dcf9267c727f6b3c07e8a3444888be191443edf6afc858b5f1c3",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/numerics_details/mxfp.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/numerics_details/mxfp.py",
+    "sha256": "0b400a69e05593f4a62fafe5ddc71178e94b50297b4e0613aeca3f4cec45715c",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/numerics_details/__init__.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/numerics_details/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/numerics_details/flexpoint.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/numerics_details/flexpoint.py",
+    "sha256": "e1712a365da769d3afa1c4b6df4e5462c5237cf75306a21c04f7171ca74e2f39",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/compaction_details/_masked_compaction.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/compaction_details/_masked_compaction.py",
+    "sha256": "80575b48b4d9969169dcef2adc2888d9fe18a15162a0e9a53190802d6b4d7178",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/matmul_ogs_details/opt_flags.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/matmul_ogs_details/opt_flags.py",
+    "sha256": "c64a7096a633bee1f46a0435849d8ac8cd4392701ad6c8f7d7a3413601a330bc",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/matmul_ogs_details/_p_matmul_ogs.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/matmul_ogs_details/_p_matmul_ogs.py",
+    "sha256": "3376c7fccc17fcf8439c8f84e6d666146424a8fd80397a8e8cb526a941750233",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/matmul_ogs_details/_matmul_ogs.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/matmul_ogs_details/_matmul_ogs.py",
+    "sha256": "07ae3cd80bbdfeb803544fecfa92c78a5ddcd5d89ccc24a081fb3569d1e9041b",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/matmul_ogs_details/_common.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/matmul_ogs_details/_common.py",
+    "sha256": "2d260a14b8a8423ca33f19c89b896cd1459902c28178c2527b81756d10641b02",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/tensor_details/ragged_tensor.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/tensor_details/ragged_tensor.py",
+    "sha256": "bc8d7c26e387460ef0ba5d872c1aa2970e9c0b58939d4ee2964310c619fe4bec",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/tensor_details/bitmatrix.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/tensor_details/bitmatrix.py",
+    "sha256": "6bb2548f85495e7b93a5d635ea1365d366a37fcbaa296b30729def9112de7d0c",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/tensor_details/layout.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/tensor_details/layout.py",
+    "sha256": "5f6dace84344ddb7ded53983a958578c2014ff61e2a64a84fa4bbff528e0805e",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/swiglu_details/_swiglu.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/swiglu_details/_swiglu.py",
+    "sha256": "8beeba255dcb3daefb62b7ef1f3ce54ffbd5cf2595a172d50c6fe32db09ba031",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/topk_details/__init__.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/topk_details/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/topk_details/_topk_backward.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/topk_details/_topk_backward.py",
+    "sha256": "4820d74485e8eecfbc62cdbcca6c8b30f95da8e692e623ac3dd4983e6b5467b1",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/topk_details/_topk_forward.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/topk_details/_topk_forward.py",
+    "sha256": "2895a5ee39e7297ec3e6cc57f7d0d6640112037760c67e0225ec182d800f3e4b",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/numerics_details/mxfp_details/_downcast_to_mxfp.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/numerics_details/mxfp_details/_downcast_to_mxfp.py",
+    "sha256": "0585f99ac7ecec78f726debd2e924aa99c137fe7bcbd677007ccca2943afce6c",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/numerics_details/mxfp_details/_upcast_from_mxfp.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/numerics_details/mxfp_details/_upcast_from_mxfp.py",
+    "sha256": "0c5e01bc91370e0241db18e4222028a8444f9a6df49fa047e4c5749d390e5cdc",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/matmul_ogs_details/opt_flags_details/opt_flags_nvidia.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/matmul_ogs_details/opt_flags_details/opt_flags_nvidia.py",
+    "sha256": "b143878e3ab07ec5f89484cc1a4ddf44663a6883ccbc4a0ad46d95f87cc6845f",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/matmul_ogs_details/opt_flags_details/opt_flags_amd.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/matmul_ogs_details/opt_flags_details/opt_flags_amd.py",
+    "sha256": "9426288afcfd8ba29a3723d0a889f286e83312d212e210ee4bb49b94c521e02f",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/tensor_details/bitmatrix_details/sum_bitmatrix_rows.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/tensor_details/bitmatrix_details/sum_bitmatrix_rows.py",
+    "sha256": "55284ed2ee708a357e64d0513489d24b056488845c83aa1752aa1eb7c4509dfd",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/tensor_details/layout_details/blackwell_scale.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/tensor_details/layout_details/blackwell_scale.py",
+    "sha256": "fd937276d396a3df68ec59ddec278509651c5968142cd32598a6e297207e7682",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/tensor_details/layout_details/cdna4_scale.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/tensor_details/layout_details/cdna4_scale.py",
+    "sha256": "2fcd20853129c51df05ef69c5956e4d2147f4f71fe5af87ea440b52d8843ffc9",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/tensor_details/layout_details/base.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/tensor_details/layout_details/base.py",
+    "sha256": "e5e6f811226b3253c6013a1bdb279b8ca41a7721fab87f531b4e6a47aae8dcc8",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/tensor_details/layout_details/blackwell_value.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/tensor_details/layout_details/blackwell_value.py",
+    "sha256": "6915a9026f81098a29acffaba46c7dda1936be69ad397cdd681a6b6c259fbc23",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/tensor_details/layout_details/strided.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/tensor_details/layout_details/strided.py",
+    "sha256": "059c8eacaad75b1f7b25731db056f1b19ed85f04d8f7b431d4af0a45df040567",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/tensor_details/layout_details/hopper_scale.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/tensor_details/layout_details/hopper_scale.py",
+    "sha256": "ff247cbb43a4ce995bd1db99456722f9603235bf950f34b0c79fa5dcb19e4746",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/triton_kernels/tensor_details/layout_details/hopper_value.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/triton_kernels/tensor_details/layout_details/hopper_value.py",
+    "sha256": "db57d5168fd83d80756540976c5c5364ff81903e15940fdbfc3733e3daf47b5f",
+    "action": "symlink"
+  },
+  {
+    "source": "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/lib/python3.12/site-packages/vllm/third_party/flashmla/flash_mla_interface.py",
+    "destination": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/vllm/third_party/flashmla/flash_mla_interface.py",
+    "sha256": "59f772493ea02c4720c5d6c5d76a3255313125bc790aa9a60fdbf55243833001",
+    "action": "symlink"
+  }
+]

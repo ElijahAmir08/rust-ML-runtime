@@ -1,0 +1,62 @@
+{
+  "created_utc": "2026-12-08T10:19:10.795835+00:00",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 158 Stepping 12, GenuineIntel",
+  "source_harness": true,
+  "scope": "actual KVCacheManager/coordinator/single-type/pool CPU method definitions with prehashed lightweight requests; no normal vLLM import, real Request hashing, GPU tensors, or inference",
+  "arguments": {
+    "source_harness": true,
+    "blocks": [
+      1,
+      4,
+      8,
+      32,
+      128
+    ],
+    "pool_blocks": 4097,
+    "iterations": 300,
+    "decode_steps": 2,
+    "warmups": 2,
+    "trials": 9,
+    "seed": 263,
+    "output": "benchmarks\\results\\rust-kv-cache-v2\\matched-v1-manager-1"
+  },
+  "actual_pool_classes": [
+    "BlockPool",
+    "RustBlockPool"
+  ],
+  "extension": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-implementation-2026-12-07\\.venv\\Lib\\site-packages\\_rust_kv_cache\\_rust_kv_cache.cp314-win_amd64.pyd",
+  "extension_module": "_rust_kv_cache._rust_kv_cache",
+  "extension_sha256": "98aacf1c95edc8ad6dd17a27ac305a30feb51900bdb6addcf21b01387eca51ac",
+  "build_profile": "release",
+  "wrapper": "C:\\Users\\mitch\\Documents\\ChatGPT\\Rust-ML-Project\\rust-kv-cache-implementation-2026-12-07\\.venv\\Lib\\site-packages\\_rust_kv_cache\\__init__.py",
+  "wrapper_sha256": "be5cbf4880e8d17f7a764cae90319547724c3b9c65aa35c55423459451f1055a",
+  "source_sha256": {
+    "rust_kv_cache/benchmark_pool.py": "80e252f35c0a45f7d3a58c7040e2d748ffb1294317d382c583785992f6a663bb",
+    "rust_kv_cache/test_support.py": "95057666a73aa83557f210f2a88f26cf8b5b0a497cae46515a8ce2a763890ce2",
+    "rust_kv_cache/Cargo.toml": "c635a26cd4381b24d95ccd4141bd2a86d9cc20ab487c68ee5ed31699ae4e11d5",
+    "rust_kv_cache/Cargo.lock": "a4ca9ec876845b6105809a72f6510ea497231253dfead7847a597cc687952897",
+    "rust_kv_cache/pyproject.toml": "9bd03d97467845dd97c2ceb2287b925ee0428bb4adc0c39781c080f378dc25d3",
+    "rust_kv_cache/src/lib.rs": "1d1a9b829ee5574360a0083bc915e0a331c10f2e1f6e0a13e05f0268f385fc57",
+    "vllm/vllm/v1/core/block_pool.py": "de34694a565b33cf9beb1f432ddeaa151da3326bbf807ca91a7370619d2cce0f",
+    "vllm/vllm/v1/core/kv_cache_utils.py": "348765014da616ac1af34d2c8491ed338f5ea124ae5324a3969447e5afb76fdf",
+    "vllm/vllm/v1/core/kv_cache_coordinator.py": "432b4108501a3c08021376b2d1c22e673ae67160dcf69d56da790d17629bcf06",
+    "vllm/vllm/v1/core/single_type_kv_cache_manager.py": "78f7ee2e8ff2d09f7e6431a3235e1426431870b2a57430a431abfeeb93bcae6e",
+    "vllm/vllm/v1/core/kv_cache_manager.py": "6d4c5e38a646567580cc902cc77e4a7ee3ecedf901d8c5eaefa986bc660fd998",
+    "vllm/vllm/v1/core/rust_block_pool.py": "730f59e9f15e464fee2b989c53d82d0db977c4273f148a25d4165a18c248d69a",
+    "vllm/vllm/v1/kv_cache_interface.py": "dd0e73002885ad488c115f5a4e360877277e917aab17075bfe94e5e7fdc6ea7f",
+    "vllm/vllm/v1/core/sched/scheduler.py": "e8f7260a80ce96ada72ab6ceea33b48a73975f2ff3807abd4f0fef3cf69fbc5f",
+    "vllm/vllm/envs.py": "4263d1c99dc22da67c979ad85fb620fb77b3ea12617b0acfa5db26cfbb391e15",
+    "rust_kv_cache/benchmark_manager.py": "6dd69b151781adabb320ae6645688b7cea33807b2a5ce61bf78812eb677fc6a7"
+  },
+  "correctness": "complete output equivalence and pool state equality after preflight and each trial passed",
+  "workload": "one active request at a time; prefix caching enabled; each workflow does prefix lookup, prefill allocation, full initial ID export, common-prefix counts, decode allocations/new-ID exports, and request free",
+  "cold_request": "unique hash prefixes per request; all cache hashes reset outside each sample; persistent pool/free order across iterations and samples",
+  "warm_shared_prefix": "a seeded cached prefix is reused; prompt has one uncached token after the shared full blocks; final physical tail blocks are still allocated/freed",
+  "timing": "one interval around all request workflows; includes caller token-count updates, Python loops/output collection, manager calls, native work, conversions, and intermediate destruction",
+  "exclusions": "manager/pool construction, prepared future token hashes, warm-prefix seeding, cold cache reset, state/output validation, and final output destruction",
+  "gc": "cyclic collection disabled per sample and restored; normal reference counting remains active",
+  "normalization": "elapsed time divided by complete request workflows, not token count or individual pool calls",
+  "uncertainty": "Q1-Q3 trial variability, not confidence intervals"
+}

@@ -1,2 +1,4 @@
 __pycache__/
 experiments/runs.tsv
+# over GitHub's 100 MB limit; summary is in mock_steps_summary.md
+results/mock_replay/replay_0514_scale0_2/mock_steps.csv

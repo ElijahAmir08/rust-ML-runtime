@@ -1,0 +1,12 @@
+warmup 1: 100 cases checked and saved
+warmup 2: 100 cases checked and saved
+measured 1: 100 cases checked and saved
+measured 2: 100 cases checked and saved
+measured 3: 100 cases checked and saved
+measured 4: 100 cases checked and saved
+measured 5: 100 cases checked and saved
+measured 6: 100 cases checked and saved
+measured 7: 100 cases checked and saved
+measured 8: 100 cases checked and saved
+measured 9: 100 cases checked and saved
+Saved 2200 raw rows from 100 cases to /home/victor_nardi/RunTimeSystems/rust-ML-runtime/ffi_testing/benchmarks/results/pushpop-buffer-study-10/run-02

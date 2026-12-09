@@ -31,6 +31,21 @@ def scenario_rows(trace: pd.DataFrame, scenario: str, short_ctx: int, long_ctx: 
     raise ValueError(f"unknown scenario: {scenario}")
 
 
+KV_CHURN_MAX_OUTPUT = 16
+
+
+def kv_churn_rows(min_prompt: int, max_model_len: int, max_output: int = KV_CHURN_MAX_OUTPUT) -> pd.DataFrame:
+    """kv_churn scenario (synthetic, no trace): every (prompt, output) pair with a long prompt, from min_prompt
+    up to what still fits with the longest output, and a short output of 1..max_output tokens, so sampling rows
+    gives uniform lengths. Each request allocates many KV blocks and frees them a few steps later."""
+    prompts = np.arange(min_prompt, max_model_len - max_output + 1)
+    if len(prompts) == 0:
+        raise ValueError(f"kv_churn: no prompt length from {min_prompt} fits max_model_len {max_model_len}")
+    outputs = np.arange(1, max_output + 1)
+    return pd.DataFrame({"ContextTokens": np.repeat(prompts, len(outputs)),
+                         "GeneratedTokens": np.tile(outputs, len(prompts))})
+
+
 class Workload(ABC):
     """A list of requests sorted by arrival time."""
 

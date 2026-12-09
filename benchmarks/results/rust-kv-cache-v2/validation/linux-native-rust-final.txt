@@ -1,0 +1,50 @@
+COMMAND: ["/home/mitch/codex-rust-kv-v2-20261208/normal/cargo-home/bin/cargo", "test", "--offline", "--locked", "--manifest-path", "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/rust_kv_cache/Cargo.toml"]
+   Compiling target-lexicon v0.13.6
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling heck v0.5.0
+   Compiling once_cell v1.21.4
+   Compiling pyo3-build-config v0.29.3
+   Compiling syn v2.0.119
+   Compiling pyo3-ffi v0.29.3
+   Compiling pyo3 v0.29.3
+   Compiling pyo3-macros-backend v0.29.3
+   Compiling pyo3-macros v0.29.3
+   Compiling rust_kv_cache v0.2.0 (/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/rust_kv_cache)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.44s
+     Running unittests src/lib.rs (/home/mitch/codex-rust-kv-v2-20261208/gpu/cargo-target/debug/build/rust_kv_cache/995bf3b8c502133c/out/_rust_kv_cache-995bf3b8c502133c)
+
+running 20 tests
+test tests::allocation_and_reverse_release_preserve_eviction_order ... ok
+test tests::duplicate_hashes_preserve_first_inserted_block ... ok
+test tests::duplicate_map_preserves_expansion_and_reinsertion_order ... ok
+test tests::eviction_reuses_hash_buffer_and_restores_missing_map_metadata ... ok
+test tests::exhaustion_and_invalid_batches_do_not_partially_mutate ... ok
+test tests::null_block_never_enters_free_queue_and_has_signed_count ... ok
+test tests::grouped_prefix_requires_every_group_and_stops_at_a_miss ... ok
+test tests::raw_queue_operations_do_not_change_counts ... ok
+test tests::reference_count_overflow_is_reported_before_mutation ... ok
+test tests::reset_requires_all_non_null_blocks_to_be_free ... ok
+test tests::reuse_evicts_hash_and_prefix_stops_at_first_miss ... ok
+test tests::scalar_changes_after_invalid_batch_do_not_use_stale_scratch ... ok
+test tests::scalar_validation_preserves_state_and_null_behavior ... ok
+test tests::shared_blocks_only_rejoin_free_list_at_zero ... ok
+test tests::touch_unlinks_a_middle_free_block_in_constant_time ... ok
+test tests::validation_workspace_recovers_after_failed_batches ... ok
+test tests::scalar_operations_match_single_item_batches ... ok
+test tests::long_operation_trace_matches_a_simple_queue_model ... ok
+test tests::borrowed_prefix_is_lazy_bounded_and_read_only ... ok
+test tests::randomized_duplicate_evictions_match_ordered_reference ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+
+   Doc-tests _rust_kv_cache
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+EXIT CODE: 0

@@ -1,0 +1,176 @@
+{
+  "scope": "Actual tiny RANDOM Qwen2 RTX2080Ti CUDA correctness and CLI execution; not V100/7B performance",
+  "status": "passed",
+  "python": "3.12.3",
+  "torch": "2.10.0+cu129",
+  "cuda": "12.9",
+  "gpu": "NVIDIA GeForce RTX 2080 Ti",
+  "compute_capability": [
+    7,
+    5
+  ],
+  "source_base": "a26e8dc7ff2111a005144d775ecf9cebf56c45b2",
+  "validated_parent_code_commit": "c8802209fdd6dcfe8d77a1a07ff81b36dcbcb4be",
+  "validated_vllm_commit": "85f3b5fc47f9ce5248afda95e41b36ac0c1366cc",
+  "native_extension_sha256": "14d67088d93387a3d6cd429d75e03d598369a7c6b05bccb8a5a0a0a182211a2e",
+  "checks": [
+    "normal-import preflights",
+    "actual pool and native owner",
+    "real CUDA prefill/decode",
+    "exact Python/Rust greedy token IDs",
+    "32 cached tokens on repeated requests",
+    "63 non-null blocks freed",
+    "published gpu_correctness_smoke.py",
+    "benchmark_inference.py A/B commands"
+  ],
+  "performance_status": "Driver timing files are retained as executable validation only; no real-model speedup inferred",
+  "target_v100_qwen7b_http_grafana": "not run",
+  "copied_files": [
+    {
+      "file": "first-success/python-tokens.json",
+      "bytes": 2854,
+      "sha256": "5e496daa3d19a981cbb86f16f4c7e4f81c4f3c2c047ad656143bb1bf77e376b7"
+    },
+    {
+      "file": "first-success/result.json",
+      "bytes": 6183,
+      "sha256": "a0cd03e3fad071b8982280e347bb430b3020c8fc8609dbde9c0b64d4db35e6b6"
+    },
+    {
+      "file": "first-success/rust-tokens.json",
+      "bytes": 3265,
+      "sha256": "91a18e75d2c0a295c99946fac62faab9d43b64eacb68209de0eddf3116009f95"
+    },
+    {
+      "file": "published-tools/actual-inference-driver-python.txt",
+      "bytes": 7461,
+      "sha256": "850b6c972b0fe45564a015c59c393531dff9a4a6792b976f4b55e0ead89c0550"
+    },
+    {
+      "file": "published-tools/actual-inference-driver-rust.txt",
+      "bytes": 7054,
+      "sha256": "09e36c590f4eac811d5e4f0956a0dd00c3ee46820c9dc04c3cb1d7a621ac0aa0"
+    },
+    {
+      "file": "published-tools/benchmark-driver-python/environment.json",
+      "bytes": 4959,
+      "sha256": "bc677d3fbc71f5ea7434c035ef483777ecd976112ff62e63e91a6307a8b835d6"
+    },
+    {
+      "file": "published-tools/benchmark-driver-python/outputs.json",
+      "bytes": 1339,
+      "sha256": "19c50689cf163c932362d6a38a7554f91618bee2e4ac1a855f903a98826ab534"
+    },
+    {
+      "file": "published-tools/benchmark-driver-python/raw.csv",
+      "bytes": 1325,
+      "sha256": "532d95faab2a3b67ad04ca772826c3406b697a6d3bd6b360c7b8c3c45d4c408c"
+    },
+    {
+      "file": "published-tools/benchmark-driver-python/summary.csv",
+      "bytes": 312,
+      "sha256": "ee99b3bac4e238fb6ced816d425373203877da86b6aa9ba6be2e29652113d20e"
+    },
+    {
+      "file": "published-tools/benchmark-driver-rust/environment.json",
+      "bytes": 5732,
+      "sha256": "c9046a4bc8d3b02cd9a6058c84f769fea6792cf9f43263db734467b78bd1057e"
+    },
+    {
+      "file": "published-tools/benchmark-driver-rust/outputs.json",
+      "bytes": 1315,
+      "sha256": "b49e8344de01a7f2a4c504866047c0a6ca0189db24bc3ca7441cacd8666e14f1"
+    },
+    {
+      "file": "published-tools/benchmark-driver-rust/raw.csv",
+      "bytes": 1310,
+      "sha256": "5c8e31653c9e35e2ee4efa7ebfdd3be366d41fe75365a6106672121da686ab49"
+    },
+    {
+      "file": "published-tools/benchmark-driver-rust/summary.csv",
+      "bytes": 316,
+      "sha256": "6d3f5a699f4dedf95157efbe6f908d98a60b28e119a4bdd7c08db800f509e8b5"
+    },
+    {
+      "file": "published-tools/final-validation.json",
+      "bytes": 7058,
+      "sha256": "7330afe76b707d11868bf2d861a4dae9639ace7f7cb54b4db37d68e8f6e2810e"
+    },
+    {
+      "file": "published-tools/preflight-python.json",
+      "bytes": 3868,
+      "sha256": "f74e0ee91349a8a260c8950446c95edbfe789376bb828f99ba49d797d231e659"
+    },
+    {
+      "file": "published-tools/preflight-rust.json",
+      "bytes": 4535,
+      "sha256": "58f8573f3ec3603fa48ec9a6d63b09e846f40c4835ad2ee23427cd513b6e92f5"
+    },
+    {
+      "file": "published-tools/published-preflight-python.txt",
+      "bytes": 4288,
+      "sha256": "a35973dc1c29280135ece900ce173ec13f475a8ea4db5fef0cce6e152f251fa8"
+    },
+    {
+      "file": "published-tools/published-preflight-rust.txt",
+      "bytes": 4951,
+      "sha256": "0586f652b0ba7c835437222ca53a6b45b4ccc861a318bd463d16e13cd2fb2da6"
+    },
+    {
+      "file": "published-tools/published-python.json",
+      "bytes": 2902,
+      "sha256": "d6360a017c0cbbcc3e3c83671b261687577d2f6a3b0e21c47beacb65b0df4d25"
+    },
+    {
+      "file": "published-tools/published-rust.json",
+      "bytes": 3332,
+      "sha256": "3842726f0c542e8bc627bb8b52bdd78d1185cb5d2ba6b793c077f5a519e65ace"
+    },
+    {
+      "file": "published-tools/published-tiny-inference-python.txt",
+      "bytes": 9390,
+      "sha256": "9193d89b69b1cce1058d698933a8a8521bd6daa56930e8bdbdfcd557391d6787"
+    },
+    {
+      "file": "published-tools/published-tiny-inference-rust.txt",
+      "bytes": 9989,
+      "sha256": "f977e36e916d1700f72e2335676b236974f6c569b3fb1375d23fdd7c34d3423e"
+    },
+    {
+      "file": "published-tools/published-worker-python/pool-408-ce0eec8201b64ecc88d8fabfc97fbbb7.json",
+      "bytes": 1710,
+      "sha256": "e15f912f05f750dace0477ca03cea4c59c01daf94a63b7903f14bbc3c8870ed8"
+    },
+    {
+      "file": "published-tools/published-worker-rust/pool-635-0bf3b9f753f34767ae5e7fc99ffb8bab.json",
+      "bytes": 2111,
+      "sha256": "cffa2034db71ce8e23741ce493e34b2839714f8e6673568dc70d24fb323e91cc"
+    },
+    {
+      "file": "source-helpers/bootstrap_gpu.py",
+      "bytes": 18453,
+      "sha256": "3a317c64f3166e79a8c2231310ce09a75fbfb7162ac9200b6a4dd0474d58e07b"
+    },
+    {
+      "file": "source-helpers/final-gpu-validation.py",
+      "bytes": 2466,
+      "sha256": "be4956a0dfb86e63def698825623a91e58731acfbd584d8baf3fbf2220af4be5"
+    },
+    {
+      "file": "source-helpers/tiny_gpu_smoke.py",
+      "bytes": 6641,
+      "sha256": "09b479b3e2f4c5b4e2f8232015a4bbfc4a110818464988a88e0f38f4e991edd6"
+    }
+  ],
+  "published_helper_sha256": "b53b50d96faf46bd5fb483b462ae52e9c99566c68315e551ae5783b3963019ca",
+  "published_inference_driver_sha256": "ba23d8bb009fea4b78845952eaefa807e862c417439b31506c81f5780a3c2810",
+  "model_files_sha256": {
+    "tokenizer_config.json": "61dc8bdbb6687fb12cfe372cb03dd2408d16f322dbb22c5603ee0ecb3cf512a7",
+    "tokenizer.json": "c62aa51d81d89d92ed516f547d8f2016256912d1eb9e5e0fe9de160c5a980358",
+    "generation_config.json": "d169e9f03e81a7bf7cae96113fdcf94fa40f10c2878db768a9f9a6a869a0fb63",
+    "special_tokens_map.json": "1ecac9ec78cf97057d231453f726132712ed3360b71d39869b23f7c205cf67b4",
+    "model.safetensors": "ad85dc5fb8b70ae5bcb1ffa0a6c2046bfd2f0cd89a9231417f0247a5d1412809",
+    "config.json": "3f6271f3b97efe862392fa6c40e9314d5a21de53bac595aede65f23c135f7541",
+    "random-fixture.json": "6573a07679a69ef44564c9a46c300f97876ff748abec5abe41cf15bd187fabdd"
+  }
+}

@@ -1,0 +1,8 @@
+COMMAND: ["/home/mitch/codex-rust-kv-v2-20261208/normal/tools/uv", "pip", "install", "--python", "/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/bin/python", "--default-index", "https://pypi.org/simple", "--only-binary", ":all:", "--no-deps", "/home/mitch/codex-rust-kv-v2-20261208/gpu/artifacts/vllm-0.18.1.dev13+ga26e8dc7f-cp38-abi3-manylinux_2_31_x86_64.whl"]
+Using Python 3.12.3 environment at: /home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu
+Resolved 1 package in 2ms
+Prepared 1 package in 1.79s
+Installed 1 package in 65ms
+ + vllm==0.18.1.dev13+ga26e8dc7f (from file:///home/mitch/codex-rust-kv-v2-20261208/gpu/artifacts/vllm-0.18.1.dev13+ga26e8dc7f-cp38-abi3-manylinux_2_31_x86_64.whl)
+
+EXIT CODE: 0

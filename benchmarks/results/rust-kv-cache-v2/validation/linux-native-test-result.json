@@ -1,0 +1,20 @@
+{
+  "exit_code": 0,
+  "commands": [
+    {
+      "label": "linux-native-cargo-tests",
+      "exit_code": 0,
+      "seconds": 10.241675276999995,
+      "command": [
+        "/home/mitch/codex-rust-kv-v2-20261208/normal/cargo-home/bin/cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/rust_kv_cache/Cargo.toml"
+      ],
+      "cwd": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08",
+      "log": "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T194016Z-4730b2/linux-native-cargo-tests.txt"
+    }
+  ]
+}

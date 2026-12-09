@@ -1,0 +1,37 @@
+{
+  "description": "Sweep: long prompts, short outputs, real GPU, full KV cache (254,800 tokens): block alloc/free churn",
+  "notes": "kv_churn scenario: synthetic requests (no trace) with prompts of 4096-8176 tokens and outputs of 1-16 tokens, uniform, so every request allocates ~250-510 KV blocks and frees them a few steps later. Real GPU (the same workload as mock_kv_churn_probe, which mocks the model). Real GPU, full KV cache. The probe (results/kv_churn_probe) completed only ~0.24 req/s at every rate from 0.25 up (prefill-bound, ~7 s of prefill per ~6,200-token prompt on the V100), so the rates bracket 0.24. 480 s + 90 s warmup per point like baseline_v1 kv_cache, so the lowest rate still has ~24 requests. Check client_max_lag_ms and srv_preemptions.",
+  "seed": 0,
+  "server": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "max_model_len": 8192,
+    "args": [],
+    "venv": "../vllm/.venv"
+  },
+  "slurm": {
+    "partition": "gpu",
+    "gpus": 1,
+    "cpus": 8,
+    "mem": "64G",
+    "time": "5:00:00"
+  },
+  "runs": [
+    {
+      "name": "kv_churn",
+      "mode": "sweep",
+      "scenario": "kv_churn",
+      "rates": [
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3
+      ],
+      "repeats": 3,
+      "duration": 480,
+      "warmup": 90,
+      "long_ctx": 4096
+    }
+  ]
+}

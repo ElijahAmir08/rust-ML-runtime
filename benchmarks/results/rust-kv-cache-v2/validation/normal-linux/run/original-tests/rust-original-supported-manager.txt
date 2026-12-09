@@ -1,0 +1,19 @@
+COMMAND: ["/home/mitch/codex-rust-kv-v2-20261208/gpu/venv-gpu/bin/python", "-B", "-m", "pytest", "-s", "--noconftest", "-p", "no:cacheprovider", "-q", "-rA", "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_prefill", "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_decode", "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_evict", "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_hash_block_correct_reuse", "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_computed_blocks_not_evicted", "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_basic_prefix_caching_disabled", "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_mm_prefix_caching", "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_cache_key_salting", "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_prefill_not_enough_free_blocks_with_computed_blocks", "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_reset_prefix_cache", "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/vllm/tests/v1/core/test_prefix_caching.py::test_prefix_cache_stats_disabled", "--junitxml", "/mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T190422Z-74322e/original-tests/rust-original-supported-manager.xml"]
+.WARNING 12-08 11:06:24 [kv_cache_utils.py:96] PYTHONHASHSEED is not set. This will lead to non-reproducible block-hashes when using CBOR-based hash functions such as sha256_cbor or xxhash_cbor. Consider setting PYTHONHASHSEED to a fixed value for reproducibility.
+...........
+==================================== PASSES ====================================
+- generated xml file: /mnt/c/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-cache-v2-2026-12-08/target/normal-env/gpu-logs/20261208T190422Z-74322e/original-tests/rust-original-supported-manager.xml -
+=========================== short test summary info ============================
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill[sha256]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill[sha256_cbor]
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_decode
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_evict
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_hash_block_correct_reuse
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_computed_blocks_not_evicted
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_basic_prefix_caching_disabled
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_mm_prefix_caching
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_cache_key_salting
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefill_not_enough_free_blocks_with_computed_blocks
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_reset_prefix_cache
+PASSED vllm/tests/v1/core/test_prefix_caching.py::test_prefix_cache_stats_disabled
+12 passed in 17.47s
