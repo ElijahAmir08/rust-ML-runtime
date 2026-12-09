@@ -10,6 +10,7 @@ for installation, CPU experiments, tests, and the GPU workflow.
 | --- | --- | --- |
 | Finalization parent | `codex/rust-kv-cache-manager-v2-finalize` | The checked-out commit; print it with `git rev-parse HEAD` |
 | Validated launcher implementation | `codex/rust-kv-cache-manager-v2-finalize` | `fa1dfea532c355d403cee6c59b8b82f2f46287eb` |
+| Validated integrated implementation | `codex/rust-kv-cache-manager-v2-finalize` | `86a0d64bd9026a82e3d416703c1734a1377939bc` |
 | V2 parent starting point | `codex/rust-kv-cache-manager-v2` | `0219eabf0171528e4441151f1a977fe174905828` |
 | Existing vLLM companion | `codex/vllm-rust-kv-cache-manager-v2` | `85f3b5fc47f9ce5248afda95e41b36ac0c1366cc` |
 | Current assessed `main` | `main` | `c69d940952d4ae6d564cdd993e9b271c5b49c3f9` |
@@ -217,8 +218,17 @@ tests. The quick study completed all nine commands and saved 684 raw rows and
 150 summaries with verified source/binary hashes. Its initial DLL-lock and
 deferred-metadata-import failures are retained separately from the successful
 run. The [post-integration record](../benchmarks/results/rust-kv-cache-v2/finalization-current-main/README.md)
-preserves those outcomes. Final published-checkout verification follows the
-integration commit; its result is recorded with the final handoff.
+preserves those outcomes.
+
+A second fresh recursive GitHub clone retrieved integrated implementation
+`86a0d64bd9026a82e3d416703c1734a1377939bc` and child
+`85f3b5fc47f9ce5248afda95e41b36ac0c1366cc`. A new Windows Python 3.12
+environment built the extension from source in release mode, ran the installed
+quick demo, and passed the complete 104-test discovery (102 passed, two
+Linux-only skips). The clone contains the relocated FIFO source and complete
+vLLM integration. Raw installation, demo, test and metadata records are saved
+under the post-integration evidence's `published-checkout/` directory. The final
+documentation commit does not change the validated production code.
 
 ### Retained V2 implementation evidence
 
@@ -258,11 +268,13 @@ must follow the retained `ffi_testing/` relocation, and Grafana instructions
 must retain the newer comparison and overlay capabilities. No contributor's
 source or experimental results are discarded to resolve this conflict.
 
-The README conflict is resolved with the preservation approach above. The
-integration is performed only on the Codex finalization branch. Its merge
-commit, post-integration read-only merge assessment, and final recursive-clone
-checks are pending final verification in this draft; record their exact
-revisions and outcomes before publication.
+The README conflict was resolved with the preservation approach above.
+Integration commit `86a0d64bd9026a82e3d416703c1734a1377939bc` exists only on
+the Codex finalization branch. Current assessed main is its ancestor, and
+`git merge-tree --write-tree origin/main HEAD` passed again with exit status
+zero and no conflicts. The integrated GitHub checkout and installation were
+verified as described above. No unresolved merge entries remain. This makes
+the assessed version ready for owner review; it does not advance main.
 
 If `main` advances again, reassess `.gitmodules`, the `vllm` gitlink,
 `README.md`, `.gitignore`, and overlapping documentation or packaging changes.

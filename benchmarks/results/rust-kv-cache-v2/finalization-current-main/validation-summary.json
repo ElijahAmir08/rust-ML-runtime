@@ -53,5 +53,15 @@
     "scope": "Finalization reproduction smoke after integrating current main; no new inference or rigorous performance claim"
   },
   "scope": "Integrated finalization reproduction checks, not inference performance",
-  "target_v100_qwen7b_rust_serving_performance": "not established by these checks"
+  "target_v100_qwen7b_rust_serving_performance": "not established by these checks",
+  "validated_integrated_commit": "86a0d64bd9026a82e3d416703c1734a1377939bc",
+  "fresh_published_recursive_clone": "passed",
+  "fresh_windows_release_build": "passed",
+  "fresh_windows_installed_demo": "passed",
+  "fresh_windows_kv_tests": {
+    "run": 104,
+    "passed": 102,
+    "skipped": 2
+  },
+  "default_installed_demo_no_arguments": "passed"
 }

@@ -1,6 +1,11 @@
 {
   "files": [
     {
+      "file": "default-demo-no-arguments.txt",
+      "bytes": 1736,
+      "sha256": "fef558eff2c6ebe9ae0922bb0f321348f3b614e4ee29cdf38126687985f19ad3"
+    },
+    {
       "file": "demo/environment.json",
       "bytes": 5103,
       "sha256": "3a19aa20826ba35b007c058129ce799a0d5f7c99abe8a5164ed3a29c6d19ac74"
@@ -371,14 +376,49 @@
       "sha256": "04a4c0175f9c4fbebcab8d3ce891a479f0f36628fa5a397788e9dc294286ddf0"
     },
     {
+      "file": "published-checkout/demo/environment.json",
+      "bytes": 5186,
+      "sha256": "8c365e5ce031e963b465491a15dd09ff0d72071c39a56d2f4b08b5c16d5ee007"
+    },
+    {
+      "file": "published-checkout/demo/raw.csv",
+      "bytes": 1953,
+      "sha256": "77d6f10f92b2f74b680931ecf1dfdffbcbb3375b57fd804bf7f24d06d8332119"
+    },
+    {
+      "file": "published-checkout/demo/summary.csv",
+      "bytes": 1247,
+      "sha256": "5a82ecb5a9fd142bcf2db5ba412ea514f7cffcdc439df60de8ad483e070c8f8b"
+    },
+    {
+      "file": "published-checkout/final-published-build.txt",
+      "bytes": 1077,
+      "sha256": "5b609c0573add67ec84377c904cd23318e2c4837d37b1a1c64d7414387d1432e"
+    },
+    {
+      "file": "published-checkout/final-published-demo.txt",
+      "bytes": 1732,
+      "sha256": "24ce8ec9b6e7e9e6ec42eb99d5ef8cfc123f403733f5fd1dd450f7823325034b"
+    },
+    {
+      "file": "published-checkout/final-published-kv-tests.txt",
+      "bytes": 16140,
+      "sha256": "1da2260ee7a2300be8f707f0dad2aa0166726f7a64bdfc37fa4c03163240c1de"
+    },
+    {
+      "file": "published-checkout/final-published-recursive-clone.txt",
+      "bytes": 2201,
+      "sha256": "3cd55047affefca040d40c6e034fd75ca33031896eb058de2831233e8a622b20"
+    },
+    {
       "file": "README.md",
       "bytes": 2816,
       "sha256": "204ec486277e00c55a397698ba8c6f0883fb2342216abd8fadb96bedaaa43b3d"
     },
     {
       "file": "validation-summary.json",
-      "bytes": 2118,
-      "sha256": "ebdf6e79c048b2224905f84a194fafb3139df9ea26ca79eb3a707407a92e54f5"
+      "bytes": 2477,
+      "sha256": "addf77f0490803e79cc22103fdaf6d67b8f2fedf1c2e6081cb64e385846ed33b"
     },
     {
       "file": "windows-kv-tests.txt",
