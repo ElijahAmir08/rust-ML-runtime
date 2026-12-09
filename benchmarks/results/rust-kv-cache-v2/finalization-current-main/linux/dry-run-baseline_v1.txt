@@ -1,0 +1,7 @@
+COMMAND: ["bash", "run.sh", "--dry-run", "baseline_v1", "--only", "scheduler", "--tag", "kv-finalize-doc-check"]
+CWD: /mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime/vllm_playground
+== scheduler (sweep, seed 0) -> results/baseline_v1_kv-finalize-doc-check/scheduler/
+  server:  vllm serve Qwen/Qwen2.5-7B-Instruct --dtype half --max-model-len 8192 --seed 0   (venv ../vllm/.venv)
+  priming: python -m workload_sim sweep --model Qwen/Qwen2.5-7B-Instruct --url $URL --metrics-url $METRICS_URL --max-model-len 8192 --out $PRIME_DIR --scenario scheduler --rates 14 --duration 60 --warmup 0 --seed 1000 --monitor-interval 0 --cooldown 10 --short-ctx 512 --long-ctx 3072
+  command: python -m workload_sim sweep --model Qwen/Qwen2.5-7B-Instruct --url $URL --metrics-url $METRICS_URL --max-model-len 8192 --out $RUN_DIR --scenario scheduler --rates 2,4,6,8,10,12,14 --repeats 3 --duration 180 --warmup 45 --seed 0 --short-ctx 512 --long-ctx 3072
+  sbatch:  --job-name=baseline_v1_kv-finalize-doc-check:scheduler --partition=gpu --gres=gpu:1 --cpus-per-task=8 --mem=64G --time=8:00:00

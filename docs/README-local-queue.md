@@ -84,6 +84,44 @@ existing Rust simulator. It raises Python's `OverflowError` if the sum is too
 large. The simulator calculates hypothetical times; it does not sleep or run
 the requests.
 
+## Buffer (zero-copy) interface
+
+The functions above convert every field: Python ints become `u64` on the way in,
+and new Python tuples are built on the way out. The buffer variants instead take
+objects that support Python's buffer protocol, such as numpy `uint64` arrays or
+`array.array("Q")`. Rust reads and writes that memory directly through
+`pyo3::buffer::PyBuffer`, so no Python object is converted or created per request:
+
+```python
+import numpy as np
+from ffi_probe import PyRequestQueue, simulate_fifo_into
+
+requests = np.array([(1, 5, 10), (2, 8, 3)], dtype=np.uint64)  # rows of (id, arrival_ms, duration_ms)
+out = np.empty((2, 4), dtype=np.uint64)                         # rows of (id, start_ms, finish_ms, wait_ms)
+assert simulate_fifo_into(requests, out) == 2
+
+queue = PyRequestQueue()
+queue.enqueue_buffer(requests)
+removed = np.empty((8, 3), dtype=np.uint64)
+assert queue.dequeue_into(removed) == 2       # fills at most every row of `removed`
+```
+
+Buffers must be C-contiguous `uint64`, either 1-D with whole rows or 2-D with 3
+(input) or 4 (output) columns; output buffers must be writable. Every buffer
+function runs the same `rust_scheduler` code as its tuple counterpart, so the two
+differ only in how data crosses into Rust. Tests: `ffi_probe/tests/test_buffer.py`
+(numpy tests are skipped without numpy).
+
+Compare the interfaces (needs `numpy` in the venv: `pip install numpy`):
+
+```bash
+ffi_probe/.venv/bin/python -B benchmarks/benchmark_buffer.py --output benchmarks/results/<new-folder>
+```
+
+On Linux, build with `ffi_probe/.venv/bin/python` in place of the
+`.venv\Scripts\python.exe` paths above. Unset `CONDA_PREFIX` first if conda is
+active, because maturin refuses to build when both it and `VIRTUAL_ENV` are set.
+
 ## Run the complete study
 
 First check the complete workflow with smaller Python workloads:

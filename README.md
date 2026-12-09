@@ -36,9 +36,10 @@ medians. **These are not end-to-end GPU inference speedups.**
 
 ## Contributions and findings
 
-- **FIFO and PyO3:** individual and batched Rust queue calls compared with
+- **Original tuple-based FIFO and PyO3:** individual and batched Rust queue calls compared with
   Python's C-backed `collections.deque`. Fine-grained calls were slower in the
   matched experiments; batching reduced overhead but did not beat deque.
+  Additional buffer-layout experiments are preserved under `ffi_testing/`.
 - **Bulk FIFO simulation:** moving queue operations and scheduling calculations
   into Rust produced CPU improvements after including conversion costs.
 - **vLLM analysis:** examined scheduling, CPU/GPU waiting, and the cache operations
@@ -62,7 +63,8 @@ medians. **These are not end-to-end GPU inference speedups.**
 | Short presentation walkthrough | [Final demo](docs/FINAL-DEMO.md) |
 | V2 methods, measurements, variability, and limitations | [V2 report](docs/rust-kv-cache-v2-report.md) |
 | Original queue and simulation findings | [FIFO study](docs/local-study-report.md) |
-| V100 serving and existing Grafana workflow | [Victor's V2 guide](docs/VICTOR-RUST-KV-V2-MORNING.md) |
+| Serving, workloads, mock-model experiments, and Grafana | [Serving reference](docs/SERVING-AND-GRAFANA.md) |
+| V100 gated Python/Rust comparison | [Victor's V2 guide](docs/VICTOR-RUST-KV-V2-MORNING.md) |
 | Branches, validation, and future merge procedure | [Merge readiness](docs/MAIN-MERGE-READINESS.md) |
 
 The `vllm/` submodule pins modified source on the class repository's separate

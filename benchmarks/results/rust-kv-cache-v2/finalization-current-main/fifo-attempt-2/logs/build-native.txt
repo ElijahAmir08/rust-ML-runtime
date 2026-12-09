@@ -1,0 +1,2 @@
+   Compiling rust_scheduler v0.1.0 (C:\Users\mitch\.codex\worktrees\kv-v2-finalize\rust-ML-runtime\ffi_testing\rust_scheduler)
+    Finished `release` profile [optimized] target(s) in 0.46s

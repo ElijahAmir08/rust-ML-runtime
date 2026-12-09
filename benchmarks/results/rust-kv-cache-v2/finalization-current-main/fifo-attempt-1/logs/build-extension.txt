@@ -1,0 +1,16 @@
+🐍 Found CPython 3.12 at C:\Users\mitch\.codex\worktrees\kv-v2-finalize\rust-ML-runtime\ffi_testing\ffi_probe\.venv\Scripts\python.exe
+🔗 Found pyo3 bindings
+    Finished `release` profile [optimized] target(s) in 0.12s
+📦 Built wheel for CPython 3.12 to C:\Users\mitch\AppData\Local\Temp\.tmpVlaPpi\ffi_probe-0.1.0-cp312-cp312-win_amd64.whl
+💥 maturin failed
+  Caused by: pip could not overwrite the installed extension module because it is in use (most often by a Python process that has already imported the package).
+pip salvaged the install by renaming the old location to a leftover directory, but it could not delete that leftover — and the leftover still holds the OLD compiled code. If a Python process imports the package before the leftover is removed, the import system can resolve the stale copy and silently run pre-build code.
+
+To recover:
+  1. Stop every Python process that imported this package (this releases the file handle).
+  2. Delete the leftover directory: C:\Users\mitch\.codex\worktrees\kv-v2-finalize\rust-ML-runtime\ffi_testing\ffi_probe\.venv\Lib\site-packages\~fi_probe
+  3. Re-run `maturin develop`.
+
+Original pip output:
+WARNING: Failed to remove contents in a temporary directory 'C:\Users\mitch\.codex\worktrees\kv-v2-finalize\rust-ML-runtime\ffi_testing\ffi_probe\.venv\Lib\site-packages\~fi_probe'.
+  You can safely remove it manually.

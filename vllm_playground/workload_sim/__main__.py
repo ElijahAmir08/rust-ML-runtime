@@ -19,10 +19,24 @@ import pandas as pd
 from .client import VLLMClient
 from .load_generator import LoadGenerator
 from .metrics import RunMetrics
-from .server_metrics import ServerMonitor
-from .workload import PoissonWorkload, ReplayWorkload, Workload, load_trace, scenario_rows
+from .server_metrics import ServerMonitor, ttft_breakdown
+from .workload import PoissonWorkload, ReplayWorkload, Workload, kv_churn_rows, load_trace, scenario_rows
 
 DEFAULT_TRACE = Path(__file__).parent.parent / "AzureLLMInferenceTrace_conv_1week.csv"
+
+
+async def reset_prefix_cache(urls: list[str]) -> None:
+    """Empty vLLM's prefix cache on every server, so a run never hits blocks left by the previous one
+    (same seed -> request i of every rate starts with the same tokens). Needs VLLM_SERVER_DEV_MODE=1;
+    slurms/_job.slurm sets it. vLLM refuses (and only logs "Failed to reset prefix cache") while a request
+    still holds KV blocks; runs end only after every request has finished, so the server is idle here."""
+    async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=60)) as s:
+        for url in urls:
+            async with s.post(url.rstrip("/") + "/reset_prefix_cache") as r:
+                if r.status == 404:
+                    sys.exit(f"{url} has no /reset_prefix_cache: start vLLM with VLLM_SERVER_DEV_MODE=1, "
+                             "or pass --no-reset-prefix-cache")
+                r.raise_for_status()
 
 
 async def run_workload(args, workload: Workload, warmup: float,
@@ -33,13 +47,18 @@ async def run_workload(args, workload: Workload, warmup: float,
     if end is None:
         end = requests[-1].arrival_time if requests else None
     print(f"  {len(requests)} requests over {requests[-1].arrival_time:.0f} s" if requests else "  no requests")
+    if args.reset_prefix_cache:
+        await reset_prefix_cache(args.metrics_url)
     gen = None
     async with VLLMClient(args.url, args.model, seed=workload.seed) as client:
         gen = LoadGenerator(client)
         if args.monitor_interval > 0:
-            async with ServerMonitor(args.url, args.monitor_interval) as mon:
+            async with ServerMonitor(args.metrics_url, args.monitor_interval) as mon:
                 results = await gen.run(requests)
             server, series = mon.summary(gen.start, warmup), mon.timeseries(gen.start)
+            ttfts = [r.ttft for r in results if r.success]  # every request, like vLLM's histograms
+            if ttfts:
+                server |= ttft_breakdown(server, sum(ttfts) / len(ttfts) * 1000)
         else:
             results, server, series = await gen.run(requests), {}, None
     return RunMetrics(results, warmup, gen.max_lag, end, gen.start_unix), server, series
@@ -75,7 +94,7 @@ def write_run_info(args, name: str) -> None:
         async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=10)) as s:
             for key, path in (("version", "/version"), ("models", "/v1/models")):
                 try:
-                    async with s.get(args.url.rstrip("/") + path) as r:
+                    async with s.get(args.metrics_url[0].rstrip("/") + path) as r:  # a vLLM server, not a proxy
                         out[key] = await r.json()
                 except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as e:
                     out[key] = f"unavailable: {e!r}"
@@ -107,8 +126,13 @@ def write_run_info(args, name: str) -> None:
 
 def sweep(args) -> None:
     write_run_info(args, f"sweep_{args.scenario}")
-    rows = scenario_rows(load_trace(args.trace), args.scenario, args.short_ctx, args.long_ctx)
-    print(f"{args.scenario}: sampling lengths from {len(rows):,} trace rows")
+    if args.scenario == "kv_churn":  # synthetic lengths, no trace
+        rows = kv_churn_rows(args.long_ctx, args.max_model_len)
+        print(f"kv_churn: prompts {rows.ContextTokens.min()}-{rows.ContextTokens.max()} tokens, "
+              f"outputs {rows.GeneratedTokens.min()}-{rows.GeneratedTokens.max()} tokens (uniform)")
+    else:
+        rows = scenario_rows(load_trace(args.trace), args.scenario, args.short_ctx, args.long_ctx)
+        print(f"{args.scenario}: sampling lengths from {len(rows):,} trace rows")
     summaries = []
     # repeats are the outer loop, so slow drift on the server affects every rate equally
     for rep in range(args.repeats):
@@ -146,6 +170,9 @@ def main() -> None:
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--model", required=True, help="model name as served by vllm")
     common.add_argument("--url", default="http://localhost:8000")
+    common.add_argument("--metrics-url", type=lambda v: [u for u in v.split(",") if u], default=None,
+                        help="comma-separated server URL(s) to scrape /metrics from, summed (default: --url). "
+                             "For P/D, the prefill and decode servers, since --url is the proxy")
     common.add_argument("--trace", type=Path, default=DEFAULT_TRACE)
     common.add_argument("--out", type=Path, default=Path("results"))
     common.add_argument("--max-model-len", type=int, default=4096, help="clip request lengths to this")
@@ -154,15 +181,18 @@ def main() -> None:
     common.add_argument("--monitor-interval", type=float, default=1.0,
                         help="seconds between scrapes of the server's /metrics (0 disables)")
     common.add_argument("--cooldown", type=float, default=5.0, help="idle seconds after each run")
+    common.add_argument("--no-reset-prefix-cache", dest="reset_prefix_cache", action="store_false",
+                        help="don't empty vLLM's prefix cache before each run (resetting needs the server "
+                             "started with VLLM_SERVER_DEV_MODE=1)")
     sub = parser.add_subparsers(dest="mode", required=True)
 
     s = sub.add_parser("sweep", parents=[common], help="Poisson arrivals at each of several rates")
-    s.add_argument("--scenario", choices=["baseline", "kv_cache", "scheduler"], default="baseline")
+    s.add_argument("--scenario", choices=["baseline", "kv_cache", "scheduler", "kv_churn"], default="baseline")
     s.add_argument("--rates", type=lambda v: [float(x) for x in v.split(",")], default=[1, 2, 4, 8])
     s.add_argument("--duration", type=float, default=180, help="measured seconds per rate")
     s.add_argument("--warmup", type=float, default=45, help="unmeasured seconds before each run")
     s.add_argument("--short-ctx", type=int, default=512, help="scheduler scenario: max prompt tokens")
-    s.add_argument("--long-ctx", type=int, default=3072, help="kv_cache scenario: min prompt tokens")
+    s.add_argument("--long-ctx", type=int, default=3072, help="kv_cache and kv_churn scenarios: min prompt tokens")
 
     r = sub.add_parser("replay", parents=[common], help="replay a window of the trace")
     r.add_argument("--start", required=True, help='UTC, e.g. "2024-05-14 06:00"')
@@ -171,6 +201,7 @@ def main() -> None:
     r.add_argument("--rate-scale", type=float, default=1.0, help="fraction of trace requests to keep")
 
     args = parser.parse_args()
+    args.metrics_url = args.metrics_url or [args.url]
     args.out.mkdir(parents=True, exist_ok=True)
     if args.mode == "sweep":
         sweep(args)

@@ -7,14 +7,14 @@
 uv venv --python 3.12 --seed --managed-python
 source .venv/bin/activate
 uv pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu129
-cd requirments
+cd requirements
 grep -v '^torch==' cuda.txt | uv pip install -r -
 cd ..
 uv pip install setuptools_scm
 export MAX_JOBS=4
 export CUDA_HOME=/sw/cuda/cuda-12.9
 export TORCH_CUDA_ARCH_LIST="7.0"
-uv pip install -e . --no-build-isolation`
+uv pip install -e . --no-build-isolation
 ```
 
 ### Optional: NIXL, for disaggregated prefill/decode (P/D)

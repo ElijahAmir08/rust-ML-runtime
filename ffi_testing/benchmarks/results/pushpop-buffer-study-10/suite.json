@@ -1,0 +1,25 @@
+{
+  "started_utc": "2026-12-02T07:56:34.059810+00:00",
+  "status": "complete",
+  "runs": 10,
+  "first_seed": 263,
+  "benchmark_options": [
+    "--batch-sizes",
+    "1",
+    "8",
+    "64",
+    "256",
+    "1024"
+  ],
+  "python": "/home/victor_nardi/RunTimeSystems/rust-ML-runtime/ffi_testing/ffi_probe/.venv/bin/python",
+  "sha256": {
+    "benchmarks/benchmark_buffer.py": "f4ea94f44c281907f0da1828d38d5af7821164a202c08be213f10c9e55372729",
+    "benchmarks/utils.py": "a26a2545193536d1fd06c3778d6687545facdf086e7a0ccfafe7a84a06d381de",
+    "benchmarks/run_buffer_study.py": "64a1a24fafea7f6fb01ad88de86fd814b5b57216e02f5ea97fc164fc06f4406e",
+    "ffi_probe/src/lib.rs": "674590a0b757489a0599e195066fe9aa419fef44824af7b789c47d6f0ff0051e",
+    "rust_scheduler/src/lib.rs": "27ecc92ba74c81f68736654d19a9b27aadfdb22644d8803216b57c00211f4fee",
+    "ffi_probe/tests/test_buffer.py": "6ad3fd282378ec175bc2233b1c0a84a15572117ed9f9602ee0f5f807d7ea2440",
+    "target/ffi-probe/release/libffi_probe.so": "b340410c6b5767f0162be87a0751cfc36483aee6921025d5caf0bc0445c0323f"
+  },
+  "finished_utc": "2026-12-02T08:00:18.371720+00:00"
+}

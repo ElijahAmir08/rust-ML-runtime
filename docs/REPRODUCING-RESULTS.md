@@ -226,17 +226,20 @@ implementation changed.
 ## F. Reproduce the original FIFO experiments
 
 These earlier experiments explain why the boundary between Python and Rust
-matters. `rust_scheduler` owns numeric requests and a FIFO queue;
-`ffi_probe` exposes scalar/batch calls and the complete `simulate_fifo()` call.
-Use a separate `ffi_probe/.venv`: the complete study runner checks that exact
-environment location.
+matters. The current project organizes them under `ffi_testing/`.
+`ffi_testing/rust_scheduler` owns numeric requests and a FIFO queue;
+`ffi_testing/ffi_probe` exposes scalar/batch calls and the complete
+`simulate_fifo()` call. Change into `ffi_testing` before running the commands
+in this section. Use a separate `ffi_probe/.venv` there: the complete study
+runner checks that exact environment location.
 
 Windows PowerShell, from the project root:
 
 ```powershell
+cd ffi_testing
 py -3.12 -m venv ffi_probe/.venv
 .\ffi_probe\.venv\Scripts\Activate.ps1
-python -m pip install maturin==1.16.0
+python -m pip install maturin==1.16.0 "numpy>=2,<3"
 $env:CARGO_TARGET_DIR = Join-Path (Get-Location).Path 'target/ffi-probe'
 python -m maturin develop --manifest-path ffi_probe/Cargo.toml --release --locked
 cargo build --manifest-path rust_scheduler/Cargo.toml --release --locked --target-dir target/native-simple
@@ -248,9 +251,10 @@ python -B -m unittest discover -s benchmarks/tests -v
 Linux Bash:
 
 ```bash
+cd ffi_testing
 python3.12 -m venv ffi_probe/.venv
 source ffi_probe/.venv/bin/activate
-python -m pip install maturin==1.16.0
+python -m pip install maturin==1.16.0 "numpy>=2,<3"
 export CARGO_TARGET_DIR="$PWD/target/ffi-probe"
 python -m maturin develop --manifest-path ffi_probe/Cargo.toml --release --locked
 cargo build --manifest-path rust_scheduler/Cargo.toml --release --locked --target-dir target/native-simple
@@ -258,6 +262,12 @@ cargo test --manifest-path rust_scheduler/Cargo.toml --all-targets --release --l
 python -B -m unittest discover -s ffi_probe/tests -v
 python -B -m unittest discover -s benchmarks/tests -v
 ```
+
+The current extension also includes the buffer interface added in the main
+project. NumPy enables its optional array tests; the original tuple queue and
+simulation do not require NumPy. The commands above run all current tests,
+including those additions. All following FIFO output paths are relative to
+`ffi_testing`, rather than the repository root.
 
 Run scalar **and** batch queue comparisons with this single driver:
 
@@ -327,15 +337,31 @@ also saves raw/summary CSV, environment data, and logs. FIFO times are
 nanoseconds per request. Interleaved `paired` time is enqueue plus dequeue
 per remove/add pair. The runner does not invoke Git.
 
-The original [full study](../benchmarks/results/my-full-study/study-summary.md),
+On Windows, close interactive Python processes that imported `ffi_probe`
+before rebuilding it: a loaded `.pyd` cannot be replaced. The shared helpers
+defer their native import so the study runner can complete its own Maturin
+build before loading the extension. Queue construction remains outside the
+timed enqueue/dequeue phases.
+
+The original [full study](../ffi_testing/benchmarks/results/my-full-study/study-summary.md),
 [queue instructions](README-local-queue.md), and
 [study report](local-study-report.md) remain available. No historical result is
 overwritten by these commands. The earlier `ffi_probe/benchmark_ffi.py` is an
 additional basic call/list-conversion diagnostic, not the full queue study.
+The newer buffer scripts and their saved studies are also preserved under
+`ffi_testing/benchmarks/`; they are separate from the tuple-based reproduction
+above.
 
 ## G. Validate the Rust KV-cache implementation
 
-Return to the project root and the KV-cache `.venv` from section C. If the FIFO
+Return to the project root and the KV-cache `.venv` from section C. If you
+followed section F and are still inside `ffi_testing`, first run:
+
+```text
+cd ..
+```
+
+The commands below assume the project root. If the FIFO
 section set `CARGO_TARGET_DIR`, unset it or give KV-cache builds their own target
 directory. Select the active Python for native tests when multiple versions
 are installed.

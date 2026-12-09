@@ -12,7 +12,8 @@ for installation, CPU experiments, tests, and the GPU workflow.
 | Validated launcher implementation | `codex/rust-kv-cache-manager-v2-finalize` | `fa1dfea532c355d403cee6c59b8b82f2f46287eb` |
 | V2 parent starting point | `codex/rust-kv-cache-manager-v2` | `0219eabf0171528e4441151f1a977fe174905828` |
 | Existing vLLM companion | `codex/vllm-rust-kv-cache-manager-v2` | `85f3b5fc47f9ce5248afda95e41b36ac0c1366cc` |
-| Assessed `main` | `main` | `edb037312f9e828a958ba0eb111db4f90ec62ef4` |
+| Current assessed `main` | `main` | `c69d940952d4ae6d564cdd993e9b271c5b49c3f9` |
+| Initial `main` snapshot | `main` | `edb037312f9e828a958ba0eb111db4f90ec62ef4` |
 
 The finalization parent hash cannot be embedded in the same commit that contains
 this document. Record `git rev-parse HEAD` with submitted results, or use the
@@ -33,8 +34,9 @@ https://github.com/ElijahAmir08/rust-ML-runtime.git
 That companion branch has the vLLM root tree and independent Git history. Do not
 merge it into the parent project's root. `.gitmodules` supplies this HTTPS URL
 and the V2 companion branch. Its URL must travel with the changed gitlink when
-merging: the old `main` URL points to Victor's fork, which does not serve our
-companion commit. For existing checkouts, run `git submodule sync --recursive`
+merging: the initial `main` snapshot used Victor's fork, which does not serve
+our companion commit. Current `main` already includes V2's corrected URL and
+child pin. For existing checkouts, run `git submodule sync --recursive`
 before `git submodule update --init --recursive`; `sync` refreshes stale local
 submodule URLs. The gitlink, rather than the optional branch setting, chooses
 the exact source revision. Do not use `submodule update --remote` to reproduce
@@ -46,17 +48,25 @@ The current child was already published before either parent V2 branch.
 
 ## What the eventual merge includes
 
-The V2 branch descends from the assessed `main` and preserves its history.
-The combined change adds the Rust block-pool crate, Python benchmark/test tools,
-V1/V2 reports and evidence, and the modified vLLM submodule pointer. The original
-FIFO source and Victor's workload configurations, simulator, CSV schemas, and
-Grafana dashboards remain part of the project.
+While finalization was running, `main` advanced externally from the initial
+snapshot to `c69d940952d4ae6d564cdd993e9b271c5b49c3f9` through PR #11. That
+merge already includes V2 and additional contributor work. The finalization
+branch incorporates that newer `main` into its own Codex branch, preserving
+the externally published commits. It does not move, reset, or merge into `main`.
+
+The imported work includes the FIFO/FFI layout under `ffi_testing/`, buffer
+experiments, mock-GPU workloads, additional serving experiments and evidence,
+prefix-cache reset between runs, and Grafana comparison dashboards. These are
+retained alongside the Rust KV-cache crate and the new CPU demo. A mock-GPU
+measurement is distinct from actual model inference and must remain labeled.
 
 Finalization adds these entry points and guides:
 
 - `scripts/demo_kv.py`, the installed `demo-kv` launcher, and lightweight tests.
 - Minimal native-extension packaging changes needed for the console command.
 - A concise root `README.md` with the CPU quick start.
+- `docs/SERVING-AND-GRAFANA.md`, preserving the expanded serving and experiment
+  instructions from current `main` while keeping the root landing page short.
 - `docs/REPRODUCING-RESULTS.md` and `docs/RUST-KV-IMPLEMENTATION.md`.
 - `docs/FINAL-DEMO.md` and this merge-readiness report.
 - Small portability and documentation cleanup identified during review.
@@ -64,14 +74,26 @@ Finalization adds these entry points and guides:
 Inspect the final exact list instead of relying on this grouped description:
 
 ```bash
-git diff --stat edb037312f9e828a958ba0eb111db4f90ec62ef4 HEAD
+git diff --stat c69d940952d4ae6d564cdd993e9b271c5b49c3f9 HEAD
 git diff --name-status 0219eabf0171528e4441151f1a977fe174905828 HEAD
-git diff --submodule=log edb037312f9e828a958ba0eb111db4f90ec62ef4 HEAD -- .gitmodules vllm
+git diff --submodule=log c69d940952d4ae6d564cdd993e9b271c5b49c3f9 HEAD -- .gitmodules vllm
 ```
 
-The existing `vllm_playground/run.sh` change only lets provenance collection
-continue when Git is unavailable on a GPU node. It preserves the experiment
-flags, metric collection, and serving configuration.
+The existing V2 provenance fix in `vllm_playground/run.sh` lets collection
+continue when Git is unavailable on a GPU node. Newer `main` also adds its mock
+and profiling flags and P/D support; those changes are retained. Finalization's
+narrow `_job.slurm` adjustment must preserve an explicitly supplied
+`VLLM_KV_CACHE_ATTESTATION_DIR`, using the per-run `kv_backend` directory only
+as its default. This keeps both the comparison helper's evidence checks and
+Victor's ordinary per-run backend proof working. It does not enable unsupported
+P/D connectors in the Rust backend.
+
+The relocated FIFO study also needed one Windows fix: importing its shared
+benchmark helpers loaded `ffi_probe` before the runner's Maturin rebuild,
+locking the native `.pyd`. The helpers now import the extension when creating
+a Rust queue or inspecting its binary identity. Construction remains outside
+the operation timers. A fresh-interpreter regression test checks the deferred
+import and normal queue behavior. The Rust crate and FIFO API are unchanged.
 
 ## Hygiene and preservation checks
 
@@ -116,9 +138,15 @@ Maturin 1.16 and a release build:
 | Missing-extension error | Clear diagnostic and exit status 1 |
 | Existing output directory | Refused with exit status 1; existing data retained |
 | Native Rust suite | 20 passed |
-| Complete Python unittest discovery | 103 executed: 102 passed and one Linux-only Bash check skipped, including 16 new launcher tests |
+| Complete Python unittest discovery before importing current `main` | 103 executed: 102 passed and one Linux-only Bash check skipped, including 16 new launcher tests |
+| Windows discovery after current-main integration changes | 104 executed: 102 passed and two Linux-only Bash checks skipped |
 | Full manager benchmark through `demo-kv --full` | Passed with block counts 1, 4, 8, 32, 128; 300 iterations; two warmups; nine trials; seed 263; two decode steps |
 | Full pool benchmark | Passed with the same block counts, warmups, trials and seed, and 1,000 iterations |
+
+The additional Linux-only check exercises the real Bash attestation-directory
+stanza with both the per-run default and an explicit helper-supplied directory.
+Its skip on Windows is not counted as a Bash execution pass; the post-integration
+Linux execution remains to be recorded.
 
 The first clean-environment Python run encountered three harness errors because
 pytest was missing. The test dependency is now documented and available through
@@ -151,6 +179,8 @@ retrieved the complete pinned child. A new Python 3.12 environment in that clone
 successfully built the release extension, ran the installed quick demo, and
 executed all 103 Python tests (102 passed, one Linux-only skip). No local-source
 or prebuilt-wheel shortcut was used for that installation.
+This clone predates incorporation of current `main`; it proves that launcher
+installation, rather than final merged-tree compatibility.
 
 Linux validation used a separate Ubuntu WSL environment, Python 3.12.3,
 Maturin 1.16, and an isolated Zig linker because this host lacks a system C
@@ -159,7 +189,8 @@ working directory, and all 103 Python tests passed with no skips. Setting
 `VIRTUAL_ENV` to that Linux environment resolved an initial Maturin environment
 autodetection error; the Windows environment was not reused on Linux.
 
-The original Windows FIFO reproduction also passed: six scheduler and two
+Before incorporating current `main`, the original Windows FIFO reproduction
+also passed: six scheduler and two
 native-example Rust tests, 23 extension tests, and 13 benchmark tests. The
 quick study runner completed all nine commands with exit status zero, including
 queue, bulk simulation, native, and interleaved experiments. Its saved source
@@ -170,7 +201,24 @@ The [finalization evidence](../benchmarks/results/rust-kv-cache-v2/finalization-
 records these commands, results, metadata checks, and their limitations. The
 retained V2 evidence below describes separately completed normal-package and
 GPU validation; those heavier scopes were not rerun for documentation/launcher
-finalization. No Rust pool or vLLM source was changed by this task.
+finalization. No Rust KV block-pool implementation or vLLM submodule source was
+changed by this task.
+
+After incorporating current `main`, the Windows KV-cache suite passed again:
+104 executed, 102 passed, and two Linux-only checks skipped. Linux ran all
+104 successfully with no skips, including both real Bash integration checks.
+Syntax checks passed for `run.sh`, `_job.slurm`, and nine Bash blocks in the
+updated guide. Dry runs of the actual `smoke` and `baseline_v1` scheduler
+configurations passed without launching a job or server.
+
+The relocated Windows FIFO implementation passed six scheduler and two native
+Rust tests, 52 extension tests (including NumPy buffer cases), and 19 benchmark
+tests. The quick study completed all nine commands and saved 684 raw rows and
+150 summaries with verified source/binary hashes. Its initial DLL-lock and
+deferred-metadata-import failures are retained separately from the successful
+run. The [post-integration record](../benchmarks/results/rust-kv-cache-v2/finalization-current-main/README.md)
+preserves those outcomes. Final published-checkout verification follows the
+integration commit; its result is recorded with the final handoff.
 
 ### Retained V2 implementation evidence
 
@@ -194,19 +242,33 @@ the Windows CPU source harness does not establish those integration results.
 
 ## Read-only merge assessment
 
-For assessed `main` `edb037312f9e828a958ba0eb111db4f90ec62ef4`,
-`git merge-base origin/main HEAD` returned that same commit. A read-only
-`git merge-tree --write-tree origin/main HEAD` returned exit status 0 with
-no conflicts. This assessment created no merge commit, changed no working-tree
-files, and moved no branch. The finalization additions require a repeat of that
-check after their commit; a later change to `main` can also change the result.
+The initial read-only assessment against
+`edb037312f9e828a958ba0eb111db4f90ec62ef4` had no conflicts. After `main`
+advanced, its merge-base with the finalization branch was V2 commit
+`0219eabf0171528e4441151f1a977fe174905828`. A read-only merge of current
+`main` with the launcher-only commit `fa1dfea532c355d403cee6c59b8b82f2f46287eb`
+also reported no conflicts.
 
-There are no identified conflict files at the assessed revisions. If `main`
-advances, reassess `.gitmodules`, the `vllm` gitlink, `README.md`, `.gitignore`,
-and any overlapping documentation or packaging changes. Preserve both
-contributors' work. In particular, keep a remotely available child revision and
-its serving URL together; do not resolve a submodule conflict by selecting an
-unpublished SHA or switching backends silently.
+Once the finalization documentation was included, importing current `main`
+reported one conflicting file: `README.md`. Both versions had changed its
+introductory and quick-start material. The preservation resolution is the
+concise CPU-demo landing page plus a link to the full main-branch instructions
+retained in `docs/SERVING-AND-GRAFANA.md`. The older layout's FIFO instructions
+must follow the retained `ffi_testing/` relocation, and Grafana instructions
+must retain the newer comparison and overlay capabilities. No contributor's
+source or experimental results are discarded to resolve this conflict.
+
+The README conflict is resolved with the preservation approach above. The
+integration is performed only on the Codex finalization branch. Its merge
+commit, post-integration read-only merge assessment, and final recursive-clone
+checks are pending final verification in this draft; record their exact
+revisions and outcomes before publication.
+
+If `main` advances again, reassess `.gitmodules`, the `vllm` gitlink,
+`README.md`, `.gitignore`, and overlapping documentation or packaging changes.
+Keep a remotely available child revision and its serving URL together; do not
+resolve a submodule conflict by selecting an unpublished SHA or switching
+backends silently.
 
 ## Recommended manual merge procedure
 
@@ -249,9 +311,12 @@ There is no force push, reset, or destructive cleanup in this procedure.
 
 ## Branch safety
 
-All edits and new results belong to the isolated finalization worktree or its
-owned build/result directories. The task does not modify `main`,
+All task edits and new results belong to the isolated finalization worktree or
+its owned build/result directories. This task does not modify `main`,
 `finalizing-report`, Victor's branches, or the original V1/V2 branch tips.
+The observed `main` advance was an external contributor merge and is preserved,
+not reverted. Importing it into the Codex finalization branch does not change
+its published tip.
 Only the newly created Codex finalization parent branch may be published.
 The existing child pin is retained. No historical result deletion or rewrite
 is part of the finalization procedure.

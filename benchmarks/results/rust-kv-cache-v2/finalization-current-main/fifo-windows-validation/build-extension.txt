@@ -1,0 +1,21 @@
+🐍 Found CPython 3.12 at C:\Users\mitch\.codex\worktrees\kv-v2-finalize\rust-ML-runtime\ffi_testing\ffi_probe\.venv\Scripts\python.exe
+🔗 Found pyo3 bindings
+   Compiling target-lexicon v0.13.6
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling heck v0.5.0
+   Compiling once_cell v1.21.4
+   Compiling rust_scheduler v0.1.0 (C:\Users\mitch\.codex\worktrees\kv-v2-finalize\rust-ML-runtime\ffi_testing\rust_scheduler)
+   Compiling pyo3-build-config v0.29.3
+   Compiling syn v2.0.119
+   Compiling pyo3-ffi v0.29.3
+   Compiling pyo3 v0.29.3
+   Compiling pyo3-macros-backend v0.29.3
+   Compiling pyo3-macros v0.29.3
+   Compiling ffi_probe v0.1.0 (C:\Users\mitch\.codex\worktrees\kv-v2-finalize\rust-ML-runtime\ffi_testing\ffi_probe)
+    Finished `release` profile [optimized] target(s) in 14.68s
+📦 Built wheel for CPython 3.12 to C:\Users\mitch\AppData\Local\Temp\.tmpM8PfSC\ffi_probe-0.1.0-cp312-cp312-win_amd64.whl
+✏️ Setting installed package as editable
+🛠 Installed ffi_probe-0.1.0

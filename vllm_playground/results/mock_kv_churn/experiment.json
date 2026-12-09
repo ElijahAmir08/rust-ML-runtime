@@ -1,0 +1,41 @@
+{
+  "description": "Sweep: long prompts, short outputs, model mocked, full KV cache (254,800 tokens): block alloc/free churn",
+  "notes": "kv_churn scenario: synthetic requests (no trace) with prompts of 4096-8176 tokens and outputs of 1-16 tokens, uniform, so every request allocates ~250-510 KV blocks and frees them a few steps later. Model execution mocked (mock_gpu.py, instant): block allocation, freeing, prefix-cache eviction and preemption in the scheduler all run for real. Model mocked, full KV cache. The probe (results/mock_kv_churn_probe) kept up through 80 req/s and completed ~156 req/s at 160 (TTFT p50 1.7 s, up to 213 waiting), so the rates bracket ~155. 120 s + 30 s warmup per point. Check client_max_lag_ms and srv_preemptions.",
+  "seed": 0,
+  "server": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "max_model_len": 8192,
+    "args": [],
+    "venv": "../vllm/.venv",
+    "mock_gpu": {
+      "step_ms": 0
+    }
+  },
+  "slurm": {
+    "partition": "gpu",
+    "gpus": 1,
+    "cpus": 8,
+    "mem": "64G",
+    "time": "3:00:00"
+  },
+  "runs": [
+    {
+      "name": "kv_churn",
+      "mode": "sweep",
+      "scenario": "kv_churn",
+      "rates": [
+        20,
+        50,
+        80,
+        110,
+        130,
+        150,
+        170
+      ],
+      "repeats": 3,
+      "duration": 120,
+      "warmup": 30,
+      "long_ctx": 4096
+    }
+  ]
+}

@@ -4,6 +4,10 @@ Use the existing Linux V100 installation and cached Qwen2.5-7B-Instruct model.
 The sequence below builds the small Rust extension, checks correctness, and
 reuses the existing HTTP workloads and Grafana dashboards. Start with the smoke
 checks. A CPU component improvement does not establish an inference speedup.
+For a CPU-only Windows demonstration, use
+[Reproducing the results](REPRODUCING-RESULTS.md). This guide covers the Linux
+GPU environment. The broader serving experiments are described in
+[Serving and Grafana](SERVING-AND-GRAFANA.md).
 
 ## A. What V2 changes
 
@@ -42,11 +46,12 @@ run the gates below in the existing target environment.
 
 ## B. Exact checkout instructions
 
-The two V2 branches are in the existing class repository:
+The finalized project branch and its unchanged V2 companion are in the existing
+class repository:
 
 | Checkout | Branch |
 |---|---|
-| Project root | `codex/rust-kv-cache-manager-v2` |
+| Project root | `codex/rust-kv-cache-manager-v2-finalize` |
 | vLLM submodule | `codex/vllm-rust-kv-cache-manager-v2` |
 
 The companion vLLM branch has its own root tree and history. Do not check it out
@@ -60,8 +65,8 @@ GPU build files. They stop on existing changes or branch-name collisions.
 ```bash
 export REPO=/ABSOLUTE/PATH/TO/rust-ML-runtime
 export MODEL=/ABSOLUTE/PATH/TO/local/Qwen2.5-7B-Instruct
-export REVIEW_BRANCH=codex/victor-kv-v2-review-20261208
-export BACKUP_BRANCH=codex/victor-before-kv-v2-20261208
+export REVIEW_BRANCH=codex/victor-kv-v2-finalize-review-20261208
+export BACKUP_BRANCH=codex/victor-before-kv-v2-finalize-20261208
 (
     set -euo pipefail
     test -d "$REPO/vllm/vllm"
@@ -77,7 +82,7 @@ export BACKUP_BRANCH=codex/victor-before-kv-v2-20261208
     git -C "$REPO/vllm" branch "$BACKUP_BRANCH" HEAD
     git -C "$REPO" fetch --no-tags --no-recurse-submodules \
         https://github.com/ElijahAmir08/rust-ML-runtime.git \
-        refs/heads/codex/rust-kv-cache-manager-v2:refs/remotes/kv-v2/project
+        refs/heads/codex/rust-kv-cache-manager-v2-finalize:refs/remotes/kv-v2/project
     git -C "$REPO" -c submodule.recurse=false switch -c "$REVIEW_BRANCH" \
         refs/remotes/kv-v2/project
     git -C "$REPO" submodule sync -- vllm
@@ -103,9 +108,9 @@ expected child commit; an explicit child pin is required if that file is absent.
 A separate source-only clone is also possible:
 
 ```bash
-git clone --depth 1 --single-branch --branch codex/rust-kv-cache-manager-v2 \
+git clone --depth 1 --single-branch --branch codex/rust-kv-cache-manager-v2-finalize \
     --recurse-submodules --shallow-submodules \
-    https://github.com/ElijahAmir08/rust-ML-runtime.git rust-ML-runtime-kv-v2
+    https://github.com/ElijahAmir08/rust-ML-runtime.git rust-ML-runtime-kv-v2-finalized
 ```
 
 **A fresh clone and an existing Python venv are not sufficient by themselves.**
@@ -193,6 +198,10 @@ This runs, in order:
    supply its own startup pool evidence, matching the expected checkout,
    environment, native binary, and cache configuration.
 
+The current smoke scheduler uses rates 2 and 6 requests/second, one repeat,
+10 seconds of warm-up, and 30 measured seconds per rate. The helper selects
+only that run from `smoke.json`; it does not launch the separate replay run.
+
 The helper removes the startup-evidence environment variable from preflight
 and offline-inference processes. Only the HTTP workload subprocess receives
 its fresh evidence directory, so a preflight pool cannot pass as the server.
@@ -226,10 +235,12 @@ python -B rust_kv_cache/run_v2_comparison.py --execute --mode scheduler \
     --expect-parent "$PARENT_SHA" --expect-vllm "$VLLM_SHA"
 ```
 
-The unchanged configuration uses scheduler rates 2, 4, 6, 8, 10, 12, 14;
-three repeats; 45 seconds of warm-up and 180 measured seconds per rate. It also
-retains the existing unmeasured priming traffic and cooldown. The helper passes
-`--only scheduler`; it does not launch the baseline, KV-cache, or replay jobs.
+The current `baseline_v1.json` scheduler uses rates 2, 4, 6, 8, 10, 12, 14;
+three repeats; 45 seconds of warm-up and 180 measured seconds per rate. Its
+server uses one GPU, an 8,192-token maximum model length, and the existing
+default scheduler and prefix-cache settings. It also retains the existing
+unmeasured priming traffic and cooldown. The helper passes `--only scheduler`;
+it does not launch the baseline, KV-cache, or replay jobs.
 The short-request scheduler workload samples lengths from the existing Azure
 trace. Its random token prompts generally have little prefix reuse, so a large
 all-hit CPU prefix-lookup improvement may contribute little to this workload.
@@ -272,6 +283,14 @@ does not run the wrapper's automatic evidence validation; inspect the JSON
 records and compare their source/revisions/native hash to the section-D proofs
 before labeling the resulting data Python or Rust.
 
+The shared job template also checks the actual pool's requested backend before
+starting workload traffic. An explicitly exported evidence directory is
+preserved; otherwise a direct `run.sh` submission with a selected backend uses
+`<run directory>/kv_backend/`. Preserve that directory with manually collected
+results. The wrapper uses its own fresh directories and applies the stronger
+source, native-binary, environment, and configuration comparisons described
+above.
+
 `--model "$MODEL"` controls only the offline inference smoke. HTTP workloads
 use `server.model` in their existing JSON files:
 `Qwen/Qwen2.5-7B-Instruct` must already be cached on the GPU node. The trace file
@@ -299,6 +318,15 @@ determine whether manager work delays GPU submission, or overlaps useful GPU
 work. The offline driver's batch latency is not streaming TTFT/ITL, and it does
 not estimate a scalar GPU-idle percentage. Instrumentation changes timing.
 
+Victor's additional synchronous-scheduler, prefix-cache-disabled, real-GPU
+KV-churn, mock-GPU, and disaggregated P/D experiments remain available in the
+existing framework; see [Serving and Grafana](SERVING-AND-GRAFANA.md).
+The V2 helper is deliberately narrower: it selects a run named `scheduler`
+and requires its server settings to match the smoke configuration. It does
+not automatically compare those other experiment families. In particular,
+P/D uses a KV connector and is outside the supported Rust configuration.
+Mock-GPU measurements also must not be described as real model inference.
+
 ## F. Grafana
 
 Retain the entire generated workload result directories, including the
@@ -311,12 +339,19 @@ RESULTS_DIR=../results docker compose up -d
 RESULTS_DIR=../results docker compose run --rm loader
 ```
 
-Open <http://localhost:3000> and refresh the browser. Set **Experiment** to
-`smoke_<SMOKE_TAG>_python` or `baseline_v1_<FULL_TAG>_python`; open another tab
-for its `_rust` counterpart. The exact names include the expanded tag value.
-The dashboards have a single Experiment selector; their Run multiselect can
-overlay rates/repeats within one experiment, not Python/Rust tags across
-experiments. Use two tabs side by side without changing the dashboard schema.
+Open <http://localhost:3000> and refresh the browser. Open **vLLM: compare
+experiments** and select both Python and Rust result tags in **Experiments**:
+for example, `smoke_<SMOKE_TAG>_python` and `smoke_<SMOKE_TAG>_rust`, or the
+corresponding `baseline_v1_<FULL_TAG>_*` pair. The exact names include the
+expanded tag value. Select the `scheduler` scenario. The dashboard displays
+one bar per experiment at each offered rate, using medians over repeats; a
+missing bar means that experiment has no result at that rate.
+
+For a time-series overlay, open **vLLM run detail**, select the two tags in its
+**Experiment(s)** multiselect, and select matching rate/repeat entries in
+**Run**. Sweep runs align on elapsed time from 2000-01-01; replay runs instead
+use the trace's time of day. The **overview** dashboard remains useful for
+examining one experiment's scenario summaries.
 
 Compare the same scenario, rate, repeat, and time window. The ordinary metrics
 include request/token throughput, TTFT, ITL/TPOT, end-to-end latency, running and
@@ -325,10 +360,12 @@ counters. Check success counts and client lag too. These dashboards do not
 directly measure CPU manager time or GPU idle intervals; use separate traces
 for those questions. Optional residency/events remain disabled.
 
-Keep `RESULTS_DIR=../results` on **both** Docker commands. Without it, the loader
-defaults to the historical `baselines` directory. The offline inference and CPU
-microbenchmark `summary.csv` files use a different schema and do not belong in
-this loader. Old workload results remain readable.
+The current Docker configuration defaults to `../results`; keeping
+`RESULTS_DIR=../results` on **both** commands makes that choice explicit.
+If loading another folder, set the same alternative value on both commands.
+The offline inference and CPU microbenchmark `summary.csv` files use a
+different schema and do not belong in this loader. Old workload results
+remain readable.
 
 ## G. Troubleshooting
 
@@ -349,7 +386,7 @@ this loader. Old workload results remain readable.
 | Wrong directory inside `srun` | The wrapper explicitly points local jobs at `vllm_playground` through `SLURM_SUBMIT_DIR`; manual local runs need the same setting if the allocation was submitted elsewhere. |
 | Git absent on GPU | The V2 provenance fallback records unavailable Git status instead of aborting. Wrapper/runtime revision reading uses local Git metadata directly. Preserve `.git` metadata in the shared checkout. |
 | Failed requests / large client lag | Smokes require all measured requests to succeed. Full saturation sweeps retain failures. Inspect logs and report actual `client_max_lag_ms`; 100 ms is a useful optional diagnostic threshold, not a universal validity rule. |
-| Grafana missing new runs | Copy all request/server/summary CSVs, reload with `RESULTS_DIR=../results`, refresh, and select the new Experiment tag. |
+| Grafana missing new runs | Copy all request/server/summary CSVs, reload with the same `RESULTS_DIR` used to start the stack, refresh, and select both tags in compare experiments or run detail. |
 | Another output already exists | Choose a fresh tag; do not delete old results to make the command proceed. |
 
 ## H. What results to send
@@ -363,7 +400,9 @@ Send the following from one matched comparison:
   `vllm_playground/results/<experiment>_<tag>_<backend>/` directories, including
   `experiment.json`, `scheduler/env.txt`, `server.log`, `server_cmd.txt`,
   `git.txt`, local/Slurm logs, `_run_info.json`, summary CSVs, request CSVs and
-  `_server.csv` time series. Keep failures and incomplete-run files.
+  `_server.csv` time series. Include `kv_backend/` when the manual job used its
+  default evidence location, and `profile.svg` when a separate py-spy run was
+  requested. Keep failures and incomplete-run files.
 - Parent and child full commit IDs, extension SHA/API/build profile, Python,
   PyTorch, CUDA and driver versions, GPU model/count, CPU allocation, model
   identifier, experiment configuration, and whether the GPU was otherwise idle.

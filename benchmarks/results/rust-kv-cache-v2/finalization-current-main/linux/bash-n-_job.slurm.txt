@@ -1,0 +1,2 @@
+COMMAND: ["bash", "-n", "/mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime/vllm_playground/slurms/_job.slurm"]
+CWD: /mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime

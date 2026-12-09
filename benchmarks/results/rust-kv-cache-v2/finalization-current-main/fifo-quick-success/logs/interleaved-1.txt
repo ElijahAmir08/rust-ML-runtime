@@ -1,0 +1,5 @@
+warmup 1: 16 cases checked and saved
+measured 1: 16 cases checked and saved
+measured 2: 16 cases checked and saved
+measured 3: 16 cases checked and saved
+Saved 192 raw rows from 16 cases to C:\Users\mitch\.codex\worktrees\kv-v2-finalize\rust-ML-runtime\ffi_testing\target\finalization-fifo-current-main-final-quick\interleaved-1

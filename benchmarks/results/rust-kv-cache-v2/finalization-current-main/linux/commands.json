@@ -1,0 +1,134 @@
+[
+  {
+    "label": "bash-n-run.sh",
+    "command": [
+      "bash",
+      "-n",
+      "/mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime/vllm_playground/run.sh"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "bash-n-_job.slurm",
+    "command": [
+      "bash",
+      "-n",
+      "/mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime/vllm_playground/slurms/_job.slurm"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "guide-bash-n-1",
+    "command": [
+      "bash",
+      "-n"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "guide-bash-n-2",
+    "command": [
+      "bash",
+      "-n"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "guide-bash-n-3",
+    "command": [
+      "bash",
+      "-n"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "guide-bash-n-4",
+    "command": [
+      "bash",
+      "-n"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "guide-bash-n-5",
+    "command": [
+      "bash",
+      "-n"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "guide-bash-n-6",
+    "command": [
+      "bash",
+      "-n"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "guide-bash-n-7",
+    "command": [
+      "bash",
+      "-n"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "guide-bash-n-8",
+    "command": [
+      "bash",
+      "-n"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "guide-bash-n-9",
+    "command": [
+      "bash",
+      "-n"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "dry-run-smoke",
+    "command": [
+      "bash",
+      "run.sh",
+      "--dry-run",
+      "smoke",
+      "--only",
+      "scheduler",
+      "--tag",
+      "kv-finalize-doc-check"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "dry-run-baseline_v1",
+    "command": [
+      "bash",
+      "run.sh",
+      "--dry-run",
+      "baseline_v1",
+      "--only",
+      "scheduler",
+      "--tag",
+      "kv-finalize-doc-check"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "full-linux-tests-current-main",
+    "command": [
+      "/home/mitch/codex-kv-finalize-20261208/venv/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "rust_kv_cache/tests",
+      "-v"
+    ],
+    "exit_code": 0
+  }
+]

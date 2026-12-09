@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "C:\Users\mitch\.codex\worktrees\kv-v2-finalize\rust-ML-runtime\ffi_testing\benchmarks\benchmark_local_queue.py", line 77, in <module>
+    main()
+  File "C:\Users\mitch\.codex\worktrees\kv-v2-finalize\rust-ML-runtime\ffi_testing\benchmarks\benchmark_local_queue.py", line 65, in main
+    output, metadata = utils.start_run(args, extra_sources=[
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mitch\.codex\worktrees\kv-v2-finalize\rust-ML-runtime\ffi_testing\benchmarks\utils.py", line 498, in start_run
+    extension = loaded_extension_path()
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mitch\.codex\worktrees\kv-v2-finalize\rust-ML-runtime\ffi_testing\benchmarks\utils.py", line 431, in loaded_extension_path
+    raise RuntimeError("Cannot find the loaded ffi_probe native extension")
+RuntimeError: Cannot find the loaded ffi_probe native extension
