@@ -1,0 +1,4 @@
+🐍 Found CPython 3.12 at C:\Users\mitch\.codex\worktrees\kv-v2-finalize\rust-ML-runtime\.venv\Scripts\python.exe
+🔗 Found pyo3 bindings
+    Finished `release` profile [optimized] target(s) in 0.15s
+📦 Built wheel for CPython 3.12 to target/finalize-wheels\rust_kv_cache-0.2.0-cp312-cp312-win_amd64.whl

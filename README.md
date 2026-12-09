@@ -1,44 +1,75 @@
-# rust-ML-runtime
+# Analyzing Rust and vLLM for Inference Optimization
 
-Disclaimer from Victor: Much of my code is generated via Claude. However, I verify it myself.
+**Elijah-Amir Hodges and Victor Nardi — UCSB CMPSC 263, Chandra Krintz**
 
+When is moving CPU-side work from Python to Rust worthwhile, and when does that
+improvement matter for LLM inference? This project studies that question through
+FIFO queue experiments and a Rust-backed vLLM KV-cache block pool.
 
-**Team:** Elijah-Amir Hodges and Victor Nardi
-UCSB CMPSC 263 Runtime Systems project investigating Rust/Python interoperability with vLLM
+## Quick start
 
-## Research Question
+Clone the finalization branch with its pinned vLLM source:
 
-Can moving related CPU-side bookkeeping into Rust improve the runtime after
-including Python/Rust conversion costs?
+```bash
+git clone --branch codex/rust-kv-cache-manager-v2-finalize --recurse-submodules \
+    https://github.com/ElijahAmir08/rust-ML-runtime.git
+cd rust-ML-runtime
+```
 
-## Rust KV-cache prototype
+Create and activate a Python 3.12 virtual environment. With Rust/Cargo and the
+platform build tools installed:
 
-The V2 review branch is
-[`codex/rust-kv-cache-manager-v2`](https://github.com/ElijahAmir08/rust-ML-runtime/tree/codex/rust-kv-cache-manager-v2).
-Start with [Victor's V2 morning guide](docs/VICTOR-RUST-KV-V2-MORNING.md) for
-the release build, correctness gates, matching serving runs, and Grafana.
-The [V2 report](docs/rust-kv-cache-v2-report.md) explains the optimizations,
-measured CPU comparisons, and remaining inference validation.
-Its pinned vLLM source is on the same repository's
-`codex/vllm-rust-kv-cache-manager-v2` companion branch. Python is the default;
-Rust is selected with `VLLM_KV_CACHE_BACKEND=rust`.
+```bash
+python -m pip install 'maturin>=1.16,<2'
+python -m maturin develop --manifest-path rust_kv_cache/Cargo.toml --release --locked
+demo-kv
+```
 
-### V1 history
+The portable fallback is `python scripts/demo_kv.py`. No GPU, PyTorch, or full
+vLLM installation is needed for this CPU demo; the pinned vLLM **source** is
+needed. See [Reproducing the results](docs/REPRODUCING-RESULTS.md) for complete
+Windows PowerShell and Linux Bash setup, tests, and full experiments.
 
-An optional Rust-backed block pool is integrated into the pinned vLLM source.
-Python remains the default. The implementation has local CPU correctness and
-benchmark coverage; normal vLLM tests and V100 inference remain unverified.
-See the [integration report](docs/rust-kv-cache-integration-report.md) and
-[build/test guide](rust_kv_cache/README.md) for scope, results, and reproduction.
-For GitHub review, use the parent branch
-[`codex/rust-kv-cache-manager`](https://github.com/ElijahAmir08/rust-ML-runtime/tree/codex/rust-kv-cache-manager).
-Its pinned vLLM submodule uses the independent vLLM history on the same
-repository's [`codex/vllm-rust-kv-cache-manager`](https://github.com/ElijahAmir08/rust-ML-runtime/tree/codex/vllm-rust-kv-cache-manager)
-companion branch. The two branches have different root directory trees; do not
-merge the companion branch into the parent project.
+The demo compares Python and Rust during cold and shared-prefix CPU manager
+workflows, including PyO3 overhead. It saves fresh results and prints measured
+medians. **These are not end-to-end GPU inference speedups.**
 
-The [Victor quickstart](docs/victor-rust-kv-quickstart.md) gives the checkout,
-GPU validation, workload, and Grafana steps. The
-[December 7 partner package](handoff/rust-kv-cache/README.md) remains available
-as a historical offline snapshot; it predates the December 8 publication merge.
+## Contributions and findings
 
+- **FIFO and PyO3:** individual and batched Rust queue calls compared with
+  Python's C-backed `collections.deque`. Fine-grained calls were slower in the
+  matched experiments; batching reduced overhead but did not beat deque.
+- **Bulk FIFO simulation:** moving queue operations and scheduling calculations
+  into Rust produced CPU improvements after including conversion costs.
+- **vLLM analysis:** examined scheduling, CPU/GPU waiting, and the cache operations
+  that might benefit from moving related bookkeeping behind one interface.
+- **Rust KV-cache integration:** persistent block metadata, free-list order,
+  reference counts, and prefix lookup in Rust, with Python block views and an
+  optional backend. Scheduling and GPU cache tensors remain in vLLM.
+- **V2 optimization:** scalar fast paths and bulk checks reduced native calls
+  from about 139 to 11 in the profiled warm 128-block manager workflow. The
+  measured CPU manager workflows improved, with individual-operation tradeoffs.
+- **GPU correctness:** Python/Rust outputs, prefix reuse, and cleanup matched
+  during actual local CUDA inference with a tiny random Qwen2 model. Production
+  V100/Qwen2.5-7B serving performance remains unverified.
+
+## Explore the project
+
+| Topic | Entry point |
+|---|---|
+| Setup, original FIFO experiments, KV-cache benchmarks, and tests | [Reproducing results](docs/REPRODUCING-RESULTS.md) |
+| Rust/Python architecture and ownership | [Implementation guide](docs/RUST-KV-IMPLEMENTATION.md) |
+| Short presentation walkthrough | [Final demo](docs/FINAL-DEMO.md) |
+| V2 methods, measurements, variability, and limitations | [V2 report](docs/rust-kv-cache-v2-report.md) |
+| Original queue and simulation findings | [FIFO study](docs/local-study-report.md) |
+| V100 serving and existing Grafana workflow | [Victor's V2 guide](docs/VICTOR-RUST-KV-V2-MORNING.md) |
+| Branches, validation, and future merge procedure | [Merge readiness](docs/MAIN-MERGE-READINESS.md) |
+
+The `vllm/` submodule pins modified source on the class repository's separate
+`codex/vllm-rust-kv-cache-manager-v2` companion branch. Keep the recorded gitlink;
+do not use `git submodule update --remote` or merge the companion branch into
+the project root. Older V1 experiments and their saved evidence remain available.
+
+Victor's original attribution: much of his code was generated using Claude and
+verified by him. AI assistance for other contributions is recorded in the
+existing commits and project documentation.

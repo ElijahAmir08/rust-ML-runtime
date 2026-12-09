@@ -1,0 +1,105 @@
+{
+  "scope": "finalization reproduction evidence",
+  "files": [
+    {
+      "file": "commands.json",
+      "bytes": 5427,
+      "sha256": "c7c8c2948772e826a62ddb3507d7b0d0149c6a6b35132e8a49a193c4a75737ec"
+    },
+    {
+      "file": "installed-results/environment.json",
+      "bytes": 4824,
+      "sha256": "d2ba12a950f4ff53c62ce4b0469a0e8f94eb13277be435ef8b85a8970a550c35"
+    },
+    {
+      "file": "installed-results/raw.csv",
+      "bytes": 1969,
+      "sha256": "7c2c7ec909fa277a157bb91157ca6ade08a845bd921ace75132986a8eae7c2dc"
+    },
+    {
+      "file": "installed-results/summary.csv",
+      "bytes": 1246,
+      "sha256": "82e7403eefd6a26c4482fecb5b2b3671637a6b2388e3ec12a7f06edc91e75503"
+    },
+    {
+      "file": "logs/build-develop-release-activated.txt",
+      "bytes": 1520,
+      "sha256": "d399cecee467dd70af03e6ddec2a767229fbeae9988abf46da9dbf21f5dd5c2d"
+    },
+    {
+      "file": "logs/build-develop-release.txt",
+      "bytes": 577,
+      "sha256": "35257709d5f5cb4246400c403fde9a0de038a2fd9fafa3297f90ab9de71da815"
+    },
+    {
+      "file": "logs/complete-linux-unittest.txt",
+      "bytes": 15989,
+      "sha256": "c2e8f3d02d25a8d60339c393fd973645b80e94311393d0547cf1f5696cb25d5c"
+    },
+    {
+      "file": "logs/create-venv.txt",
+      "bytes": 442,
+      "sha256": "9e626576a2f960c6f8a9f658e87d9968032ce587dcd6ecd4908ddf2f167e04a0"
+    },
+    {
+      "file": "logs/extension-metadata.txt",
+      "bytes": 246,
+      "sha256": "7fad38280c48c8dcb21b0ce5b735cf8d57bc4177ac770313ae671f4ff7a11516"
+    },
+    {
+      "file": "logs/install-build-tools.txt",
+      "bytes": 572,
+      "sha256": "6184283d8157a10fd2af7a0bca84968f38291eb2d9b61dc5ad4bdb3a7d7a3ede"
+    },
+    {
+      "file": "logs/install-pytest.txt",
+      "bytes": 554,
+      "sha256": "afab681b84e2f55e1c345c6bf405a6b7ca38d88ae8ba7152eac792d93a31f5b6"
+    },
+    {
+      "file": "logs/installed-help-outside.txt",
+      "bytes": 680,
+      "sha256": "28c6d245e7fc412a9ca69616cc42d2ed445c297fcd1e524825ed2e1dd595815c"
+    },
+    {
+      "file": "logs/installed-quick-outside.txt",
+      "bytes": 1731,
+      "sha256": "b64a4f39900c3eb30153582f676256b955b75cb102dbc1d92b4aad66fe6aac36"
+    },
+    {
+      "file": "logs/launcher-unit-tests.txt",
+      "bytes": 2220,
+      "sha256": "a37e1710176758825c04f1d9dd331b555faa2079b0d7ed40837f28c6a581f3e1"
+    },
+    {
+      "file": "logs/portable-quick-outside.txt",
+      "bytes": 1822,
+      "sha256": "09183d462cb718f9b65b42c3f1cdfcf7a07aa8c88318474b3f68454acaccba08"
+    },
+    {
+      "file": "portable-results/environment.json",
+      "bytes": 4823,
+      "sha256": "b38566dadb74babc660fcb4befe9364c237dd065440260d730aff9283c412c90"
+    },
+    {
+      "file": "portable-results/raw.csv",
+      "bytes": 1966,
+      "sha256": "11c27e144acda68686cab2d2308c9c0e54ae7ad7f5909158ea64b37ab743ae77"
+    },
+    {
+      "file": "portable-results/summary.csv",
+      "bytes": 1319,
+      "sha256": "d1539371856087476f11fe0edd9832ad17739671a85656d9025a774bb7596a75"
+    },
+    {
+      "file": "README.md",
+      "bytes": 1636,
+      "sha256": "f6a1adf2ecbd38bcb1d354474631006605de7b9e492b43544928cff8b5a281e1"
+    },
+    {
+      "file": "validation.json",
+      "bytes": 800,
+      "sha256": "462fb29c80507f52a77f34c205dded5cda2ab988cdf55302c8a91c30e85d926e"
+    }
+  ]
+}

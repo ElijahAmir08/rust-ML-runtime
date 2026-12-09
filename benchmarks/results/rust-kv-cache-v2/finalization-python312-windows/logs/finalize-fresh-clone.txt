@@ -1,0 +1,6 @@
+Cloning into 'C:\Users\mitch\Documents\ChatGPT\Rust-ML-Project\rust-kv-finalize-fresh-check-2026-12-08'...
+Submodule 'vllm' (https://github.com/ElijahAmir08/rust-ML-runtime.git) registered for path 'vllm'
+Cloning into 'C:/Users/mitch/Documents/ChatGPT/Rust-ML-Project/rust-kv-finalize-fresh-check-2026-12-08/vllm'...
+From https://github.com/ElijahAmir08/rust-ML-runtime
+ * branch            85f3b5fc47f9ce5248afda95e41b36ac0c1366cc -> FETCH_HEAD
+Submodule path 'vllm': checked out '85f3b5fc47f9ce5248afda95e41b36ac0c1366cc'

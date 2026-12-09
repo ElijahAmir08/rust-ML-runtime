@@ -1,0 +1,65 @@
+{
+  "validated_implementation_commit": "fa1dfea532c355d403cee6c59b8b82f2f46287eb",
+  "vllm_commit": "85f3b5fc47f9ce5248afda95e41b36ac0c1366cc",
+  "scope": "Packaging, CPU reproduction, and documentation finalization; no new GPU performance claim",
+  "windows_python": "3.12.10",
+  "linux_python": "3.12.3",
+  "maturin": "1.16.0",
+  "pytest": "9.2.0",
+  "native_version": "0.2.0",
+  "native_api": 2,
+  "build_profile": "release",
+  "rust_kv_cache_tests_passed": 20,
+  "windows_python_tests": {
+    "run": 103,
+    "passed": 102,
+    "skipped_linux_only": 1
+  },
+  "linux_python_tests": {
+    "run": 103,
+    "passed": 103,
+    "skipped": 0
+  },
+  "launcher_tests_included": 16,
+  "fifo": {
+    "platform": "Windows",
+    "python": "3.12",
+    "release_build": "passed",
+    "rust_scheduler_tests": 6,
+    "rust_native_example_tests": 2,
+    "python_extension_tests": 23,
+    "python_benchmark_tests": 13,
+    "quick_runner": "complete",
+    "runner_commands_exit_zero": 9,
+    "source_and_binary_hashes_verified": true,
+    "output": "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\target\\finalization-fifo-quick",
+    "rows": {
+      "queue-1": {
+        "raw.csv": 336,
+        "summary.csv": 84
+      },
+      "simulation-1": {
+        "raw.csv": 24,
+        "summary.csv": 6
+      },
+      "native-1": {
+        "raw.csv": 132,
+        "summary.csv": 12
+      },
+      "interleaved-1": {
+        "raw.csv": 192,
+        "summary.csv": 48
+      }
+    },
+    "scope": "Finalization reproduction smoke; not new rigorous performance evidence"
+  },
+  "fresh_github_clone": {
+    "implementation": "passed",
+    "release_build": "passed",
+    "demo": "passed",
+    "python_tests": "passed"
+  },
+  "submodule_changed": false,
+  "normal_vllm_gpu_tests_rerun_for_finalization": false,
+  "target_v100_qwen7b_serving_performance": "unverified"
+}

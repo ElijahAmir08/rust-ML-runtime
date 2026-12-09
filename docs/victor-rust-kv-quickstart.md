@@ -1,5 +1,7 @@
 # Victor: test the Rust KV-cache backend and reuse the Grafana experiments
 
+> Historical V1 instructions. For current setup use [Reproducing results](REPRODUCING-RESULTS.md); for GPU/serving use [Victor's V2 guide](VICTOR-RUST-KV-V2-MORNING.md).
+
 This package contains a Rust-backed replacement for CPU `BlockPool` bookkeeping
 and the vLLM changes that select it. Python remains the default. The supported
 Rust configuration is one plain full-attention cache group, including prefix

@@ -1,0 +1,13 @@
+COMMAND: ["/home/mitch/codex-rust-kv-v2-20261208/normal/tools/uv", "pip", "install", "--python", "/home/mitch/codex-kv-finalize-20261208/venv/bin/python", "pytest>=8,<10"]
+CWD: /mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime
+Using Python 3.12.3 environment at: /home/mitch/codex-kv-finalize-20261208/venv
+Resolved 5 packages in 355ms
+Downloading pygments (1.2MiB)
+ Downloaded pygments
+Prepared 5 packages in 255ms
+Installed 5 packages in 9ms
+ + iniconfig==2.3.1
+ + packaging==26.4
+ + pluggy==1.7.0
+ + pygments==2.21.0
+ + pytest==9.2.0

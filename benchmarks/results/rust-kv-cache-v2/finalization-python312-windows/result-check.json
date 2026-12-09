@@ -1,0 +1,30 @@
+[
+  {
+    "experiment": "demo-installed",
+    "raw_rows": 32,
+    "summary_rows": 8,
+    "release_api_native_binary_and_source_hashes_checked": true,
+    "correctness": "complete output equivalence and pool state equality after preflight and each trial passed"
+  },
+  {
+    "experiment": "demo-portable",
+    "raw_rows": 32,
+    "summary_rows": 8,
+    "release_api_native_binary_and_source_hashes_checked": true,
+    "correctness": "complete output equivalence and pool state equality after preflight and each trial passed"
+  },
+  {
+    "experiment": "full-manager",
+    "raw_rows": 220,
+    "summary_rows": 20,
+    "release_api_native_binary_and_source_hashes_checked": true,
+    "correctness": "complete output equivalence and pool state equality after preflight and each trial passed"
+  },
+  {
+    "experiment": "full-pool",
+    "raw_rows": 1210,
+    "summary_rows": 110,
+    "release_api_native_binary_and_source_hashes_checked": true,
+    "correctness": "identical initial state, per-case preflight, and post-trial state comparisons passed"
+  }
+]

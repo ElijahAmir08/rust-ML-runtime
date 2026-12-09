@@ -1,0 +1,22 @@
+Native extension: version 0.2.0, API 2, profile release
+Python: C:\Users\mitch\Documents\ChatGPT\Rust-ML-Project\rust-kv-finalize-fresh-check-2026-12-08\.venv\Scripts\python.exe
+Project: C:\Users\mitch\Documents\ChatGPT\Rust-ML-Project\rust-kv-finalize-fresh-check-2026-12-08
+Quick demonstration: small sample, not a rigorous full experiment
+16-token blocks; cold requests and warm shared-prefix reuse; two decode steps.
+These are CPU source-harness manager-workflow measurements, including PyO3 overhead. They are not end-to-end GPU inference speedups.
+Saved 32 raw rows and 8 workflow summaries to C:\Users\mitch\Documents\ChatGPT\Rust-ML-Project\rust-kv-finalize-fresh-check-2026-12-08\target\fresh-demo-installed
+cold_request         blocks=  1: Python/Rust 1.103x
+cold_request         blocks=128: Python/Rust 1.126x
+warm_shared_prefix   blocks=  1: Python/Rust 1.080x
+warm_shared_prefix   blocks=128: Python/Rust 1.464x
+These are CPU source-harness workflows, not inference speedups.
+
+Median time per complete request workflow (microseconds)
+Workload               Blocks    Python us      Rust us  Python/Rust
+cold_request                1        39.05        35.41        1.10x
+cold_request              128       159.52       141.69        1.13x
+warm_shared_prefix          1        25.47        23.59        1.08x
+warm_shared_prefix        128       178.47       121.92        1.46x
+A Python/Rust ratio above 1 means Rust took less time in this run.
+Results directory: C:\Users\mitch\Documents\ChatGPT\Rust-ML-Project\rust-kv-finalize-fresh-check-2026-12-08\target\fresh-demo-installed
+These are CPU source-harness manager-workflow measurements, including PyO3 overhead. They are not end-to-end GPU inference speedups.

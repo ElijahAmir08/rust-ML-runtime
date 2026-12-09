@@ -1,0 +1,552 @@
+{
+  "started_utc": "2026-12-09T03:56:42.503880+00:00",
+  "command": [
+    "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\ffi_probe\\.venv\\Scripts\\python.exe",
+    "benchmarks/benchmark_local_queue.py",
+    "--seed",
+    "263",
+    "--output",
+    "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\target\\finalization-fifo-quick\\queue-1",
+    "--sizes",
+    "17",
+    "103",
+    "--batch-sizes",
+    "1",
+    "8",
+    "--warmups",
+    "1",
+    "--trials",
+    "3",
+    "--min-phase-ms",
+    "0.2"
+  ],
+  "parameters": {
+    "sizes": [
+      17,
+      103
+    ],
+    "batch_sizes": [
+      1,
+      8
+    ],
+    "warmups": 1,
+    "trials": 3,
+    "min_phase_ms": 0.2,
+    "seed": 263,
+    "output": "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\target\\finalization-fifo-quick\\queue-1",
+    "release_library": "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\target\\ffi-probe\\release\\ffi_probe.dll"
+  },
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "python_executable": "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\ffi_probe\\.venv\\Scripts\\python.exe",
+  "python_implementation": "CPython",
+  "gil_enabled": null,
+  "os": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 158 Stepping 12, GenuineIntel",
+  "cpu_model": "Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",
+  "logical_cpus": 16,
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-pc-windows-msvc\nrelease: 1.99.1\nLLVM version: 23.1.1",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "maturin": "1.16.0",
+  "git_head": null,
+  "git_status": null,
+  "clock": {
+    "implementation": "QueryPerformanceCounter()",
+    "resolution_seconds": 1e-07,
+    "monotonic": true,
+    "adjustable": false
+  },
+  "gc_policy": "Cyclic GC disabled during samples; reference counting remains active",
+  "build_profile": "release (loaded extension hash matches supplied release artifact)",
+  "extension_path": "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\ffi_probe\\.venv\\Lib\\site-packages\\ffi_probe\\ffi_probe.cp312-win_amd64.pyd",
+  "release_library": "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\target\\ffi-probe\\release\\ffi_probe.dll",
+  "extension_sha256": "8ca9cf600303b2740a3697d501723ba36238fb7cfe521e0397da26856aa14cba",
+  "release_library_sha256": "8ca9cf600303b2740a3697d501723ba36238fb7cfe521e0397da26856aa14cba",
+  "build_environment": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_PROFILE_RELEASE_OPT_LEVEL": null,
+    "CARGO_PROFILE_RELEASE_DEBUG": null,
+    "PYO3_PYTHON": "C:\\Users\\mitch\\.codex\\worktrees\\kv-v2-finalize\\rust-ML-runtime\\ffi_probe\\.venv\\Scripts\\python.exe",
+    "PYTHONHASHSEED": null
+  },
+  "source_sha256": {
+    "rust_scheduler/src/lib.rs": "a87efaefc185096bfdeb16f3ac591d3aacf51d13d211cc324934f2122e2be023",
+    "rust_scheduler/Cargo.toml": "54ebc80fd5d26f793b237abe24e08b47a2f025135219cf3138f3b40111a1ecb4",
+    "ffi_probe/src/lib.rs": "942a3fc0b51071b34fe86fe2f04f4c536a2fc96c76bcdc9710d0c9423cb35f40",
+    "ffi_probe/Cargo.toml": "72c7a85a274b5ffa8fb31954f4ae6a04d441077d5356da5448bff5c1ddd9f58d",
+    "ffi_probe/Cargo.lock": "2df357eb49842f5d3752657c7ff5ccdce4baa7622e455073cd6cbb8df2ad44fa",
+    "ffi_probe/pyproject.toml": "820ba562d4a021739a4cb412de925cd302c389859a085f77d1e09a6566994a24",
+    "ffi_probe/tests/test_queue.py": "aa8647f7fd5a2732acc2855563441bf63f4dc434da889b0b80a379f090b53a19",
+    "benchmarks/benchmark_local_queue.py": "fc032af3390b568555b1c4233cb54092f3b8853f6458db683b8761554d0ed21a",
+    "benchmarks/tests/test_local_queue.py": "c81af1b7917bd229948f90118f46f58acf7225b2c8fc21d2b49b7484b51d61b0"
+  },
+  "calibration": [
+    {
+      "case": [
+        17,
+        "deque_single",
+        1,
+        "individual"
+      ],
+      "enqueue_ns": 1900,
+      "dequeue_ns": 2500,
+      "cycles": 106
+    },
+    {
+      "case": [
+        17,
+        "deque_copy_single",
+        1,
+        "individual"
+      ],
+      "enqueue_ns": 2100,
+      "dequeue_ns": 3100,
+      "cycles": 96
+    },
+    {
+      "case": [
+        17,
+        "rust_single",
+        1,
+        "individual"
+      ],
+      "enqueue_ns": 10500,
+      "dequeue_ns": 3200,
+      "cycles": 63
+    },
+    {
+      "case": [
+        17,
+        "deque_batch",
+        1,
+        "prepared"
+      ],
+      "enqueue_ns": 1900,
+      "dequeue_ns": 7300,
+      "cycles": 106
+    },
+    {
+      "case": [
+        17,
+        "deque_copy_batch",
+        1,
+        "prepared"
+      ],
+      "enqueue_ns": 3600,
+      "dequeue_ns": 7100,
+      "cycles": 56
+    },
+    {
+      "case": [
+        17,
+        "rust_batch",
+        1,
+        "prepared"
+      ],
+      "enqueue_ns": 7000,
+      "dequeue_ns": 7800,
+      "cycles": 29
+    },
+    {
+      "case": [
+        17,
+        "deque_batch",
+        1,
+        "sliced"
+      ],
+      "enqueue_ns": 3600,
+      "dequeue_ns": 5400,
+      "cycles": 56
+    },
+    {
+      "case": [
+        17,
+        "deque_copy_batch",
+        1,
+        "sliced"
+      ],
+      "enqueue_ns": 5000,
+      "dequeue_ns": 5800,
+      "cycles": 40
+    },
+    {
+      "case": [
+        17,
+        "rust_batch",
+        1,
+        "sliced"
+      ],
+      "enqueue_ns": 6300,
+      "dequeue_ns": 5600,
+      "cycles": 36
+    },
+    {
+      "case": [
+        17,
+        "deque_batch",
+        8,
+        "prepared"
+      ],
+      "enqueue_ns": 700,
+      "dequeue_ns": 2100,
+      "cycles": 286
+    },
+    {
+      "case": [
+        17,
+        "deque_copy_batch",
+        8,
+        "prepared"
+      ],
+      "enqueue_ns": 1800,
+      "dequeue_ns": 2800,
+      "cycles": 112
+    },
+    {
+      "case": [
+        17,
+        "rust_batch",
+        8,
+        "prepared"
+      ],
+      "enqueue_ns": 2300,
+      "dequeue_ns": 2100,
+      "cycles": 96
+    },
+    {
+      "case": [
+        17,
+        "deque_batch",
+        8,
+        "sliced"
+      ],
+      "enqueue_ns": 1300,
+      "dequeue_ns": 1900,
+      "cycles": 154
+    },
+    {
+      "case": [
+        17,
+        "deque_copy_batch",
+        8,
+        "sliced"
+      ],
+      "enqueue_ns": 2300,
+      "dequeue_ns": 2400,
+      "cycles": 87
+    },
+    {
+      "case": [
+        17,
+        "rust_batch",
+        8,
+        "sliced"
+      ],
+      "enqueue_ns": 2700,
+      "dequeue_ns": 2100,
+      "cycles": 96
+    },
+    {
+      "case": [
+        17,
+        "deque_batch",
+        17,
+        "prepared"
+      ],
+      "enqueue_ns": 600,
+      "dequeue_ns": 1500,
+      "cycles": 334
+    },
+    {
+      "case": [
+        17,
+        "deque_copy_batch",
+        17,
+        "prepared"
+      ],
+      "enqueue_ns": 1300,
+      "dequeue_ns": 1900,
+      "cycles": 154
+    },
+    {
+      "case": [
+        17,
+        "rust_batch",
+        17,
+        "prepared"
+      ],
+      "enqueue_ns": 2600,
+      "dequeue_ns": 2900,
+      "cycles": 77
+    },
+    {
+      "case": [
+        17,
+        "deque_batch",
+        17,
+        "sliced"
+      ],
+      "enqueue_ns": 900,
+      "dequeue_ns": 1300,
+      "cycles": 223
+    },
+    {
+      "case": [
+        17,
+        "deque_copy_batch",
+        17,
+        "sliced"
+      ],
+      "enqueue_ns": 1700,
+      "dequeue_ns": 1800,
+      "cycles": 118
+    },
+    {
+      "case": [
+        17,
+        "rust_batch",
+        17,
+        "sliced"
+      ],
+      "enqueue_ns": 2000,
+      "dequeue_ns": 1400,
+      "cycles": 143
+    },
+    {
+      "case": [
+        103,
+        "deque_single",
+        1,
+        "individual"
+      ],
+      "enqueue_ns": 2700,
+      "dequeue_ns": 4600,
+      "cycles": 75
+    },
+    {
+      "case": [
+        103,
+        "deque_copy_single",
+        1,
+        "individual"
+      ],
+      "enqueue_ns": 6400,
+      "dequeue_ns": 8100,
+      "cycles": 32
+    },
+    {
+      "case": [
+        103,
+        "rust_single",
+        1,
+        "individual"
+      ],
+      "enqueue_ns": 10900,
+      "dequeue_ns": 10000,
+      "cycles": 20
+    },
+    {
+      "case": [
+        103,
+        "deque_batch",
+        1,
+        "prepared"
+      ],
+      "enqueue_ns": 5200,
+      "dequeue_ns": 27500,
+      "cycles": 39
+    },
+    {
+      "case": [
+        103,
+        "deque_copy_batch",
+        1,
+        "prepared"
+      ],
+      "enqueue_ns": 14200,
+      "dequeue_ns": 31100,
+      "cycles": 15
+    },
+    {
+      "case": [
+        103,
+        "rust_batch",
+        1,
+        "prepared"
+      ],
+      "enqueue_ns": 19200,
+      "dequeue_ns": 30800,
+      "cycles": 11
+    },
+    {
+      "case": [
+        103,
+        "deque_batch",
+        1,
+        "sliced"
+      ],
+      "enqueue_ns": 14200,
+      "dequeue_ns": 27300,
+      "cycles": 15
+    },
+    {
+      "case": [
+        103,
+        "deque_copy_batch",
+        1,
+        "sliced"
+      ],
+      "enqueue_ns": 23900,
+      "dequeue_ns": 30800,
+      "cycles": 9
+    },
+    {
+      "case": [
+        103,
+        "rust_batch",
+        1,
+        "sliced"
+      ],
+      "enqueue_ns": 27700,
+      "dequeue_ns": 30700,
+      "cycles": 8
+    },
+    {
+      "case": [
+        103,
+        "deque_batch",
+        8,
+        "prepared"
+      ],
+      "enqueue_ns": 1800,
+      "dequeue_ns": 8000,
+      "cycles": 112
+    },
+    {
+      "case": [
+        103,
+        "deque_copy_batch",
+        8,
+        "prepared"
+      ],
+      "enqueue_ns": 6500,
+      "dequeue_ns": 11800,
+      "cycles": 31
+    },
+    {
+      "case": [
+        103,
+        "rust_batch",
+        8,
+        "prepared"
+      ],
+      "enqueue_ns": 6500,
+      "dequeue_ns": 8800,
+      "cycles": 31
+    },
+    {
+      "case": [
+        103,
+        "deque_batch",
+        8,
+        "sliced"
+      ],
+      "enqueue_ns": 3100,
+      "dequeue_ns": 7300,
+      "cycles": 65
+    },
+    {
+      "case": [
+        103,
+        "deque_copy_batch",
+        8,
+        "sliced"
+      ],
+      "enqueue_ns": 7600,
+      "dequeue_ns": 11100,
+      "cycles": 27
+    },
+    {
+      "case": [
+        103,
+        "rust_batch",
+        8,
+        "sliced"
+      ],
+      "enqueue_ns": 7600,
+      "dequeue_ns": 8600,
+      "cycles": 27
+    },
+    {
+      "case": [
+        103,
+        "deque_batch",
+        103,
+        "prepared"
+      ],
+      "enqueue_ns": 900,
+      "dequeue_ns": 5000,
+      "cycles": 223
+    },
+    {
+      "case": [
+        103,
+        "deque_copy_batch",
+        103,
+        "prepared"
+      ],
+      "enqueue_ns": 5100,
+      "dequeue_ns": 7900,
+      "cycles": 40
+    },
+    {
+      "case": [
+        103,
+        "rust_batch",
+        103,
+        "prepared"
+      ],
+      "enqueue_ns": 6200,
+      "dequeue_ns": 6200,
+      "cycles": 33
+    },
+    {
+      "case": [
+        103,
+        "deque_batch",
+        103,
+        "sliced"
+      ],
+      "enqueue_ns": 1600,
+      "dequeue_ns": 4300,
+      "cycles": 125
+    },
+    {
+      "case": [
+        103,
+        "deque_copy_batch",
+        103,
+        "sliced"
+      ],
+      "enqueue_ns": 5600,
+      "dequeue_ns": 7800,
+      "cycles": 36
+    },
+    {
+      "case": [
+        103,
+        "rust_batch",
+        103,
+        "sliced"
+      ],
+      "enqueue_ns": 5000,
+      "dequeue_ns": 5000,
+      "cycles": 40
+    }
+  ],
+  "case_count": 42,
+  "finished_utc": "2026-12-09T03:56:42.965739+00:00",
+  "raw_rows": 336,
+  "status": "complete"
+}

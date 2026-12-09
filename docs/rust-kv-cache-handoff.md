@@ -1,5 +1,7 @@
 # Rust KV-cache review handoff
 
+> Historical V1 instructions. For current setup use [Reproducing results](REPRODUCING-RESULTS.md); for GPU/serving use [Victor's V2 guide](VICTOR-RUST-KV-V2-MORNING.md).
+
 Use parent review branch `codex/rust-kv-cache-manager`. Its `vllm/` submodule
 records commit `5fa5d20152deb8ef97cb066e54ed74348eba9d0a` from companion branch
 `codex/vllm-rust-kv-cache-manager` in the same GitHub repository:

@@ -1,0 +1,24 @@
+COMMAND: ["/home/mitch/codex-kv-finalize-20261208/venv/bin/python", "-B", "/mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime/scripts/demo_kv.py", "--quick", "--output", "/home/mitch/codex-kv-finalize-20261208/portable-results"]
+CWD: /home/mitch/codex-kv-finalize-20261208/outside
+Native extension: version 0.2.0, API 2, profile release
+Python: /home/mitch/codex-kv-finalize-20261208/venv/bin/python
+Project: /mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime
+Quick demonstration: small sample, not a rigorous full experiment
+16-token blocks; cold requests and warm shared-prefix reuse; two decode steps.
+These are CPU source-harness manager-workflow measurements, including PyO3 overhead. They are not end-to-end GPU inference speedups.
+Saved 32 raw rows and 8 workflow summaries to /home/mitch/codex-kv-finalize-20261208/portable-results
+cold_request         blocks=  1: Python/Rust 1.089x
+cold_request         blocks=128: Python/Rust 1.074x
+warm_shared_prefix   blocks=  1: Python/Rust 1.213x
+warm_shared_prefix   blocks=128: Python/Rust 1.693x
+These are CPU source-harness workflows, not inference speedups.
+
+Median time per complete request workflow (microseconds)
+Workload               Blocks    Python us      Rust us  Python/Rust
+cold_request                1        28.17        25.86        1.09x
+cold_request              128       136.81       127.42        1.07x
+warm_shared_prefix          1        26.63        21.95        1.21x
+warm_shared_prefix        128       157.57        93.05        1.69x
+A Python/Rust ratio above 1 means Rust took less time in this run.
+Results directory: /home/mitch/codex-kv-finalize-20261208/portable-results
+These are CPU source-harness manager-workflow measurements, including PyO3 overhead. They are not end-to-end GPU inference speedups.

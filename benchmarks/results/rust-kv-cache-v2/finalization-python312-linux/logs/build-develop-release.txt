@@ -1,0 +1,4 @@
+COMMAND: ["/home/mitch/codex-kv-finalize-20261208/venv/bin/python", "-m", "maturin", "develop", "--uv", "--manifest-path", "/mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime/rust_kv_cache/Cargo.toml", "--release", "--locked"]
+CWD: /mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime
+💥 maturin failed
+  Caused by: Your virtualenv at /mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime/.venv is broken. It contains a pyvenv.cfg but no python at /mnt/c/Users/mitch/.codex/worktrees/kv-v2-finalize/rust-ML-runtime/.venv/bin/python

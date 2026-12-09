@@ -165,4 +165,4 @@
     - The results suggest that deciding how much work Rust performs per call is important. Replacing a queue method alone was not enough to improve these local comparisons.
     - The simulation calculates times from known durations; it does not execute inference requests. The measurements do not establish improved vLLM throughput or token latency.
     - A possible integration still needs agreement on the actual request representation, required queue operations, and a profile showing whether queue work is important in the real runtime.
-    - The experiment instructions are in [README-local-queue.md](README-local-queue.md), and the measured results are summarized in [local-study-report.md](local-study-report md).
+    - The experiment instructions are in [README-local-queue.md](README-local-queue.md), and the measured results are summarized in [local-study-report.md](local-study-report.md).

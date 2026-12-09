@@ -1,0 +1,5 @@
+warmup 1: 6 simulation cases checked and saved
+measured 1: 6 simulation cases checked and saved
+measured 2: 6 simulation cases checked and saved
+measured 3: 6 simulation cases checked and saved
+Saved simulation results to C:\Users\mitch\.codex\worktrees\kv-v2-finalize\rust-ML-runtime\target\finalization-fifo-quick\simulation-1
